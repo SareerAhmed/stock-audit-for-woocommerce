@@ -26,7 +26,11 @@ class Code128 {
 
 	/**
 	 * Bar and space widths of every symbol value 0–106 (106 = stop).
+	 *
+	 * Kept ten to a line, as in the ISO/IEC 15417 table, so it can be checked
+	 * against the standard by eye.
 	 */
+	// phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine
 	const PATTERNS = array(
 		'212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213',
 		'221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132',
@@ -40,6 +44,7 @@ class Code128 {
 		'214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141',
 		'114131', '311141', '411131', '211412', '211214', '211232', '2331112',
 	);
+	// phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine
 
 	const START_B = 104;
 	const START_C = 105;

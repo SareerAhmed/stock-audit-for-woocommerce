@@ -371,6 +371,7 @@ class AdjustmentsController extends BaseRestController {
 			'undone_at'   => $row->undone_at ? mysql_to_rfc3339( $row->undone_at ) : null,
 			'event_id'    => $row->event_id ? (int) $row->event_id : null,
 			'ledger_url'  => $row->event_id ? \EXT_SIA\Services\Ledger\Labels::ledgerUrl( array( 'event' => (int) $row->event_id ) ) : '',
+			'labels_url'  => \EXT_SIA\Services\Labels\LabelSheet::url( 'adjustment', (int) $row->id, 'receipt' === $row->kind ? array( 'per_unit' => 1 ) : array() ),
 		);
 		if ( $with_lines ) {
 			$out['lines'] = array();

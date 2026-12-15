@@ -80,6 +80,7 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 		\EXT_SIA\Services\Counts\CountScheduler::init();
 		\EXT_SIA\Services\Counts\CyclePlanner::init();
 		\EXT_SIA\Services\Counts\CountSheetPdf::init();
+		\EXT_SIA\Services\Labels\LabelSheet::init();
 		\EXT_SIA\Services\Reports\VarianceExport::init();
 		\EXT_SIA\Services\Reports\StockReportExport::init();
 		\EXT_SIA\Controllers\CountScreenController::init();

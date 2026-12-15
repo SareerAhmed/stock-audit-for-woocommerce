@@ -335,6 +335,19 @@ export default function AdjustmentList( { initialStatus, refreshKey } ) {
 										) }
 									</Button>
 								) }
+								{ item.labels_url && (
+									<Button
+										variant="link"
+										href={ item.labels_url }
+										target="_blank"
+										rel="noreferrer"
+									>
+										{ __(
+											'Labels',
+											'stock-audit-for-woocommerce'
+										) }
+									</Button>
+								) }
 								{ canApprove && item.status === 'pending' && (
 									<>
 										<Button
