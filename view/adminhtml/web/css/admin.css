@@ -1,0 +1,127 @@
+/* Stock Audit for WooCommerce — admin styles */
+.sia-settings-heading {
+	margin-top: 1.5em;
+}
+
+/* Reason fields (product screen, variations, quick and bulk edit). */
+.sia-reason[hidden],
+.sia-reason [hidden] {
+	display: none !important;
+}
+
+.sia-reason__required {
+	color: #d63638;
+}
+
+.sia-reason__error {
+	margin: 4px 12px 8px;
+	padding: 6px 10px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	color: #1d2327;
+}
+
+.woocommerce_variation .sia-reason__field label,
+.woocommerce_variation .sia-reason__field select,
+.woocommerce_variation .sia-reason__field textarea {
+	display: block;
+	width: 100%;
+	float: none;
+}
+
+.woocommerce_variation .sia-reason__error {
+	margin: 4px 0 8px;
+}
+
+.sia-reason__photo-name {
+	margin: 0 8px;
+}
+
+.sia-reason--inline {
+	clear: both;
+	float: none;
+	width: 100%;
+	padding-top: 4px;
+}
+
+.sia-reason--inline label {
+	display: block;
+	clear: both;
+}
+
+.sia-reason--inline .sia-reason__error {
+	margin: 4px 0;
+}
+
+/* Stock history panel (product), variation history and order "Stock movements" box. */
+.sia-panel__title {
+	margin: 1em 0 0.5em;
+}
+
+.sia-panel__table {
+	margin: 0.5em 0 1em;
+}
+
+.sia-panel__table .sia-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.sia-panel__table .sia-in {
+	color: #00701a;
+	font-weight: 600;
+}
+
+.sia-panel__table .sia-out {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.sia-panel__empty {
+	color: #646970;
+	font-style: italic;
+}
+
+.sia-panel--variation summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+
+/* Price chart: one axis, recessive grid, 2px lines, legend + table as relief. */
+.sia-chart {
+	margin: 0 0 1em;
+	max-width: 720px;
+}
+
+.sia-chart__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: #fff;
+}
+
+.sia-chart__tick {
+	font-size: 11px;
+	fill: #666;
+	font-variant-numeric: tabular-nums;
+}
+
+.sia-chart__legend {
+	display: flex;
+	gap: 16px;
+	margin: 0 0 6px;
+	padding: 0;
+	list-style: none;
+	color: #666;
+	font-size: 12px;
+}
+
+.sia-chart__key {
+	display: inline-block;
+	width: 14px;
+	height: 2px;
+	margin-right: 6px;
+	vertical-align: middle;
+}

@@ -1,0 +1,34 @@
+# PHPStan: level 6 with WordPress, WooCommerce and WP-CLI stubs (development only, not shipped).
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	# Docblock types are not enforced at run time in WordPress: hook arguments come from
+	# WooCommerce or other plugins, so the plugin keeps its instanceof / is_array() checks.
+	# PHPStan still uses the docblocks for everything else.
+	treatPhpDocTypesAsCertain: false
+	phpVersion:
+		min: 70400
+		max: 80499
+	paths:
+		- stock-audit-for-woocommerce.php
+		- uninstall.php
+		- Plugin.php
+		- Cli
+		- Controllers
+		- Core
+		- Etc
+		- Models
+		- Services
+		- Utils
+		- view/adminhtml/templates
+	bootstrapFiles:
+		- bin/phpstan-bootstrap.php
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
+		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+		- bin/stubs/multi-locations.php
+	scanDirectories:
+		- assets/vendor/dompdf

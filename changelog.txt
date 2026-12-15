@@ -1,0 +1,4 @@
+*** Stock Audit for WooCommerce ***
+
+2026-12-14 - version 1.0.0
+* Initial Release

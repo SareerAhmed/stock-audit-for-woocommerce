@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+	beStrictAboutTestsThatDoNotTestAnything="true"
+	>
+	<testsuites>
+		<testsuite name="integration">
+			<directory suffix="Test.php">./tests/Integration</directory>
+		</testsuite>
+	</testsuites>
+	<!-- Slow load tests are left out; run them with the "group slow" option (docs/PROGRESS.md). -->
+	<groups>
+		<exclude>
+			<group>slow</group>
+		</exclude>
+	</groups>
+</phpunit>

@@ -1,0 +1,14 @@
+{
+    "label": {
+        "en": "Stock Audit for WooCommerce"
+    },
+    "version": "1.0.0",
+    "author": "FME Addons",
+    "copyright": "(c) by FME Addons",
+    "license": "GPL-2.0+",
+    "namespace": "EXT_SIA",
+    "prefix": "ext_sia_",
+    "description": {
+        "en": "The stock audit trail for WooCommerce: every unit in and out with its source and reason, physical counts that find the difference, and the cost of what went missing."
+    }
+}

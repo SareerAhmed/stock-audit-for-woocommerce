@@ -1,0 +1,23 @@
+{
+	"name": "stock-audit-for-woocommerce",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Admin and count-screen React apps for Stock Audit for WooCommerce.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js .",
+		"makepot": "wp i18n make-pot . languages/stock-audit-for-woocommerce.pot --domain=stock-audit-for-woocommerce --exclude=vendor,node_modules,tests,view/adminhtml/web/src,bin,docs --headers='{\"Report-Msgid-Bugs-To\":\"https://woocommerce.com/my-account/create-a-ticket/\"}'",
+		"makejson": "wp i18n make-json languages --no-purge",
+		"i18n": "npm run build && npm run makepot && wp i18n update-po languages/stock-audit-for-woocommerce.pot languages && wp i18n make-mo languages && rm -f languages/*.json && npm run makejson"
+	},
+	"devDependencies": {
+		"@wordpress/eslint-plugin": "^22.22.0",
+		"@wordpress/scripts": "^30.27.0"
+	},
+	"dependencies": {
+		"@zxing/browser": "^0.2.1",
+		"@zxing/library": "^0.23.0"
+	}
+}

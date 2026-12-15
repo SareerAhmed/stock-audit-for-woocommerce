@@ -1,0 +1,4 @@
+/vendor/
+/node_modules/
+/view/adminhtml/web/build/
+.phpunit.result.cache

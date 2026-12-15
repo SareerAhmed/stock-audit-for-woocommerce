@@ -1,0 +1,63 @@
+{
+    "name": "fmeaddons/stock-audit-for-woocommerce",
+    "description": "Stock ledger, reasons, physical counts and shrinkage for WooCommerce.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "dompdf/dompdf": "^3.1"
+    },
+    "require-dev": {
+        "brianhenryie/strauss": "^0.32.0",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "php-stubs/woocommerce-stubs": "^11.3",
+        "php-stubs/wp-cli-stubs": "^3.0",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "squizlabs/php_codesniffer": "^3.10",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "woocommerce/woocommerce-sniffs": "^1.0",
+        "wp-coding-standards/wpcs": "^3.1",
+        "yoast/phpunit-polyfills": "^2.0"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "find . -name '*.php' -not -path './vendor/*' -not -path './assets/vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf",
+        "phpstan": "phpstan analyse --memory-limit=2G",
+        "test": "phpunit",
+        "check-version": "php bin/check-version.php",
+        "prefix-namespaces": [
+            "strauss",
+            "php bin/patch-vendor.php"
+        ]
+    },
+    "extra": {
+        "strauss": {
+            "target_directory": "assets/vendor",
+            "namespace_prefix": "EXT_SIA\\Vendor\\",
+            "classmap_prefix": "EXT_SIA_Vendor_",
+            "constant_prefix": "EXT_SIA_VENDOR_",
+            "packages": [
+                "dompdf/dompdf"
+            ],
+            "exclude_from_copy": {
+                "file_patterns": [
+                    "/\\.(md|txt|dist|yml|xml)$/i"
+                ]
+            },
+            "update_call_sites": false,
+            "delete_vendor_packages": false
+        }
+    }
+}

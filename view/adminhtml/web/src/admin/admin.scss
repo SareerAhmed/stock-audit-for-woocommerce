@@ -1,0 +1,745 @@
+// Stock Audit admin app. Colours follow wp-admin so the screens look native.
+
+.ext-sia-app {
+	.ext-sia-intro {
+		color: #50575e;
+		max-width: 60em;
+	}
+
+	.ext-sia-muted {
+		color: #646970;
+		font-size: 12px;
+	}
+}
+
+.ext-sia-filters {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 16px;
+	margin: 16px 0;
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 16px;
+		align-items: start;
+	}
+
+	&__wide {
+		grid-column: span 2;
+
+		@media (max-width: 600px) {
+			grid-column: span 1;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		gap: 8px;
+		margin-top: 16px;
+	}
+}
+
+.ext-sia-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.ext-sia-views {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	.components-base-control {
+		min-width: 200px;
+	}
+}
+
+.ext-sia-totals {
+	font-weight: 600;
+}
+
+.ext-sia-ledger {
+	.ext-sia-col-date {
+		width: 11em;
+	}
+
+	.ext-sia-col-product {
+		width: 18%;
+	}
+
+	.ext-sia-col-num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.ext-sia-col-action {
+		width: 6em;
+	}
+
+	td.is-in {
+		color: #00701a;
+		font-weight: 600;
+	}
+
+	td.is-out {
+		color: #b32d2e;
+		font-weight: 600;
+	}
+
+	.ext-sia-setting {
+		font-style: italic;
+		color: #50575e;
+	}
+
+	.ext-sia-note {
+		white-space: pre-line;
+		color: #50575e;
+	}
+
+	.ext-sia-thumb {
+		width: 40px;
+		height: 40px;
+		object-fit: cover;
+		margin-top: 4px;
+	}
+
+	.ext-sia-cell-filter {
+		font-size: 12px;
+		visibility: hidden;
+	}
+
+	tr:hover .ext-sia-cell-filter,
+	.ext-sia-cell-filter:focus {
+		visibility: visible;
+	}
+
+	tr.is-rebuilt td {
+		background: #f6f7f7;
+	}
+}
+
+.ext-sia-badge {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	font-size: 11px;
+}
+
+.ext-sia-more {
+	margin: 16px 0;
+	text-align: center;
+}
+
+.ext-sia-empty {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 24px;
+	text-align: center;
+}
+
+.ext-sia-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+/* Adjustments (M6). */
+.ext-sia-intro {
+	color: #646970;
+	max-width: 760px;
+}
+
+.ext-sia-tabs .components-tab-panel__tabs {
+	margin-bottom: 16px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.ext-sia-panel-box {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 16px;
+	margin-bottom: 16px;
+
+	> * + * {
+		margin-top: 16px;
+	}
+}
+
+.ext-sia-form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+}
+
+.ext-sia-form-adders {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+
+	.ext-sia-adder {
+		flex: 1;
+		max-width: 520px;
+	}
+
+	> .components-button {
+		margin-top: 28px;
+	}
+}
+
+.ext-sia-adder__matches {
+	margin: 4px 0 0;
+	border: 1px solid #dcdcde;
+	max-height: 240px;
+	overflow: auto;
+
+	li {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 0;
+		padding: 6px 8px;
+		border-bottom: 1px solid #f0f0f1;
+	}
+}
+
+.ext-sia-adder__stock,
+.ext-sia-muted {
+	color: #646970;
+}
+
+.ext-sia-adjust-table,
+.ext-sia-adjustments {
+	.ext-sia-num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ext-sia-in {
+		color: #00701a;
+		font-weight: 600;
+	}
+
+	.ext-sia-out {
+		color: #b32d2e;
+		font-weight: 600;
+	}
+}
+
+.ext-sia-adjust-table td {
+	vertical-align: middle;
+}
+
+.ext-sia-row-error td {
+	background: #fcf0f1;
+}
+
+.ext-sia-field-error {
+	color: #b32d2e;
+	margin-top: 4px;
+}
+
+.ext-sia-form-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ext-sia-col-id {
+	width: 48px;
+}
+
+.ext-sia-adjustments .ext-sia-col-actions {
+	width: 230px;
+
+	.components-button {
+		margin: 0 6px 4px 0;
+	}
+}
+
+.ext-sia-adjustment-lines > td {
+	background: #f6f7f7;
+	padding: 8px 16px 16px;
+}
+
+.ext-sia-badge--pending {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.ext-sia-badge--applied {
+	background: #edfaef;
+	color: #005c12;
+}
+
+.ext-sia-badge--rejected,
+.ext-sia-badge--undone {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.ext-sia-pager {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+/* Stock counts (M7) */
+.ext-sia-count-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.ext-sia-count-note {
+	white-space: pre-line;
+}
+
+.ext-sia-progress {
+	height: 8px;
+	max-width: 480px;
+	background: #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+
+	span {
+		display: block;
+		height: 100%;
+		background: var(--wp-admin-theme-color, #2271b1);
+	}
+}
+
+.ext-sia-count-actions,
+.ext-sia-review-bar,
+.ext-sia-inline-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.ext-sia-count-tools {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+
+	h3 {
+		margin-top: 0;
+	}
+}
+
+.ext-sia-count-lines {
+	.check-column {
+		width: 2.2em;
+	}
+
+	.ext-sia-entry-input {
+		max-width: 110px;
+	}
+}
+
+.ext-sia-diff--down {
+	color: #b32d2e;
+}
+
+.ext-sia-diff--up {
+	color: #007017;
+}
+
+.ext-sia-chip-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0;
+
+	li {
+		margin: 0;
+		padding: 2px 4px 2px 10px;
+		background: #f0f0f1;
+		border-radius: 12px;
+	}
+}
+
+.ext-sia-abc {
+	max-width: 760px;
+	margin-bottom: 16px;
+
+	td,
+	th {
+		vertical-align: middle;
+	}
+
+	.components-base-control {
+		max-width: 120px;
+	}
+}
+
+.ext-sia-badge--draft,
+.ext-sia-badge--paused {
+	background: #f0f0f1;
+}
+
+.ext-sia-badge--open,
+.ext-sia-badge--counting {
+	background: #d8ecf8;
+}
+
+.ext-sia-badge--in_review,
+.ext-sia-badge--awaiting_approval,
+.ext-sia-badge--approved {
+	background: #fcf0d4;
+}
+
+.ext-sia-badge--cancelled {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+/* Reports (M8) */
+.ext-sia-report-title {
+	margin-bottom: 4px;
+}
+
+.ext-sia-variance__filters {
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+
+.ext-sia-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+	margin: 16px 0 8px;
+
+	&[aria-busy="true"] {
+		opacity: 0.6;
+	}
+}
+
+.ext-sia-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+
+	span {
+		color: #50575e;
+	}
+
+	strong {
+		font-size: 24px;
+		line-height: 1.2;
+		font-weight: 600;
+	}
+
+	small {
+		color: #50575e;
+		font-size: 12px;
+	}
+}
+
+.ext-sia-export-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 16px;
+}
+
+.ext-sia-variance__cols {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 16px;
+	align-items: start;
+
+	@media (max-width: 1100px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ext-sia-panel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+
+	h3 {
+		margin: 0;
+	}
+}
+
+.ext-sia-toolbar__title {
+	margin: 0;
+	align-self: center;
+}
+
+.ext-sia-variance table .num,
+.ext-sia-variance-lines .num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* Period and valuation (M9) */
+.ext-sia-reconcile {
+	th[scope="row"] {
+		font-weight: 400;
+	}
+
+	.ext-sia-total th,
+	.ext-sia-total td {
+		font-weight: 600;
+		border-top: 1px solid #8c8f94;
+	}
+}
+
+.ext-sia-period .ext-sia-variance-lines,
+.ext-sia-valuation .ext-sia-variance-lines {
+	margin-top: 8px;
+}
+
+/* Shrinkage (M10) */
+.ext-sia-drill {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: #c3c4c7;
+	text-underline-offset: 3px;
+
+	&:hover,
+	&:focus {
+		color: #2271b1;
+		text-decoration-color: currentColor;
+	}
+}
+
+.ext-sia-shrinkage__grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	@media (max-width: 1100px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.ext-sia-trend {
+	position: relative;
+	max-width: 760px;
+
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+}
+
+.ext-sia-trend__grid {
+	stroke: #f0f0f1;
+	stroke-width: 1;
+}
+
+.ext-sia-trend__base {
+	stroke: #8c8f94;
+	stroke-width: 1;
+}
+
+.ext-sia-trend__axis {
+	fill: #646970;
+	font-size: 11px;
+}
+
+.ext-sia-trend__bar {
+	fill: #257de0;
+
+	&.is-active {
+		fill: #1b64be;
+	}
+}
+
+.ext-sia-trend__hit {
+	fill: transparent;
+	cursor: pointer;
+}
+
+.ext-sia-trend__tip {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 10px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	font-size: 12px;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.ext-sia-trend__table {
+	margin-top: 12px;
+
+	summary {
+		cursor: pointer;
+		color: #2271b1;
+	}
+
+	table {
+		margin-top: 8px;
+	}
+}
+
+/* Anomalies (M11) */
+.ext-sia-flags {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+
+	&[aria-busy="true"] {
+		opacity: 0.6;
+	}
+}
+
+.ext-sia-flag {
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left-width: 4px;
+	border-radius: 4px;
+
+	p {
+		margin: 6px 0;
+	}
+}
+
+.ext-sia-flag--critical {
+	border-left-color: #d63638;
+}
+
+.ext-sia-flag--warning {
+	border-left-color: #dba617;
+}
+
+.ext-sia-flag--info {
+	border-left-color: #72aee6;
+}
+
+.ext-sia-flag__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.ext-sia-flag__date {
+	margin-left: auto;
+}
+
+.ext-sia-flag__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ext-sia-flag__review {
+	color: #50575e;
+}
+
+.ext-sia-badge--critical {
+	background: #facfd2;
+	color: #8a2424;
+}
+
+.ext-sia-badge--warning {
+	background: #fcf0d4;
+	color: #6e4e00;
+}
+
+.ext-sia-badge--info {
+	background: #e5f1fa;
+	color: #1d4f7c;
+}
+
+.ext-sia-dbcheck {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.ext-sia-webhook-secret {
+	margin-top: 24px;
+
+	summary {
+		cursor: pointer;
+		color: #2271b1;
+	}
+
+	code {
+		user-select: all;
+	}
+}
+
+/* Tools (M12) */
+.ext-sia-tools-page .ext-sia-panel-box {
+	max-width: 760px;
+	margin-bottom: 16px;
+}
+
+.ext-sia-progress {
+	height: 8px;
+	margin: 8px 0 12px;
+	background: #f0f0f1;
+	border-radius: 4px;
+	overflow: hidden;
+
+	span {
+		display: block;
+		height: 100%;
+		background: #2271b1;
+		transition: width 0.3s;
+	}
+}
+
+/* Exports and scheduled reports (M13) */
+.ext-sia-ledger-page .ext-sia-export-links {
+	margin: 4px 0;
+}
+
+.ext-sia-row-actions {
+	white-space: nowrap;
+}
+
+.ext-sia-schedule-form {
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+
+.ext-sia-roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 12px 0 16px;
+
+	legend {
+		margin-bottom: 6px;
+		font-weight: 600;
+	}
+}

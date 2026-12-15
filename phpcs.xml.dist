@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<ruleset name="Stock Audit for WooCommerce">
+	<description>WordPress + WooCommerce coding standards, PHP 7.4+ compatibility.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/view/adminhtml/web/build/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/assets/vendor/*</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="7.1"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress-Extra">
+		<!-- Reference architecture: PascalCase file names that match class names (PSR-4 style). -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Reference architecture: camelCase methods and properties (decision C12). -->
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+	</rule>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="WooCommerce-Core">
+		<exclude name="WooCommerce.Commenting.CommentHooks"/>
+		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="stock-audit-for-woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- Prefix ext_sia / EXT_SIA (CLAUDE.md rule 5). -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="ext_sia"/>
+				<element value="EXT_SIA"/>
+			</property>
+		</properties>
+		<!-- Tests fire WooCommerce and Action Scheduler hooks on purpose; they are not shipped. -->
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Tests and dev scripts may use test-only patterns. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>/tests/*</exclude-pattern>
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.DirectDatabaseQuery">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>
