@@ -675,6 +675,19 @@ Why: Plugin Check 2.1.0 ignores prefixes shorter than 4 characters (`Prefix_Scan
 - **PHPCS:** prefixes `ext_sia` / `EXT_SIA`. With a valid prefix the sniff now really runs (with `sia` it stopped at "short prefix"); WooCommerce's own email hooks fired by our email templates carry a marked ignore, and tests (which fire WooCommerce hooks on purpose) are excluded from that sniff.
 - **Result:** Plugin Check on the shipped files: 0 errors, 0 prefix warnings (was ~250). Left: 122 "unescaped DB parameter" warnings (table names from class constants, unchanged since M16) and 11 direct-query warnings on multi-line `$wpdb` calls whose ignore comment sits on another line. Dev site moved with every row (39 ledger lines, counts #73 and #437, 8 costs, 4 demo orders, 5 options).
 
+### 5.19 Barcode labels built in (2026-12-15)
+
+The user chose to print barcode labels from Stock Audit itself instead of depending on the Barcode & QR Code plugin ("khud ke banalo").
+
+- **Where:** `Services/Labels/Code128.php` (encoder), `Services/Labels/LabelSheet.php` (codes, sources, download, products bulk action), template `pdf/labels.php`. Served by `admin-post.php?action=ext_sia_labels` with nonce `ext_sia_labels`, like the count sheet.
+- **Symbology:** Code 128 (ISO/IEC 15417), set B for text, set C for runs of digits (4 or more, odd last digit in set B), check symbol mod 103, 10-module quiet zones. No QR code: one 1D code is read by every USB/Bluetooth scanner and by the count screen's camera (BarcodeDetector / zxing).
+- **Code on the label:** SKU, else global unique id (GTIN/UPC/EAN/ISBN), each only if printable ASCII and `findByCode()` gives back the same product; else `SIA-<product id>`. A code needing bars narrower than 0.19 mm on the chosen label also falls back to `SIA-<id>`. `findByCode()` resolves `SIA-<id>` (case-insensitive) after SKU and GTIN, before the `ext_sia_product_lookup` filter. Filter `ext_sia_label_code` for another code (must scan back).
+- **Sources:** a count (its lines, optional section; counters only their own counts and lines, same rule as the count sheet via `CountSheetPdf::visible()`); an adjustment or goods receipt (receipts link with one label per unit added); products picked on Products → All Products, bulk action "Print stock labels" (variable products → their variations). Permissions: count labels `ext_sia_count_stock` or `ext_sia_approve`; adjustment and product labels `ext_sia_adjust_stock` or `ext_sia_approve`.
+- **Sheets:** A4 24 (3 × 8, 70 × 37 mm), A4 21 (3 × 7, 70 × 42.3 mm), A4 40 (4 × 10, 52.5 × 29.7 mm), US Letter 30 (Avery 5160 size). Filter `ext_sia_label_layouts`. Options `skip` (labels already used on the first sheet), `copies` (1–100), max 2,000 labels per PDF. Labels sit at fixed mm positions; no page numbers.
+- **PdfWriter:** third argument `$settings` (`paper`, `page_numbers`); existing callers unchanged.
+- **Barcode drawing:** an SVG data URI per label (dompdf's php-svg-lib draws it as vectors). Checked by rendering PDFs to PNG and decoding with zxing-cpp; measured bar widths match the encoder.
+- **Not done:** right-to-left names (Urdu, Arabic) print with unjoined letters, a dompdf limit shared with the other PDFs.
+
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 
 - **Q1** Background exports need a job record (status, file path, owner, expiry). SPEC 11.2 has no table for it. Proposal: add `ext_sia_exports`.

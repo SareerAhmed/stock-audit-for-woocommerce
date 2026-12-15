@@ -25,6 +25,8 @@ import {
 	progressOf,
 } from '../countLabels';
 
+const boot = window.EXT_SIA_admin || {};
+
 const COUNTING = [ 'open', 'counting', 'paused' ];
 const REVIEW = [ 'in_review', 'awaiting_approval' ];
 const RUNNING = [ 'applying', 'undoing', 'finishing' ];
@@ -77,6 +79,8 @@ export default function CountDetail( { id, onBack } ) {
 	const [ assignSection, setAssignSection ] = useState( '' );
 	const [ sheetSection, setSheetSection ] = useState( '' );
 	const [ sheetAll, setSheetAll ] = useState( false );
+	const [ labelLayout, setLabelLayout ] = useState( '' );
+	const [ labelSkip, setLabelSkip ] = useState( '' );
 	const [ scheduleAt, setScheduleAt ] = useState( '' );
 	const [ entry, setEntry ] = useState( false );
 	const [ entered, setEntered ] = useState( {} );
@@ -243,6 +247,18 @@ export default function CountDetail( { id, onBack } ) {
 	const sheetUrl = addQueryArgs(
 		count.sheet_url,
 		flatten( { section: sheetSection, all: sheetAll ? 1 : '' } )
+	);
+	const labelsUrl = addQueryArgs(
+		count.labels_url,
+		flatten( {
+			section: sheetSection,
+			layout: labelLayout,
+			skip:
+				parseInt( labelSkip, 10 ) > 0 ? parseInt( labelSkip, 10 ) : '',
+		} )
+	);
+	const labelLayouts = Object.entries( boot.labels || {} ).map(
+		( [ value, label ] ) => ( { value, label } )
 	);
 
 	return (
@@ -609,6 +625,49 @@ export default function CountDetail( { id, onBack } ) {
 								) }
 							</a>
 						</div>
+						{ count.labels_url && (
+							<div className="ext-sia-inline-fields">
+								{ labelLayouts.length > 0 && (
+									<SelectControl
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+										label={ __(
+											'Label sheet',
+											'stock-audit-for-woocommerce'
+										) }
+										value={
+											labelLayout ||
+											labelLayouts[ 0 ].value
+										}
+										options={ labelLayouts }
+										onChange={ setLabelLayout }
+									/>
+								) }
+								<TextControl
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+									type="number"
+									min={ 0 }
+									label={ __(
+										'Labels already used on the sheet',
+										'stock-audit-for-woocommerce'
+									) }
+									value={ labelSkip }
+									onChange={ setLabelSkip }
+								/>
+								<a
+									className="button"
+									href={ labelsUrl }
+									target="_blank"
+									rel="noreferrer"
+								>
+									{ __(
+										'Print barcode labels (PDF)',
+										'stock-audit-for-woocommerce'
+									) }
+								</a>
+							</div>
+						) }
 						{ ENTRY.includes( count.status ) && (
 							<p>
 								<Button

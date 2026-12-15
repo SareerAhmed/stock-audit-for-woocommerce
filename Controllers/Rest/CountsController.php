@@ -876,6 +876,7 @@ class CountsController extends BaseRestController {
 			'undone_at'     => $row->undone_at ? mysql_to_rfc3339( $row->undone_at ) : null,
 			'sections'      => CountSession::sections( (int) $row->id ),
 			'sheet_url'     => \EXT_SIA\Services\Counts\CountSheetPdf::url( (int) $row->id ),
+			'labels_url'    => \EXT_SIA\Services\Labels\LabelSheet::url( 'count', (int) $row->id ),
 			'screen_url'    => admin_url( 'admin.php?page=' . \EXT_SIA\Controllers\CountScreenController::SLUG . '&count=' . (int) $row->id ),
 			'event_id'      => $row->event_id ? (int) $row->event_id : null,
 			'ledger_url'    => $row->event_id && current_user_can( Capabilities::VIEW_LEDGER ) ? \EXT_SIA\Services\Ledger\Labels::ledgerUrl( array( 'event' => (int) $row->event_id ) ) : '',

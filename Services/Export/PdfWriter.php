@@ -27,11 +27,12 @@ class PdfWriter {
 	/**
 	 * Renders HTML as PDF.
 	 *
-	 * @param string $html        Complete HTML document.
-	 * @param string $orientation 'portrait' or 'landscape'.
+	 * @param string               $html        Complete HTML document.
+	 * @param string               $orientation 'portrait' or 'landscape'.
+	 * @param array<string, mixed> $settings    paper (dompdf paper name, default A4), page_numbers (default true).
 	 * @return string|\WP_Error PDF bytes.
 	 */
-	public static function render( $html, $orientation = 'portrait' ) {
+	public static function render( $html, $orientation = 'portrait', array $settings = array() ) {
 		if ( ! self::load() ) {
 			return new \WP_Error( 'ext_sia_pdf_missing', __( 'The PDF library is missing. Reinstall the plugin.', 'stock-audit-for-woocommerce' ) );
 		}
@@ -47,9 +48,12 @@ class PdfWriter {
 		}
 		$landscape = 'landscape' === $orientation;
 		$pdf       = new \EXT_SIA\Vendor\Dompdf\Dompdf( $options );
-		$pdf->setPaper( 'A4', $landscape ? 'landscape' : 'portrait' );
+		$pdf->setPaper( isset( $settings['paper'] ) ? (string) $settings['paper'] : 'A4', $landscape ? 'landscape' : 'portrait' );
 		$pdf->loadHtml( $html, 'UTF-8' );
 		$pdf->render();
+		if ( isset( $settings['page_numbers'] ) && ! $settings['page_numbers'] ) {
+			return (string) $pdf->output();
+		}
 		/* translators: 1: page number, 2: page count (dompdf placeholders) */
 		$pdf->getCanvas()->page_text( $landscape ? 765 : 520, $landscape ? 570 : 815, sprintf( __( 'Page %1$s of %2$s', 'stock-audit-for-woocommerce' ), '{PAGE_NUM}', '{PAGE_COUNT}' ), (string) $pdf->getFontMetrics()->getFont( 'DejaVu Sans' ), 8, array( 0.4, 0.4, 0.4 ) );
 		return (string) $pdf->output();

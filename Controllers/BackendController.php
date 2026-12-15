@@ -158,6 +158,8 @@ class BackendController {
 				'thousands' => wc_get_price_thousand_separator(),
 			),
 			'timezone' => wp_timezone_string(),
+			// Label sheet layouts (key => name) for the label print buttons.
+			'labels'   => \EXT_SIA\Services\Labels\LabelSheet::layoutOptions(),
 			'locale'   => str_replace( '_', '-', determine_locale() ),
 			// Role names for scheduled report recipients (Tools page only).
 			'roles'    => 'tools' === $page ? array_map( 'translate_user_role', wp_list_pluck( wp_roles()->roles, 'name' ) ) : array(),

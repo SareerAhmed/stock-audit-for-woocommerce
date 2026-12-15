@@ -252,3 +252,10 @@
   - Real code fixes found by PHPStan: WP_Error cast in DemoSeeder, order-item type checks, email class checks before trigger(), `array_filter( 'strlen' )`, int casts, explicit PDF footer font. 16 inline `@phpstan-ignore` and all 453 `phpcs:ignore` / 6 `eslint-disable` carry their reason.
   - Prefix in the request was `sia_` / `SIA`; kept `ext_sia_` / `EXT_SIA` (changed earlier today).
   - Tests: 139, 0 failures, 6 skipped because Multi Locations and WooCommerce Subscriptions were found inactive on the dev site (they were active before). Reactivate them to run those 6.
+- 2026-12-15 — **Barcode labels built in** (M14 follow-up; decisions in BUILD-PLAN §5.19).
+  - New: `Services/Labels/LabelSheet.php`, template `pdf/labels.php`, test `LabelsTest` (5). Already from the laptop session: `Services/Labels/Code128.php`, `SIA-<id>` lookup in `AdjustmentService::findByCode()`, `CountSheetPdf::visible()` public.
+  - Wired: `LabelSheet::init()` in `Plugin.php`; `labels_url` on counts and adjustments (REST); boot data `labels` (layouts); count page "Print barcode labels (PDF)" with sheet size and labels already used; adjustments list "Labels" link; Products list bulk action "Print stock labels". `PdfWriter::render()` takes `paper` and `page_numbers`.
+  - Fixed: `main` called `LabelSheet::productFromLabelCode()` before the class existed, so any unknown scanned code ended in a fatal error.
+  - Checked in a cloud sandbox (no WordPress there): 516 random and edge-case texts encoded and decoded by zxing-cpp with no failure; 60 labels on each of the 4 sheet sizes rendered through the real template and dompdf, rasterised at 300 and 200 dpi, every label cell decoded to its code; bar widths read back from the PDF match the encoder exactly; long names cut to two lines; skipped cells, page breaks, no blank pages. PHP lint clean; ESLint clean on the changed JS; `npm run build` passes.
+  - Not run here (no database): `LabelsTest` and the rest of the PHPUnit suite, PHPStan, a real printer and scanner. To do on the dev site.
+
