@@ -54,6 +54,11 @@ class ShrinkageReport {
 	const GROUPS = array( 'reason', 'product', 'category', 'user', 'location' );
 
 	/**
+	 * A line's stock owner: a variation's parent, else the product.
+	 */
+	const OWNER_SQL = 'CASE WHEN parent_id > 0 THEN parent_id ELSE product_id END';
+
+	/**
 	 * Report filters to ledger filters.
 	 *
 	 * @param array<string, mixed> $input from, to (store dates), category, location (id or 'none'), user (id or 'none'), reason.
@@ -84,7 +89,10 @@ class ShrinkageReport {
 	}
 
 	/**
-	 * The dashboard.
+	 * The dashboard. Read in four passes over the ledger, however many
+	 * products and months: shrinkage by period and stock owner (totals,
+	 * products, categories), shrinkage by reason, staff member and location,
+	 * sales by period and month, and shrinkage by month (the trend).
 	 *
 	 * @param array<string, mixed> $input Report input (see filters()).
 	 * @param int                  $top   Rows per group.
@@ -94,32 +102,97 @@ class ShrinkageReport {
 		$base   = self::filters( $input );
 		$shrink = array_merge( $base, array( 'shrinkage' => 1 ) );
 
-		$totals = self::figures( $shrink );
-		$sales  = self::sales( $base );
-
-		$days       = (int) round( ( strtotime( $base['to'] ) - strtotime( $base['from'] ) ) / DAY_IN_SECONDS ) + 1;
-		$prev_to    = gmdate( 'Y-m-d', strtotime( $base['from'] . ' -1 day' ) );
-		$prev       = array_merge(
+		$days    = (int) round( ( strtotime( $base['to'] ) - strtotime( $base['from'] ) ) / DAY_IN_SECONDS ) + 1;
+		$prev_to = gmdate( 'Y-m-d', strtotime( $base['from'] . ' -1 day' ) );
+		$prev    = array_merge(
 			$base,
 			array(
 				'from' => gmdate( 'Y-m-d', strtotime( $prev_to . ' -' . ( $days - 1 ) . ' days' ) ),
 				'to'   => $prev_to,
 			)
 		);
-		$previous   = self::figures( array_merge( $prev, array( 'shrinkage' => 1 ) ) );
-		$prev_sales = self::sales( $prev );
+		$both    = array_merge( $base, array( 'from' => $prev['from'] ) );
+		$period  = self::rangeKey( array( $base, $prev ) );
+
+		$sums   = array( self::emptyCell(), self::emptyCell() );
+		$owners = array();
+		foreach ( self::sums(
+			array_merge( $both, array( 'shrinkage' => 1 ) ),
+			array(
+				'period' => $period,
+				'owner'  => array( self::OWNER_SQL, array() ),
+			)
+		) as $row ) {
+			if ( null === $row->period ) {
+				continue;
+			}
+			$cell                       = self::cell( $row );
+			$sums[ (int) $row->period ] = self::add( $sums[ (int) $row->period ], $cell );
+			if ( 0 === (int) $row->period ) {
+				$owners[ (int) $row->owner ] = $cell;
+			}
+		}
+		$totals   = self::figures( $sums[0], $shrink );
+		$previous = self::figures( $sums[1], array_merge( $prev, array( 'shrinkage' => 1 ) ) );
+
+		$months      = self::months( $base['to'] );
+		$sales       = array( self::emptyCell(), self::emptyCell() );
+		$month_sales = array_fill( 0, 12, self::emptyCell() );
+		$sales_span  = array_merge(
+			$base,
+			array(
+				'from' => min( $prev['from'], $months[0]['from'] ),
+				'to'   => max( $base['to'], $months[11]['to'] ),
+			)
+		);
+		foreach ( self::sums(
+			self::salesFilters( $sales_span ),
+			array(
+				'period' => $period,
+				'month'  => self::rangeKey( $months ),
+			)
+		) as $row ) {
+			$cell = self::cell( $row );
+			if ( null !== $row->period ) {
+				$sales[ (int) $row->period ] = self::add( $sales[ (int) $row->period ], $cell );
+			}
+			if ( null !== $row->month ) {
+				$month_sales[ (int) $row->month ] = self::add( $month_sales[ (int) $row->month ], $cell );
+			}
+		}
+		$sales_now  = self::figures( $sales[0], self::salesFilters( $base ) );
+		$prev_sales = self::figures( $sales[1], self::salesFilters( $prev ) );
+
+		$cells = array(
+			'reason'   => array(),
+			'user'     => array(),
+			'location' => array(),
+		);
+		$keys  = array();
+		foreach ( array_keys( $cells ) as $by ) {
+			$keys[ $by ] = array( self::groupSql( $by ), array() );
+		}
+		foreach ( self::sums( $shrink, $keys ) as $row ) {
+			$cell = self::cell( $row );
+			foreach ( array_keys( $cells ) as $by ) {
+				$key                  = (int) $row->$by;
+				$cells[ $by ][ $key ] = isset( $cells[ $by ][ $key ] ) ? self::add( $cells[ $by ][ $key ], $cell ) : $cell;
+			}
+		}
+		$cells['product']  = $owners;
+		$cells['category'] = self::byCategory( $owners );
 
 		$groups = array();
 		foreach ( self::GROUPS as $by ) {
-			$groups[ $by ] = self::groups( $shrink, $by, $top );
+			$groups[ $by ] = self::rows( $shrink, $by, $cells[ $by ], $top );
 		}
 
 		return array(
 			'from'     => $base['from'],
 			'to'       => $base['to'],
 			'totals'   => $totals,
-			'sales'    => $sales,
-			'rate'     => self::rate( $totals, $sales ),
+			'sales'    => $sales_now,
+			'rate'     => self::rate( $totals, $sales_now ),
 			'previous' => array(
 				'from'   => $prev['from'],
 				'to'     => $prev['to'],
@@ -129,42 +202,26 @@ class ShrinkageReport {
 				'change' => $previous['cost'] ? round( ( $totals['cost'] - $previous['cost'] ) / abs( $previous['cost'] ) * 100, 2 ) : null,
 			),
 			'groups'   => $groups,
-			'trend'    => self::trend( $base ),
+			'trend'    => self::trend( $base, $months, $month_sales ),
 		);
 	}
 
 	/**
-	 * Loss figures for ledger filters, with the link to those lines.
+	 * Ledger filters for net sales (sold less refunded and cancelled): the
+	 * report's filters without shrinkage, reason or staff member, and only
+	 * sales types.
 	 *
-	 * @param array<string, mixed> $filters Ledger filters.
-	 * @return array<string, mixed> lines, units, cost, retail, cost_gaps, ledger_url.
+	 * @param array<string, mixed> $base Ledger filters.
+	 * @return array<string, mixed>
 	 */
-	public static function figures( array $filters ) {
-		$t = LedgerQuery::totals( $filters );
-		return array(
-			'lines'      => $t['count'],
-			'units'      => self::flip( $t['qty_change'] ),
-			'cost'       => self::flip( $t['value'] ),
-			'retail'     => self::flip( $t['retail'] ),
-			'cost_gaps'  => $t['cost_gaps'],
-			'ledger_url' => Labels::ledgerUrl( $filters ),
-		);
-	}
-
-	/**
-	 * Net sales (sold less refunded and cancelled) at retail and at cost.
-	 *
-	 * @param array<string, mixed> $base Ledger filters without shrinkage, reason or user.
-	 * @return array<string, mixed> lines, units, cost, retail, cost_gaps, ledger_url.
-	 */
-	public static function sales( array $base ) {
+	private static function salesFilters( array $base ) {
 		unset( $base['reason'], $base['user'], $base['no_user'], $base['shrinkage'] );
-		return self::figures( array_merge( $base, array( 'type' => self::SALES_TYPES ) ) );
+		return array_merge( $base, array( 'type' => self::SALES_TYPES ) );
 	}
 
 	/**
 	 * Totals per reason, product, category, staff member or location,
-	 * largest loss at cost first.
+	 * largest loss at cost first, in one pass.
 	 *
 	 * @param array<string, mixed> $filters Ledger filters (shrinkage included).
 	 * @param string               $by      One of GROUPS.
@@ -172,36 +229,55 @@ class ShrinkageReport {
 	 * @return array<int, array<string, mixed>> key, label, lines, units, cost, retail, cost_gaps, ledger_url.
 	 */
 	public static function groups( array $filters, $by, $limit = 10 ) {
-		global $wpdb;
-		$where = LedgerQuery::where( LedgerQuery::sanitize( $filters ) );
-		if ( null === $where ) {
-			return array();
-		}
-		list( $sql_where, $params ) = $where;
-
-		$table  = Ledger::tableName();
-		$column = array(
-			'reason'   => LedgerQuery::reasonSql(),
-			'product'  => 'CASE WHEN parent_id > 0 THEN parent_id ELSE product_id END',
-			'category' => 'CASE WHEN parent_id > 0 THEN parent_id ELSE product_id END',
-			'user'     => 'user_id',
-			'location' => 'COALESCE( location_id, 0 )',
-		)[ $by ];
-		$sql    = "SELECT {$column} AS group_key, COUNT(*) AS line_count, SUM( qty_change ) AS qty, SUM( ROUND( qty_change * COALESCE( unit_cost, unit_price, 0 ), 4 ) ) AS value, SUM( ROUND( qty_change * COALESCE( unit_price, 0 ), 4 ) ) AS retail, SUM( unit_cost IS NULL AND qty_change <> 0 ) AS gaps FROM {$table} WHERE {$sql_where} GROUP BY group_key";
-		$rows   = $params ? $wpdb->get_results( $wpdb->prepare( $sql, $params ) ) : $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; the WHERE comes from LedgerQuery (placeholders only) and the grouping expression from the list above.
-
 		$cells = array();
-		foreach ( $rows as $row ) {
-			$cells[ (int) $row->group_key ] = array(
-				'lines'     => (int) $row->line_count,
-				'units'     => self::flip( $row->qty ),
-				'cost'      => self::flip( $row->value ),
-				'retail'    => self::flip( $row->retail ),
-				'cost_gaps' => (int) $row->gaps,
-			);
+		foreach ( self::sums( $filters, array( 'group_key' => array( self::groupSql( $by ), array() ) ) ) as $row ) {
+			$cells[ (int) $row->group_key ] = self::cell( $row );
 		}
 		if ( 'category' === $by ) {
 			$cells = self::byCategory( $cells );
+		}
+		return self::rows( $filters, $by, $cells, $limit );
+	}
+
+	/**
+	 * What lines are grouped by.
+	 *
+	 * @param string $by One of GROUPS.
+	 * @return string SQL expression.
+	 */
+	private static function groupSql( $by ) {
+		switch ( $by ) {
+			case 'reason':
+				return LedgerQuery::reasonSql();
+			case 'user':
+				return 'user_id';
+			case 'location':
+				return 'COALESCE( location_id, 0 )';
+		}
+		return self::OWNER_SQL;
+	}
+
+	/**
+	 * Group cells to report rows: largest loss at cost first, cut to the
+	 * limit, then labelled and linked (only the rows kept).
+	 *
+	 * @param array<string, mixed>             $filters Ledger filters of the figures.
+	 * @param string                           $by      One of GROUPS.
+	 * @param array<int, array<string, mixed>> $cells   key => figures.
+	 * @param int                              $limit   Rows (0 = all).
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function rows( array $filters, $by, array $cells, $limit ) {
+		uksort(
+			$cells,
+			function ( $a, $b ) use ( $cells ) {
+				$x = $cells[ $a ];
+				$y = $cells[ $b ];
+				return $y['cost'] == $x['cost'] ? $y['units'] <=> $x['units'] : ( $y['cost'] <=> $x['cost'] ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Sums.
+			}
+		);
+		if ( $limit ) {
+			$cells = array_slice( $cells, 0, $limit, true );
 		}
 
 		$out = array();
@@ -234,7 +310,7 @@ class ShrinkageReport {
 					}
 					break;
 			}
-			$out[] = array_merge(
+			$row = array_merge(
 				array(
 					'key'   => 'location' === $by && ! $key ? null : $key,
 					'label' => self::label( $by, $key ),
@@ -242,57 +318,191 @@ class ShrinkageReport {
 				$cell,
 				array( 'ledger_url' => Labels::ledgerUrl( $drill ) )
 			);
-		}
-		usort(
-			$out,
-			function ( $a, $b ) {
-				return $b['cost'] == $a['cost'] ? $b['units'] <=> $a['units'] : ( $b['cost'] <=> $a['cost'] ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Sums.
+			if ( 'product' === $by ) {
+				$details         = ProductInfo::details( $key );
+				$row['sku']      = $details['sku'];
+				$row['edit_url'] = $details['edit_url'];
 			}
-		);
-		if ( 'product' === $by ) {
-			foreach ( $out as $i => $row ) {
-				$details               = ProductInfo::details( $row['key'] );
-				$out[ $i ]['sku']      = $details['sku'];
-				$out[ $i ]['edit_url'] = $details['edit_url'];
-			}
+			$out[] = $row;
 		}
-		return $limit ? array_slice( $out, 0, $limit ) : $out;
+		return $out;
 	}
 
 	/**
-	 * Shrinkage and sales per month: the 12 months up to the month the
-	 * range ends in, each with its ledger link.
+	 * The 12 months up to the month a date is in.
 	 *
-	 * @param array<string, mixed> $base Ledger filters (without shrinkage).
+	 * @param string $to Store date (Y-m-d).
+	 * @return array<int, array<string, mixed>> start (DateTimeImmutable), from, to (store dates).
+	 */
+	private static function months( $to ) {
+		$end    = \DateTimeImmutable::createFromFormat( '!Y-m-d', $to, wp_timezone() );
+		$months = array();
+		for ( $i = 11; $i >= 0; $i-- ) {
+			$month    = $end->modify( 'first day of this month' )->modify( '-' . $i . ' months' );
+			$months[] = array(
+				'start' => $month,
+				'from'  => $month->format( 'Y-m-d' ),
+				'to'    => $month->modify( 'last day of this month' )->format( 'Y-m-d' ),
+			);
+		}
+		return $months;
+	}
+
+	/**
+	 * Shrinkage and sales per month, each with its ledger link; the
+	 * shrinkage read in one pass over the months.
+	 *
+	 * @param array<string, mixed>             $base   Ledger filters (without shrinkage).
+	 * @param array<int, array<string, mixed>> $months See months().
+	 * @param array<int, array<string, mixed>> $sales  Sales figures per month.
 	 * @return array<int, array<string, mixed>> month ('Y-m'), label, cost, retail, units, sales, rate, ledger_url.
 	 */
-	public static function trend( array $base ) {
-		$end = \DateTimeImmutable::createFromFormat( '!Y-m-d', $base['to'], wp_timezone() );
+	private static function trend( array $base, array $months, array $sales ) {
+		$shrink = array_fill( 0, 12, self::emptyCell() );
+		$year   = array_merge(
+			$base,
+			array(
+				'from'      => $months[0]['from'],
+				'to'        => $months[11]['to'],
+				'shrinkage' => 1,
+			)
+		);
+		foreach ( self::sums( $year, array( 'month' => self::rangeKey( $months ) ) ) as $row ) {
+			if ( null !== $row->month ) {
+				$shrink[ (int) $row->month ] = self::cell( $row );
+			}
+		}
+
 		$out = array();
-		for ( $i = 11; $i >= 0; $i-- ) {
-			$month  = $end->modify( 'first day of this month' )->modify( '-' . $i . ' months' );
-			$range  = array_merge(
-				$base,
-				array(
-					'from' => $month->format( 'Y-m-d' ),
-					'to'   => $month->modify( 'last day of this month' )->format( 'Y-m-d' ),
-				)
-			);
-			$shrink = self::figures( array_merge( $range, array( 'shrinkage' => 1 ) ) );
-			$sales  = self::sales( $range );
-			$out[]  = array(
-				'month'      => $month->format( 'Y-m' ),
-				'label'      => wp_date( 'M Y', $month->getTimestamp() ),
-				'units'      => $shrink['units'],
-				'cost'       => $shrink['cost'],
-				'retail'     => $shrink['retail'],
-				'lines'      => $shrink['lines'],
-				'sales'      => $sales['retail'],
-				'rate'       => self::rate( $shrink, $sales ),
-				'ledger_url' => $shrink['ledger_url'],
+		foreach ( $months as $i => $month ) {
+			$out[] = array(
+				'month'      => $month['start']->format( 'Y-m' ),
+				'label'      => wp_date( 'M Y', $month['start']->getTimestamp() ),
+				'units'      => $shrink[ $i ]['units'],
+				'cost'       => $shrink[ $i ]['cost'],
+				'retail'     => $shrink[ $i ]['retail'],
+				'lines'      => $shrink[ $i ]['lines'],
+				'sales'      => $sales[ $i ]['retail'],
+				'rate'       => self::rate( $shrink[ $i ], $sales[ $i ] ),
+				'ledger_url' => Labels::ledgerUrl(
+					array_merge(
+						$base,
+						array(
+							'from'      => $month['from'],
+							'to'        => $month['to'],
+							'shrinkage' => 1,
+						)
+					)
+				),
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * Sums of the lines matching ledger filters, grouped by some keys: one
+	 * pass over the ledger.
+	 *
+	 * @param array<string, mixed>                                $filters Ledger filters.
+	 * @param array<string, array<int, string|array<int, mixed>>> $keys    alias => array( SQL expression, its placeholder values ).
+	 * @return object[] Rows: the key aliases, line_count, qty, value, retail, gaps.
+	 */
+	private static function sums( array $filters, array $keys ) {
+		global $wpdb;
+		$where = LedgerQuery::where( LedgerQuery::sanitize( $filters ) );
+		if ( null === $where ) {
+			return array();
+		}
+		list( $sql_where, $where_params ) = $where;
+
+		$select = array();
+		$params = array();
+		foreach ( $keys as $alias => $key ) {
+			$select[] = $key[0] . ' AS ' . $alias;
+			$params   = array_merge( $params, $key[1] );
+		}
+		$params = array_merge( $params, $where_params );
+		$table  = Ledger::tableName();
+		$sql    = 'SELECT ' . implode( ', ', $select ) . ", COUNT(*) AS line_count, SUM( qty_change ) AS qty, SUM( ROUND( qty_change * COALESCE( unit_cost, unit_price, 0 ), 4 ) ) AS value, SUM( ROUND( qty_change * COALESCE( unit_price, 0 ), 4 ) ) AS retail, SUM( unit_cost IS NULL AND qty_change <> 0 ) AS gaps FROM {$table} WHERE {$sql_where} GROUP BY " . implode( ', ', array_keys( $keys ) );
+		return $params ? $wpdb->get_results( $wpdb->prepare( $sql, $params ) ) : $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; the WHERE comes from LedgerQuery (placeholders only), the keys are this class's expressions with placeholders.
+	}
+
+	/**
+	 * Which of some date ranges a line falls in, as LedgerQuery::where()
+	 * turns their dates into times; NULL for none.
+	 *
+	 * @param array<int, array<string, mixed>> $ranges from, to (store dates).
+	 * @return array<int, string|array<int, string>> SQL expression, its placeholder values.
+	 */
+	private static function rangeKey( array $ranges ) {
+		$sql    = 'CASE';
+		$params = array();
+		foreach ( array_values( $ranges ) as $i => $range ) {
+			$sql     .= ' WHEN created_at >= %s AND created_at <= %s THEN ' . (int) $i;
+			$params[] = get_gmt_from_date( $range['from'] . ' 00:00:00' );
+			$params[] = get_gmt_from_date( $range['to'] . ' 23:59:59' );
+		}
+		return array( $sql . ' END', $params );
+	}
+
+	/**
+	 * A row of sums as loss figures.
+	 *
+	 * @param object $row line_count, qty, value, retail, gaps.
+	 * @return array<string, mixed> lines, units, cost, retail, cost_gaps.
+	 */
+	private static function cell( $row ) {
+		return array(
+			'lines'     => (int) $row->line_count,
+			'units'     => self::flip( $row->qty ),
+			'cost'      => self::flip( $row->value ),
+			'retail'    => self::flip( $row->retail ),
+			'cost_gaps' => (int) $row->gaps,
+		);
+	}
+
+	/**
+	 * No lines.
+	 *
+	 * @return array<string, mixed> lines, units, cost, retail, cost_gaps.
+	 */
+	private static function emptyCell() {
+		return array(
+			'lines'     => 0,
+			'units'     => 0.0,
+			'cost'      => 0.0,
+			'retail'    => 0.0,
+			'cost_gaps' => 0,
+		);
+	}
+
+	/**
+	 * Two sets of loss figures added up.
+	 *
+	 * @param array<string, mixed> $a Figures.
+	 * @param array<string, mixed> $b Figures.
+	 * @return array<string, mixed>
+	 */
+	private static function add( array $a, array $b ) {
+		return array(
+			'lines'     => $a['lines'] + $b['lines'],
+			'units'     => round( $a['units'] + $b['units'], 4 ),
+			'cost'      => round( $a['cost'] + $b['cost'], 4 ),
+			'retail'    => round( $a['retail'] + $b['retail'], 4 ),
+			'cost_gaps' => $a['cost_gaps'] + $b['cost_gaps'],
+		);
+	}
+
+	/**
+	 * Loss figures with the link to their lines.
+	 *
+	 * @param array<string, mixed> $cell    Figures.
+	 * @param array<string, mixed> $filters Ledger filters of those lines.
+	 * @return array<string, mixed> lines, units, cost, retail, cost_gaps, ledger_url.
+	 */
+	private static function figures( array $cell, array $filters ) {
+		$cell['ledger_url'] = Labels::ledgerUrl( $filters );
+		return $cell;
 	}
 
 	/**

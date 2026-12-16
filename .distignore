@@ -24,3 +24,4 @@ webpack.config.js
 phpstan.neon.dist
 /test-results
 /playwright-report
+/Cli/Dev

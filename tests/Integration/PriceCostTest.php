@@ -350,6 +350,132 @@ class PriceCostTest extends TestCase {
 		$this->assertSame( 1.75, CostResolver::unitCost( $a ) );
 	}
 
+	/**
+	 * Bulk cost and price (valuation "now", period report closing today):
+	 * the same figures as loading each product, with Cost of Goods off and
+	 * on, for simple products, a zero cost, and variations with their own
+	 * cost, their parent's and an additive cost. Ids that are not products
+	 * are left out, as wc_get_product() would.
+	 *
+	 * @return void
+	 */
+	public function test_bulk_current_values_match_each_product() {
+		// WooCommerce saves Cost of Goods values only while the feature is on.
+		$this->enableCogs();
+		$a = $this->product();
+		$a->update_meta_data( CostResolver::META, '4' );
+		$a->set_cogs_value( 4.5 );
+		$a->save();
+		$b = $this->product();
+		$b->set_regular_price( '' );
+		$b->save();
+		$c = $this->product();
+		$c->update_meta_data( CostResolver::META, '0' );
+		$c->set_cogs_value( 0.0 );
+		$c->save();
+		list( $parent, $first ) = $this->variable();
+		$parent->update_meta_data( CostResolver::META, '3' );
+		$parent->set_cogs_value( 2.0 );
+		$parent->save();
+		list( , $second ) = $this->variable();
+		$second->set_parent_id( $parent->get_id() );
+		$second->update_meta_data( CostResolver::META, '1.5' );
+		$second->set_cogs_value( 1.0 );
+		$second->set_cogs_value_is_additive( true );
+		$second->save();
+		list( , $third ) = $this->variable();
+		$third->set_parent_id( $parent->get_id() );
+		$third->set_cogs_value( 0.0 );
+		$third->save();
+		$page = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_title'  => 'SIA not a product',
+				'post_status' => 'draft',
+			)
+		);
+		$ids  = array( $a->get_id(), $b->get_id(), $c->get_id(), $parent->get_id(), $first->get_id(), $second->get_id(), $third->get_id(), $page, PHP_INT_MAX >> 8 );
+
+		$expected = function () use ( $ids ) {
+			$out = array();
+			foreach ( $ids as $id ) {
+				$product = wc_get_product( $id );
+				if ( $product ) {
+					$price      = $product->get_price( 'edit' );
+					$out[ $id ] = array(
+						'cost'  => CostResolver::unitCost( $product ),
+						'price' => is_numeric( $price ) ? (float) $price : null,
+					);
+				}
+			}
+			ksort( $out );
+			return $out;
+		};
+		$bulk     = function () use ( $ids ) {
+			$out = CostResolver::currentValues( $ids );
+			ksort( $out );
+			return $out;
+		};
+
+		// Products are cached as objects with their Cost of Goods values, so
+		// switching the feature needs a cache flush.
+		remove_all_filters( self::COGS_OPTION );
+		wp_cache_flush();
+		try {
+			$this->assertFalse( CostResolver::cogsEnabled() );
+			$off = $expected();
+			$this->assertCount( 7, $off );
+			$this->assertSame( 1.5, $off[ $second->get_id() ]['cost'] );
+			$this->assertSame( 3.0, $off[ $first->get_id() ]['cost'], 'A variation without its own cost uses the parent cost.' );
+			$this->assertSame( $off, $bulk(), 'Cost of Goods off.' );
+
+			$this->enableCogs();
+			wp_cache_flush();
+			$on = $expected();
+			$this->assertSame( 3.0, $on[ $second->get_id() ]['cost'], 'Additive: parent + variation.' );
+			$this->assertNull( $on[ $c->get_id() ]['cost'], 'A product cost of 0 is no cost.' );
+			$this->assertSame( 0.0, $on[ $third->get_id() ]['cost'], 'A variation may cost 0.' );
+			$this->assertSame( $on, $bulk(), 'Cost of Goods on.' );
+
+			add_filter(
+				'ext_sia_unit_cost',
+				function ( $cost ) {
+					return null === $cost ? null : $cost + 1;
+				}
+			);
+			$this->assertSame( $expected(), $bulk(), 'With a cost filter, the filter runs.' );
+		} finally {
+			wp_delete_post( $page, true );
+		}
+	}
+
+	/**
+	 * Valuation "now" reads costs and prices in a few queries, not one or
+	 * more per product: with 50,000 products the valuation and the period
+	 * report took over a minute (testing phase 6, bug 8).
+	 *
+	 * @return void
+	 */
+	public function test_current_values_are_read_in_bulk() {
+		global $wpdb;
+		$ids = array();
+		for ( $i = 0; $i < 40; $i++ ) {
+			$product = $this->product();
+			$product->update_meta_data( CostResolver::META, (string) ( $i + 1 ) );
+			$product->save();
+			$ids[] = $product->get_id();
+		}
+		wp_cache_flush();
+		$method = new \ReflectionMethod( \EXT_SIA\Services\Reports\StockAsOf::class, 'currentValues' );
+		$method->setAccessible( true );
+		$before = $wpdb->num_queries;
+		$values = $method->invoke( null, $ids );
+		$this->assertLessThanOrEqual( 5, $wpdb->num_queries - $before );
+		$this->assertCount( 40, $values );
+		$this->assertSame( 40.0, $values[ $ids[39] ]['cost'] );
+		$this->assertSame( 10.0, $values[ $ids[39] ]['price'] );
+	}
+
 	/*
 	 * ------------------------------------------------------------------
 	 * Fallback cost field.

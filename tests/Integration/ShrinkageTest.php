@@ -179,6 +179,101 @@ class ShrinkageTest extends TestCase {
 	}
 
 	/**
+	 * The dashboard reads the ledger in a fixed number of passes, and
+	 * reasons as they stand come from the short list of corrected lines,
+	 * not a lookup per line: with 2 million lines the dashboard took over
+	 * two minutes (testing phase 6, bug 9).
+	 */
+	public function test_report_reads_the_ledger_in_few_passes() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
+		list( , , , $top ) = $this->scenario();
+		$table             = Ledger::tableName();
+		$queries           = array();
+		$capture           = function ( $sql ) use ( &$queries, $table ) {
+			if ( false !== strpos( $sql, $table ) && false !== stripos( $sql, 'SUM(' ) ) {
+				$queries[] = $sql;
+			}
+			return $sql;
+		};
+		add_filter( 'query', $capture );
+		try {
+			$report = ShrinkageReport::run( $this->input( $top ) );
+		} finally {
+			remove_filter( 'query', $capture );
+		}
+		$this->assertEquals( 36, $report['totals']['cost'] );
+		$this->assertLessThanOrEqual( 4, count( $queries ), 'Shrinkage by period and product, by reason, staff and location, by month; sales by period and month.' );
+		foreach ( $queries as $sql ) {
+			$this->assertStringNotContainsString( 'corrects_id =', $sql, 'No lookup per line.' );
+		}
+	}
+
+	/**
+	 * A group shows its top rows, and only those rows look up their product:
+	 * with 30,000 products in the shrinkage, labelling every row made the
+	 * dashboard take a minute (testing phase 6, bug 10).
+	 */
+	public function test_groups_label_only_the_rows_shown() {
+		global $wpdb;
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines for products that do not exist; stock is not changed.' );
+		$damaged = (int) ReasonRepository::findBySlug( 'damaged' )->id;
+		$ids     = array();
+		$add     = function ( $from, $to, $loss ) use ( &$ids, $damaged ) {
+			for ( $i = $from; $i <= $to; $i++ ) {
+				$id               = 990000000 + $i;
+				$ids[]            = $id;
+				$this->products[] = $id;
+				$this->line( $id, 0, '2026-03-02', 'adjustment', -$loss( $i ), 1, 2, $damaged, 0 );
+			}
+		};
+		$lookups = function () use ( &$ids, $wpdb ) {
+			$filters = array(
+				'product'   => $ids,
+				'shrinkage' => 1,
+				'from'      => '2026-03-01',
+				'to'        => '2026-03-31',
+			);
+			wp_cache_flush();
+			$count = 0;
+			$spy   = function ( $sql ) use ( &$count, $wpdb ) {
+				if ( false !== strpos( $sql, $wpdb->posts ) ) {
+					++$count;
+				}
+				return $sql;
+			};
+			add_filter( 'query', $spy );
+			try {
+				$rows = ShrinkageReport::groups( $filters, 'product', 3 );
+			} finally {
+				remove_filter( 'query', $spy );
+			}
+			return array( $rows, $count );
+		};
+
+		$add(
+			1,
+			5,
+			function ( $i ) {
+				return 100 + $i;
+			}
+		);
+		list( $rows, $few ) = $lookups();
+		$this->assertSame( array( 990000005, 990000004, 990000003 ), wp_list_pluck( $rows, 'key' ), 'Largest loss first.' );
+		$this->assertSame( 'Deleted product #990000005', $rows[0]['label'] );
+
+		$add(
+			6,
+			40,
+			function ( $i ) {
+				return $i - 5;
+			}
+		);
+		list( $rows, $many ) = $lookups();
+		$this->assertSame( array( 990000005, 990000004, 990000003 ), wp_list_pluck( $rows, 'key' ) );
+		$this->assertSame( $few, $many, 'More rows in the group, same product lookups.' );
+	}
+
+	/**
 	 * SPEC 7.5 acceptance: every figure links to a ledger view whose total
 	 * equals the figure.
 	 */

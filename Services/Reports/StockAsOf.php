@@ -359,28 +359,12 @@ class StockAsOf {
 	}
 
 	/**
-	 * Today's cost and price of products, loaded 500 at a time.
+	 * Today's cost and price of products, read in bulk.
 	 *
 	 * @param int[] $ids Product ids.
 	 * @return array<int, array<string, float|null>> id => cost, price.
 	 */
 	private static function currentValues( array $ids ) {
-		$out = array();
-		foreach ( array_chunk( $ids, 500 ) as $chunk ) {
-			_prime_post_caches( $chunk, false, true );
-			foreach ( $chunk as $id ) {
-				$product = wc_get_product( $id );
-				if ( ! $product ) {
-					continue;
-				}
-				$price      = $product->get_price( 'edit' );
-				$out[ $id ] = array(
-					'cost'  => CostResolver::unitCost( $product ),
-					'price' => is_numeric( $price ) ? (float) $price : null,
-				);
-			}
-			wp_cache_flush_runtime();
-		}
-		return $out;
+		return CostResolver::currentValues( $ids );
 	}
 }

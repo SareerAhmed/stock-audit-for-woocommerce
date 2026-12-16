@@ -92,6 +92,156 @@ class CostResolver {
 	}
 
 	/**
+	 * Today's unit cost and selling price (`get_price( 'edit' )`) of many
+	 * products. Same figures as unitCost() and the product object, but read
+	 * from the database in a few queries per 1,000 products instead of
+	 * loading every product: a valuation of 50,000 products took over a
+	 * minute that way (testing phase 6). When a filter can change a cost
+	 * (ours, or WooCommerce's Cost of Goods filters), products are loaded as
+	 * before so the filters run.
+	 *
+	 * @param int[] $ids Product or variation ids.
+	 * @return array<int, array<string, float|null>> id => cost, price (ids that are not products are left out).
+	 */
+	public static function currentValues( array $ids ) {
+		$ids = array_values( array_unique( array_filter( array_map( 'intval', $ids ) ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$cogs = self::cogsEnabled();
+		if ( has_filter( 'ext_sia_unit_cost' ) || ( $cogs && ( has_filter( 'woocommerce_load_product_cogs_value' ) || has_filter( 'woocommerce_load_product_cogs_is_additive_flag' ) || has_filter( 'woocommerce_get_product_cogs_total_value' ) ) ) ) {
+			return self::loadedValues( $ids );
+		}
+
+		global $wpdb;
+		$out = array();
+		foreach ( array_chunk( $ids, 1000 ) as $chunk ) {
+			$in    = implode( ',', $chunk );
+			$posts = $wpdb->get_results( "SELECT ID, post_type, post_parent FROM {$wpdb->posts} WHERE ID IN ({$in}) AND post_type IN ( 'product', 'product_variation' )", OBJECT_K ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Products are posts; ids are integers.
+			if ( ! $posts ) {
+				continue;
+			}
+			$parents = array();
+			foreach ( $posts as $post ) {
+				if ( 'product_variation' === $post->post_type && (int) $post->post_parent ) {
+					$parents[] = (int) $post->post_parent;
+				}
+			}
+			$cost_key = $cogs ? self::COGS_META : self::META;
+			$meta     = self::metaValues( array_keys( $posts ), array( '_price', $cost_key, '_cogs_value_is_additive' ) );
+			$parent   = self::metaValues( array_unique( $parents ), array( $cost_key ) );
+			foreach ( $posts as $id => $post ) {
+				$id         = (int) $id;
+				$own        = isset( $meta[ $id ][ $cost_key ] ) ? $meta[ $id ][ $cost_key ] : '';
+				$up         = (int) $post->post_parent;
+				$above      = 'product_variation' === $post->post_type && isset( $parent[ $up ][ $cost_key ] ) ? $parent[ $up ][ $cost_key ] : '';
+				$price      = isset( $meta[ $id ]['_price'] ) ? $meta[ $id ]['_price'] : '';
+				$additive   = isset( $meta[ $id ]['_cogs_value_is_additive'] ) && 'yes' === $meta[ $id ]['_cogs_value_is_additive'];
+				$variation  = 'product_variation' === $post->post_type;
+				$out[ $id ] = array(
+					'cost'  => $cogs ? self::cogsCost( $own, $above, $variation, $additive ) : self::metaCost( $own, $above, $variation && $up ),
+					'price' => is_numeric( $price ) ? (float) $price : null,
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The same as currentValues(), but by loading each product, so filters run.
+	 *
+	 * @param int[] $ids Product ids.
+	 * @return array<int, array<string, float|null>> id => cost, price.
+	 */
+	private static function loadedValues( array $ids ) {
+		$out = array();
+		foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+			_prime_post_caches( $chunk, false, true );
+			foreach ( $chunk as $id ) {
+				$product = wc_get_product( $id );
+				if ( ! $product ) {
+					continue;
+				}
+				$price      = $product->get_price( 'edit' );
+				$out[ $id ] = array(
+					'cost'  => self::unitCost( $product ),
+					'price' => is_numeric( $price ) ? (float) $price : null,
+				);
+			}
+			wp_cache_flush_runtime();
+		}
+		return $out;
+	}
+
+	/**
+	 * The first value of some meta keys for some posts, as
+	 * get_post_meta( $id, $key, true ) returns it.
+	 *
+	 * @param int[]    $ids  Post ids.
+	 * @param string[] $keys Meta keys.
+	 * @return array<int, array<string, string>> id => key => value.
+	 */
+	private static function metaValues( array $ids, array $keys ) {
+		global $wpdb;
+		if ( ! $ids ) {
+			return array();
+		}
+		$in   = implode( ',', array_map( 'intval', $ids ) );
+		$keys = array_values( array_unique( $keys ) );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id IN ({$in}) AND meta_key IN (" . implode( ',', array_fill( 0, count( $keys ), '%s' ) ) . ') ORDER BY meta_id', $keys ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Product meta; ids are integers, one placeholder per key.
+		$out  = array();
+		foreach ( $rows as $row ) {
+			if ( ! isset( $out[ (int) $row->post_id ][ $row->meta_key ] ) ) {
+				$out[ (int) $row->post_id ][ $row->meta_key ] = (string) $row->meta_value;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The same as fromMeta(), on stored values.
+	 *
+	 * @param string $own       The product's `_ext_sia_cost`.
+	 * @param string $above     The parent's, for a variation.
+	 * @param bool   $variation Whether it is a variation with a parent.
+	 * @return float|null
+	 */
+	private static function metaCost( $own, $above, $variation ) {
+		if ( is_numeric( $own ) ) {
+			return (float) $own;
+		}
+		return $variation && is_numeric( $above ) ? (float) $above : null;
+	}
+
+	/**
+	 * The same as fromCogs(), on stored values, following WooCommerce: a product's value
+	 * of 0 is no value; a variation's total is its own value, or its
+	 * parent's when it has none, or both added up when "additive" is set.
+	 *
+	 * @param string $own       The product's `_cogs_total_value`.
+	 * @param string $above     The parent's, for a variation.
+	 * @param bool   $variation Whether it is a variation.
+	 * @param bool   $additive  The variation's "additive" flag.
+	 * @return float|null
+	 */
+	private static function cogsCost( $own, $above, $variation, $additive ) {
+		$own_value = '' === $own ? null : (float) $own;
+		if ( ! $variation ) {
+			return null === $own_value || 0.0 === $own_value ? null : $own_value;
+		}
+		$parent_value = '' === $above ? null : (float) $above;
+		$parent_value = 0.0 === $parent_value ? null : $parent_value;
+		if ( null === $own_value && null === $parent_value ) {
+			return null;
+		}
+		$parent_effective = null === $parent_value ? 0.0 : $parent_value;
+		if ( $additive ) {
+			return $parent_effective + ( null === $own_value ? 0.0 : $own_value );
+		}
+		return null === $own_value ? $parent_effective : $own_value;
+	}
+
+	/**
 	 * Cost to value stock at: the unit cost, or the selling price with the gap
 	 * flagged when there is no cost (SPEC 7.6).
 	 *

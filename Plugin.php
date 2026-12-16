@@ -103,6 +103,10 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 			\EXT_SIA\Cli\ExportCommand::register();
 			\EXT_SIA\Cli\DemoCommand::register();
 			\EXT_SIA\Cli\VerifyCommand::register();
+			// Development only: Cli/Dev is not in the release zip (.distignore).
+			if ( class_exists( \EXT_SIA\Cli\Dev\SeedCommand::class ) ) {
+				\EXT_SIA\Cli\Dev\SeedCommand::register();
+			}
 		}
 	}
 

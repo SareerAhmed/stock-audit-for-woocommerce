@@ -312,8 +312,7 @@ class LedgerQuery {
 			$params = array_merge( $params, $f['line'] );
 		}
 		if ( isset( $f['reason'] ) ) {
-			$sql[]  = self::reasonSql() . ' IN (' . self::placeholders( $f['reason'], '%d' ) . ')';
-			$params = array_merge( $params, $f['reason'] );
+			$sql[] = self::reasonInSql( $f['reason'] );
 		}
 		if ( isset( $f['shrinkage'] ) ) {
 			$sql[] = self::shrinkageSql();
@@ -359,15 +358,68 @@ class LedgerQuery {
 
 	/**
 	 * A line's reason as it stands: the reason of its latest zero-quantity
-	 * correction (a wrong reason put right, SPEC 7.1), else its own. Uses
-	 * the `corrects_id` index (DB version 7). Unqualified columns refer to
-	 * the ledger table of the outer query.
+	 * correction (a wrong reason put right, SPEC 7.1), else its own.
+	 * Corrected lines are few, so they are read first (correctedReasons())
+	 * and named in the expression; every other line reads its own column.
+	 * Unqualified columns refer to the ledger table of the outer query.
 	 *
-	 * @return string SQL expression.
+	 * @return string SQL expression (integers only).
 	 */
 	public static function reasonSql() {
+		$table     = Ledger::tableName();
+		$corrected = self::correctedReasons();
+		if ( ! $corrected ) {
+			return "{$table}.reason_id";
+		}
+		$case = '';
+		foreach ( $corrected as $line_id => $reason_id ) {
+			$case .= ' WHEN ' . (int) $line_id . ' THEN ' . (int) $reason_id;
+		}
+		return "CASE WHEN {$table}.id IN (" . implode( ',', array_keys( $corrected ) ) . ") THEN CASE {$table}.id{$case} END ELSE {$table}.reason_id END";
+	}
+
+	/**
+	 * Lines whose reason as it stands (see reasonSql()) is one of some
+	 * reasons, as a condition that can use the ledger's reason index: the
+	 * line's own reason, except on corrected lines, which go by their
+	 * correction.
+	 *
+	 * @param int[] $reason_ids Reason ids.
+	 * @return string SQL condition (integers only).
+	 */
+	public static function reasonInSql( array $reason_ids ) {
+		$reason_ids = array_values( array_unique( array_map( 'intval', $reason_ids ) ) );
+		$keep       = array();
+		$drop       = array();
+		foreach ( self::correctedReasons() as $line_id => $reason_id ) {
+			if ( in_array( $reason_id, $reason_ids, true ) ) {
+				$keep[] = $line_id;
+			} else {
+				$drop[] = $line_id;
+			}
+		}
+		$own = $reason_ids ? 'reason_id IN (' . implode( ',', $reason_ids ) . ')' : '1=0';
+		if ( $drop ) {
+			$own .= ' AND id NOT IN (' . implode( ',', $drop ) . ')';
+		}
+		return $keep ? "( ( {$own} ) OR id IN (" . implode( ',', $keep ) . ') )' : "( {$own} )";
+	}
+
+	/**
+	 * Corrected lines and the reason they now have: the latest zero-quantity
+	 * correction with a reason (SPEC 7.1). Read on the `corrects_id` index.
+	 *
+	 * @return array<int, int> line id => reason id.
+	 */
+	public static function correctedReasons() {
+		global $wpdb;
 		$table = Ledger::tableName();
-		return "COALESCE( ( SELECT c.reason_id FROM {$table} c WHERE c.corrects_id = {$table}.id AND c.qty_change = 0 AND c.reason_id IS NOT NULL ORDER BY c.id DESC LIMIT 1 ), {$table}.reason_id )";
+		$rows  = $wpdb->get_results( "SELECT corrects_id, reason_id FROM {$table} WHERE corrects_id IS NOT NULL AND qty_change = 0 AND reason_id IS NOT NULL ORDER BY id" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; no user values. Not cached: a correction must show at once.
+		$out   = array();
+		foreach ( $rows as $row ) {
+			$out[ (int) $row->corrects_id ] = (int) $row->reason_id;
+		}
+		return $out;
 	}
 
 	/**
@@ -380,9 +432,11 @@ class LedgerQuery {
 	 * @return string SQL condition.
 	 */
 	public static function shrinkageSql() {
+		global $wpdb;
 		$reasons = Reasons::tableName();
 		$undo    = "'" . implode( "','", self::UNDO_TYPES ) . "'";
-		return self::reasonSql() . " IN ( SELECT r.id FROM {$reasons} r WHERE r.is_shrinkage = 1 ) AND ( ( type NOT IN ({$undo}) AND qty_change < 0 ) OR ( type IN ({$undo}) AND qty_change > 0 ) )";
+		$ids     = array_map( 'intval', $wpdb->get_col( "SELECT id FROM {$reasons} WHERE is_shrinkage = 1" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; no user values. Archived reasons included: past lines keep them.
+		return self::reasonInSql( $ids ) . " AND ( ( type NOT IN ({$undo}) AND qty_change < 0 ) OR ( type IN ({$undo}) AND qty_change > 0 ) )";
 	}
 
 	/**

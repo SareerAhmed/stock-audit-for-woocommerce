@@ -31,7 +31,7 @@ this plan, so it uses its own throwaway site:
 | 3 | PHPUnit integration tests | done |
 | 4 | Security audit | done |
 | 5 | E2E tests (Playwright) | done (browser specs written; they need a local run, see below) |
-| 6 | Load and concurrency | not started |
+| 6 | Load and concurrency | done (reports faster but still over 2 s, see item 2 below) |
 | 7 | Compatibility matrix | not started |
 | 8 | Production build + QIT | not started |
 | 9 | Final review | not started |
@@ -256,7 +256,10 @@ Ran:
 Could not run here:
 - **The `chromium` and `mobile` projects (11 tests).** This test machine blocks
   browser downloads, and `npx playwright install chromium` was refused, so there is no
-  browser to drive. I did not work around that. To run them on your machine:
+  browser to drive. I did not work around that. Also tried on 2026-12-16 after you
+  asked whether this could run here: no browser is installed anywhere on the machine,
+  and Ubuntu's `chromium-browser` and `firefox` packages are only stubs for snap,
+  which cannot run in this container. To run them on your machine:
   `npx playwright install chromium`, then
   `WP_BASE_URL=http://localhost/wordpress EXT_SIA_E2E_DEBUG_LOG=/path/to/wp-content/debug.log npm run test:e2e`
   (`WP_USERNAME` and `WP_PASSWORD` default to admin/admin). These specs have never
@@ -285,6 +288,91 @@ the change in stock.
 
 None in phase 5.
 
+## Phase 6 — Load and concurrency (done, 2026-12-16)
+
+New, dev only: `wp ext-sia dev seed` (`Cli/Dev/SeedCommand.php`, `Cli/Dev/LoadSeeder.php`,
+BUILD-PLAN N16). It registers only when `WP_ENVIRONMENT_TYPE` is `local` or
+`development`, and `.distignore` keeps `Cli/Dev` out of the zip. Seeded with
+`wp ext-sia dev seed --products=50000 --lines=2000000 --yes`: 50,000 products (SKU
+`SEED-…`, meta `_ext_sia_seed`, 10 "Load test" categories) and 2,000,000 ledger lines over
+24 months (about 1.37M sales). Ledger table: 271 MB data, 549 MB indexes. The site's
+database was dumped before seeding and restored afterwards, so the seed is gone again.
+
+Database: MariaDB 10.11, 4 CPUs. Timings are taken with the default 128 MB InnoDB buffer
+pool (smaller than the ledger's indexes, so the worst case) and again with a 1 GB pool (a
+normal shop host). Each figure is one run; where several are given they are repeat runs.
+
+| Request (2M lines) | Before, 128 MB | After, 128 MB | After, 1 GB |
+|---|---|---|---|
+| Ledger, no filter (first page) | 46 / 34 / 28 ms | 49 / 48 / 40 ms | 50 / 32 / 35 ms |
+| Ledger: reason Damaged + user + last 90 days | 114 ms | 65 / 47 / 48 ms | 55 ms |
+| Totals for that filter | 1,706 ms | 209 / 207 / 220 ms | 15 ms |
+| Ledger: type sale + category + last 30 days | 273 ms | 288 / 113 / 127 ms | 94 ms |
+| Totals for that filter | 2,020 ms | 2,471 / 2,753 / 2,181 ms | 210 / 185 ms |
+| Ledger: busiest product + manual + 1 year | 20 ms | 14 ms | 11 ms |
+| Ledger: shrinkage + source admin + 12 months | 86 ms | 94 / 73 ms | 60 ms |
+| Totals for that filter | 1,905 ms | 3,856 / 3,329 / 3,308 ms | 267 / 253 ms |
+| Filter options (cached after the first call) | 1,763 ms, then 5 ms | 7 ms | 606 ms, then 3 ms |
+| Shrinkage report, 12 months | **131,832 ms** | 11,322 / 10,347 / 11,620 ms | 3,400–3,700 ms |
+| Period report, 1 year | **77,499 ms** | 12,272 / 12,263 / 12,636 ms | 7,432 ms |
+| Valuation, today | **74,379 ms** | 3,002 / 3,189 / 3,198 ms | 2,843 ms |
+| Valuation, 6 months ago | 7,100 ms | 7,149 / 6,743 / 6,623 ms | 3,208 ms |
+
+Result against the 2 s goal: every ledger page with 3 filters is under 2 s (all under
+300 ms). The totals row under the list is under 2 s on a 1 GB pool; on a 128 MB pool two
+filters take 2.2–3.9 s. The reports are 10–20 times faster but still above 2 s (see
+"Still slow" below).
+
+Checkout: a 10-line order set to processing on the seeded store, 5 runs. Every run wrote
+exactly 10 `sale` lines and made exactly 10 writes to the plugin's tables (one INSERT per
+line, nothing else). The plugin's queries took 7.6–12 ms of a 262–420 ms status change.
+
+Two counters scanning at once: `CountsTest::test_two_counters_at_once_never_lose_or_double_a_scan`
+(two PHP processes, 40 scans each, every scan sent twice like an offline retry) run 100
+times in a row on the seeded store: **100 passed**, no scan lost or doubled.
+
+Two shoppers buying the last unit: a new product with stock 1, two Store API carts, and
+both checkouts posted at the same moment to a 4-worker PHP server, 21 times. Every time
+one checkout got the order (200) and the other was refused with "Not enough units" (403);
+stock ended at 0 with exactly one `sale` line (plus the `stock_status` instock →
+outofstock setting line) and the ledger sum equal to the stock. `wp ext-sia verify`
+afterwards: "The ledger adds up: 50064 products, 2000345 lines, 1424032 order items, 22
+counts and adjustments checked." (26 s.)
+
+EXPLAIN: each ledger filter has an index that leads with it (`product_created`,
+`parent_created`, `reason_created`, `user_created`, `location_created`, `type_created`,
+`order_id`, `event_id`, `corrects_id`, `created_at`). List pages walk the primary key
+backwards and stop at the page size; a single product uses `product_created`; an order
+uses `order_id`. No index was added or removed. One finding: on a 128 MB pool the
+"shrinkage + source admin" totals got slower after bug 9's fix (1.9 s → 3.3 s), because
+the optimizer now picks `reason_created` and its 86,000 row lookups miss the small pool.
+The same query takes 1.2 s if that index is ignored, but 28–30 s if `created_at` is forced
+instead, so an index hint would be a bet on one data shape. I left the optimizer's choice;
+with a 1 GB pool the query takes 0.25 s.
+
+Still slow (not fixed, needs your decision, see "Waiting for Sareer" item 2): at 1 GB the
+period report spends 2.2 s finding the opening stock, 2.0 s reading closing stock and 2.0 s
+summing movements, and the shrinkage report 3.4–3.7 s summing 12 months. All are single
+grouped scans over a year of lines now. Going under 2 s needs pre-computed monthly totals.
+
+Ran after the fixes (on the site's own data, restored after the load runs):
+`composer lint`, `composer phpcs`, `composer phpstan`: clean. PHPUnit, HPOS on and off:
+174 tests (4 new), 0 failures, 6 skipped (the same 6 that need paid plugins).
+`wp ext-sia verify`: clean (41 products, 80 lines, 12 order items, 22 counts and
+adjustments), exit 0.
+
+### Bugs found
+
+Three, all fixed (8–10).
+
+### Bugs fixed
+
+| # | Where | Cause | Fix | Test |
+|---|---|---|---|---|
+| 8 | `Services/Reports/StockAsOf.php:367`, now `Services/Cost/CostResolver.php:106` | Valuation "today" and the period report's closing stock loaded every product with `wc_get_product()` to read its price and cost: 50,000 product loads, 74 s. | `CostResolver::currentValues()` reads `_price`, the cost meta and the parents' cost for 1,000 products per query and applies the same rules as `unitCost()` (COGS on or off, additive variations, parent fallback). If a site filters the cost (`ext_sia_unit_cost`) or WooCommerce's COGS loading, it still loads each product so the filters apply. Searched: Valuation and Period details already load only the rows on the page; `CountBuilder` and `CyclePlanner` load only a chosen list. | `PriceCostTest::test_bulk_current_values_match_each_product`, `PriceCostTest::test_current_values_are_read_in_bulk` (87 queries for 40 products before; failed) |
+| 9 | `Services/Ledger/LedgerQuery.php:315`, `:368`–`:434`; `Services/Reports/ShrinkageReport.php:101` | The reason filter wrapped every line in a subquery looking for a later reason correction, so MariaDB could not use the reason index and ran the subquery for each of 2M lines. The shrinkage report ran 33 such scans (totals, previous period, each grouping, each month). | Corrections are few, so they are read once (`correctedReasons()`) and the filter becomes `reason_id IN (…)` with the corrected line ids added or removed (`reasonInSql()`); the report reads the ledger in 4 grouped passes. Searched: no other query uses the correlated reason subquery. | `ShrinkageTest::test_report_reads_the_ledger_in_few_passes` (33 queries before; failed) |
+| 10 | `Services/Reports/ShrinkageReport.php:270` | The "by product" group looked up a name, SKU and link for every product with a loss (32,540 on the seed, about 97,000 queries) before keeping the top 10. | Sort and cut to the top rows first, then look up only those. Searched: Valuation and Period pages already cut before looking up. | `ShrinkageTest::test_groups_label_only_the_rows_shown` (320 lookups for 40 rows before, 40 for 5; failed) |
+
 ## Waiting for Sareer
 
 1. **Stock per location (Multi Locations): reports add the product total once per
@@ -312,3 +400,17 @@ None in phase 5.
      tests pass). The direct database check no longer misreads location lines
      (bug 4, fixed).
 
+2. **Reports on very large stores: pre-computed monthly totals?** (Found in phase 6,
+   2026-12-16.)
+   - What happens: with 2 million ledger lines, after the phase 6 fixes, the 12-month
+     shrinkage report takes about 3.5 s and the 1-year period report about 7.4 s on a
+     1 GB database buffer (11 s and 12 s on a 128 MB buffer). Ledger pages are all
+     under 0.3 s.
+   - Why I stopped: the remaining time is one grouped scan over a year of lines per
+     figure. Going under 2 s needs a new table of monthly totals per product (kept up
+     to date on every ledger write, with a background job to rebuild it), which is a
+     design addition SPEC does not describe.
+   - Options: **A (I suggest this):** keep it as it is for 1.0 and note in the docs that
+     very large stores should export those reports, which already runs in the
+     background (`Services/Export/ExportBuilder.php`).
+     **B:** add the monthly totals table in 1.0.
