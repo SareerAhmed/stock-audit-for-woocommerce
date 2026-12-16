@@ -8,6 +8,7 @@
 namespace EXT_SIA\Services\Anomalies\Rules;
 
 use EXT_SIA\Models\Ledger;
+use EXT_SIA\Services\Ledger\PluginResolver;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -73,7 +74,7 @@ class SyncOverwrite extends Rule {
 			'severity'   => 'critical',
 			'details'    => array(
 				'order_id' => (int) $sale->order_id,
-				'source'   => (string) $line['source'],
+				'source'   => PluginResolver::sourceLabel( isset( $line['type'] ) ? (string) $line['type'] : '', (string) $line['source'] ),
 				'qty'      => (float) $line['qty_after'],
 			),
 		);

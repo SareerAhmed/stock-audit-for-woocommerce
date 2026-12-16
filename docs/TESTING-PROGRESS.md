@@ -34,7 +34,7 @@ this plan, so it uses its own throwaway site:
 | 6 | Load and concurrency | done (reports faster but still over 2 s, see item 2 below) |
 | 7 | Compatibility matrix | done |
 | 8 | Production build + QIT | done, except the QIT run (item 3 below) |
-| 9 | Final review | not started |
+| 9 | Final review | done |
 
 ## Phase 1 — Static analysis (done, 2026-12-16)
 
@@ -476,6 +476,64 @@ concurrency test works on a network.
 ### Bugs found
 
 None in this phase.
+
+## Phase 9 — Final review (done, 2026-12-16)
+
+The feature table is in `docs/FINAL-REVIEW.md`: every SPEC section 7 feature with its
+status, main file and the test or run that checks it, plus the sweeps below.
+
+What was run:
+
+- Sweeps for TODO/FIXME, strings that cannot be translated, dead code and functions
+  with no test (a name scan, because pcov and Xdebug cannot be downloaded here).
+- `npm run makepot` and a compare with the shipped `.pot`.
+- After the fixes: the whole matrix again (PHP 8.3 with HPOS on, off, on-sync and
+  off-sync; PHP 7.4 and 8.1 on and off; WordPress 7.1 / WooCommerce 11.2 on and off;
+  multisite on): **178 tests, 0 failures, 6 skipped** (paid plugins) on every run.
+  `composer lint`, `composer phpcs`, `composer phpstan`, `npm run lint:js` clean;
+  `wp ext-sia verify`: the ledger adds up. Release zip rebuilt: 510 files, no tests,
+  docs or dev commands in it.
+
+Results:
+
+- TODO/FIXME: none in the plugin's own code (only in the bundled PDF libraries under
+  `assets/vendor/`).
+- Translations: the `.pot` was 39 strings short (939, now 978). Regenerated; fr_FR and
+  ur merged with their 486 translations kept; `.mo` and script JSON rebuilt.
+  `package.json`: `makepot` also skips `bin`, `docs`, `dist` and `Cli/Dev`; `makejson`
+  falls back when WP-CLI has no `--no-purge`.
+- Dead code: `PluginResolver::nameFor()` was never called, which was a missing feature
+  (bug 14). Everything else that looked unused is called by name or is a reference
+  plugin helper kept on purpose.
+- No test at all: the demo store (`wp ext-sia demo`). Test added
+  (`DemoSeederTest::test_seed_then_remove`); it passed first time, no bug.
+  The `counts/{id}/schedule` REST route is called only by the browser specs; the
+  scheduling behind it has its own test.
+
+### Bugs found
+
+14. Ledger lines written by other plugins showed the plugin's folder name, not its name.
+
+### Bugs fixed
+
+14. **Other plugins shown by folder name instead of plugin name** (SPEC 7.1 "other
+    plugins, identified by plugin name").
+    - Cause: the ledger stores the plugin's folder slug as the source (right, it is
+      stable), and `PluginResolver::nameFor()` was written to turn it into the name
+      from the plugin header, but nothing called it. The ledger page, the filter list,
+      the product history panel, exports and the sync-overwrite flag all showed the
+      slug.
+    - Fix: `Services/Ledger/PluginResolver.php:111` `sourceLabel()`;
+      `Services/Ledger/LedgerQuery.php:565` adds `source_label` to every row and `:516`
+      / `:521` adds `source_labels` to the filter options; `Services/Export/ExportBuilder.php:569`
+      exports the name; `view/adminhtml/web/src/admin/components/LedgerTable.js:135`,
+      `FilterBar.js:47` and `view/adminhtml/templates/product/ledger-rows.php:53` show
+      it; `Services/Anomalies/Rules/SyncOverwrite.php:77` names the plugin in the flag.
+      The stored source stays the slug, so filters and saved views keep working.
+    - Test: `StockCaptureTest::test_third_party_plugin_is_shown_by_name` (a temporary
+      plugin with a header name; failed before the fix, passes now).
+    - Same mistake elsewhere: the price history rows have no source type, so they are
+      not affected; no other place shows a plugin source.
 
 ## Waiting for Sareer
 

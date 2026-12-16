@@ -50,7 +50,7 @@ endif;
 				<td>
 					<?php echo esc_html( Labels::type( $ext_sia_line['type'] ) ); ?>
 					<?php if ( '' !== $ext_sia_line['source'] && $ext_sia_line['source'] !== $ext_sia_line['type'] ) : ?>
-						<br><span class="description"><?php echo esc_html( $ext_sia_line['source'] ); ?></span>
+						<br><span class="description"><?php echo esc_html( isset( $ext_sia_line['source_label'] ) ? $ext_sia_line['source_label'] : $ext_sia_line['source'] ); ?></span>
 					<?php endif; ?>
 				</td>
 				<td>

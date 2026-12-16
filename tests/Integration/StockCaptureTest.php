@@ -517,6 +517,60 @@ class StockCaptureTest extends TestCase {
 	}
 
 	/**
+	 * SPEC 7.1: other plugins are identified by plugin name. The ledger keeps the folder
+	 * (stable, used by the filter) and shows the plugin's name on the ledger page, in the
+	 * source filter and in the ledger export.
+	 *
+	 * @return void
+	 */
+	public function test_third_party_plugin_is_shown_by_name() {
+		$a      = $this->product( 10 );
+		$folder = WP_PLUGIN_DIR . '/ext-sia-test-named-' . strtolower( wp_generate_password( 6, false, false ) );
+		$file   = $folder . '/caller.php';
+		$slug   = basename( $folder );
+		wp_mkdir_p( $folder );
+		$this->paths[] = $folder;
+		$this->paths[] = $file;
+		$function      = 'ext_sia_test_named_' . wp_generate_password( 8, false, false );
+		file_put_contents( $file, "<?php\n/**\n * Plugin Name: Ext Sia Test Warehouse Sync\n */\nfunction {$function}( \$id ) { wc_update_product_stock( \$id, 3, 'decrease' ); }\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		require $file;
+		wp_clean_plugins_cache( false );
+		\EXT_SIA\Services\Ledger\PluginResolver::flush();
+		\EXT_SIA\Services\Ledger\LedgerQuery::flushOptions();
+
+		try {
+			$function( $a->get_id() );
+
+			$lines = $this->lines( $a->get_id() );
+			$this->assertCount( 1, $lines );
+			$this->assertSame( $slug, $lines[0]->source, 'The stored source stays the folder.' );
+
+			$shown = \EXT_SIA\Services\Ledger\LedgerQuery::present( $lines );
+			$this->assertSame( $slug, $shown[0]['source'] );
+			$this->assertSame( 'Ext Sia Test Warehouse Sync', $shown[0]['source_label'], 'The ledger page shows the plugin name.' );
+
+			$options = \EXT_SIA\Services\Ledger\LedgerQuery::filterOptions();
+			$this->assertContains( $slug, $options['sources'] );
+			$this->assertSame( 'Ext Sia Test Warehouse Sync', $options['source_labels'][ $slug ], 'The source filter shows the plugin name.' );
+
+			$columns = array_keys( \EXT_SIA\Services\Export\ExportBuilder::columns( 'ledger' ) );
+			$cells   = array();
+			\EXT_SIA\Services\Export\ExportBuilder::eachRow(
+				'ledger',
+				array( 'product' => array( $a->get_id() ) ),
+				static function ( array $row ) use ( &$cells, $columns ) {
+					$cells[] = array_combine( $columns, $row );
+				}
+			);
+			$this->assertCount( 1, $cells );
+			$this->assertSame( 'Ext Sia Test Warehouse Sync', $cells[0]['source'], 'The ledger export shows the plugin name.' );
+		} finally {
+			\EXT_SIA\Services\Ledger\PluginResolver::flush();
+			\EXT_SIA\Services\Ledger\LedgerQuery::flushOptions();
+		}
+	}
+
+	/**
 	 * Action Scheduler action: type "cron", the action hook as source.
 	 *
 	 * @return void

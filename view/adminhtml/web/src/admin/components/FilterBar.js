@@ -44,7 +44,7 @@ export default function FilterBar( {
 	} ) );
 	const sources = ( options.sources || [] ).map( ( s ) => ( {
 		value: s,
-		label: s,
+		label: ( options.source_labels || {} )[ s ] || s,
 	} ) );
 	const types = ( options.types || [] ).map( ( t ) => ( {
 		value: t,

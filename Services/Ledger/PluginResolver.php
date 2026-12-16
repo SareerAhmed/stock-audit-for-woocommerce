@@ -100,6 +100,19 @@ class PluginResolver {
 	}
 
 	/**
+	 * What to show for a ledger line's source: the plugin's name for lines written by
+	 * another plugin (SPEC 7.1), the stored source otherwise. The stored source stays
+	 * the folder, which does not change when a plugin is renamed.
+	 *
+	 * @param string $type   Line type.
+	 * @param string $source Stored source.
+	 * @return string
+	 */
+	public static function sourceLabel( $type, $source ) {
+		return 'plugin' === (string) $type ? self::nameFor( $source ) : (string) $source;
+	}
+
+	/**
 	 * Drops the cached name map. Hooked to plugin activation/deactivation/upgrade.
 	 *
 	 * @return void

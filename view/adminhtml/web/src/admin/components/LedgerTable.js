@@ -132,7 +132,7 @@ export default function LedgerTable( {
 							<strong>{ typeLabel( line.type ) }</strong>
 							{ line.source && line.source !== line.type && (
 								<div className="ext-sia-muted">
-									{ line.source }
+									{ line.source_label || line.source }
 								</div>
 							) }
 							{ line.is_rebuilt && (

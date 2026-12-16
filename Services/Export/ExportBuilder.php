@@ -565,6 +565,8 @@ class ExportBuilder {
 			$unit         = null !== $row['unit_cost'] ? $row['unit_cost'] : $row['unit_price'];
 			$row['value'] = null === $unit ? null : round( $row['qty_change'] * $unit, 4 );
 			$row['type']  = 'setting' === $row['type'] ? Labels::setting( $row ) : Labels::type( $row['type'] );
+			// Another plugin's lines show the plugin's name, as on the ledger page (SPEC 7.1).
+			$row['source'] = isset( $row['source_label'] ) ? $row['source_label'] : $row['source'];
 		}
 		$row['created_at'] = isset( $row['created_at'] ) ? wp_date( 'Y-m-d H:i:s', strtotime( $row['created_at'] ) ) : '';
 		if ( isset( $row['is_rebuilt'] ) ) {

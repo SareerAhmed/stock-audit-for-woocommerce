@@ -483,6 +483,7 @@ class LedgerQuery {
 		$table   = Ledger::tableName();
 		$sources = $wpdb->get_col( "SELECT DISTINCT source FROM {$table} ORDER BY source LIMIT 500" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table, no user values; cached in a transient.
 		$types   = $wpdb->get_col( "SELECT DISTINCT type FROM {$table} ORDER BY type" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Same.
+		$plugins = $wpdb->get_col( "SELECT DISTINCT source FROM {$table} WHERE type = 'plugin' LIMIT 500" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Same.
 		$uids    = $wpdb->get_col( "SELECT DISTINCT user_id FROM {$table} WHERE user_id > 0 LIMIT 500" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Same.
 
 		$users = array();
@@ -502,7 +503,7 @@ class LedgerQuery {
 		}
 
 		$options = array(
-			'sources'   => array_values(
+			'sources'       => array_values(
 				array_filter(
 					array_map( 'strval', $sources ),
 					static function ( $source ) {
@@ -510,10 +511,15 @@ class LedgerQuery {
 					}
 				)
 			),
-			'types'     => array_values( array_map( 'strval', $types ) ),
-			'users'     => $users,
-			'locations' => \EXT_SIA\Services\Adjustments\StockChanger::locations(),
+			'types'         => array_values( array_map( 'strval', $types ) ),
+			// Plugin folders => plugin names, shown in the source filter (SPEC 7.1).
+			'source_labels' => array(),
+			'users'         => $users,
+			'locations'     => \EXT_SIA\Services\Adjustments\StockChanger::locations(),
 		);
+		foreach ( array_map( 'strval', $plugins ) as $plugin ) {
+			$options['source_labels'][ $plugin ] = PluginResolver::nameFor( $plugin );
+		}
 		if ( $options['sources'] ) {
 			set_transient( 'ext_sia_ledger_filter_options', $options, HOUR_IN_SECONDS );
 		}
@@ -556,6 +562,7 @@ class LedgerQuery {
 			'edit_url'      => $product ? (string) get_edit_post_link( $product->get_parent_id() ? $product->get_parent_id() : $product_id, 'raw' ) : '',
 			'type'          => (string) $row->type,
 			'source'        => (string) $row->source,
+			'source_label'  => PluginResolver::sourceLabel( (string) $row->type, (string) $row->source ),
 			'reason_id'     => $row->reason_id ? (int) $row->reason_id : null,
 			'reason'        => $reason ? (string) $reason->label : '',
 			'qty_before'    => (float) $row->qty_before,

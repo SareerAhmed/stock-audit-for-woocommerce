@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-16T09:03:33+00:00\n"
 "Project-Id-Version: Stock Audit for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://woocommerce.com/my-account/create-a-ticket/\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T12:09:05+01:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stock-audit-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: stock-audit-for-woocommerce.php
+#: stock-audit-for-woocommerce.php:3
 #: Services/Privacy/PrivacyService.php:71
 #: Services/Privacy/PrivacyService.php:85
 #: Services/Privacy/PrivacyService.php:99
@@ -25,17 +25,17 @@ msgid "Stock Audit for WooCommerce"
 msgstr ""
 
 #. Description of the plugin
-#: stock-audit-for-woocommerce.php
+#: stock-audit-for-woocommerce.php:4
 msgid "The stock audit trail for WooCommerce: every unit in and out with its source and reason, physical counts that find the difference, and the cost of what went missing."
 msgstr ""
 
 #. Author of the plugin
-#: stock-audit-for-woocommerce.php
+#: stock-audit-for-woocommerce.php:5
 msgid "FME Addons"
 msgstr ""
 
 #. Author URI of the plugin
-#: stock-audit-for-woocommerce.php
+#: stock-audit-for-woocommerce.php:6
 msgid "https://woocommerce.com/vendor/fmeaddons"
 msgstr ""
 
@@ -110,6 +110,20 @@ msgstr ""
 #: Cli/RebuildHistoryCommand.php:58
 #, php-format
 msgid "Read %1$d orders, wrote %2$d lines for %3$d products."
+msgstr ""
+
+#. translators: %d: number of problems
+#: Cli/VerifyCommand.php:89
+#, php-format
+msgid "%d problem found."
+msgid_plural "%d problems found."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: products, 2: ledger lines, 3: order items, 4: counts and adjustments
+#: Cli/VerifyCommand.php:97
+#, php-format
+msgid "The ledger adds up: %1$d products, %2$d lines, %3$d order items, %4$d counts and adjustments checked."
 msgstr ""
 
 #: Controllers/BackendController.php:38
@@ -190,8 +204,8 @@ msgid "Stock history"
 msgstr ""
 
 #: Controllers/ProductController.php:703
-#: Controllers/Rest/AdjustmentsController.php:425
-#: Controllers/Rest/CountsController.php:930
+#: Controllers/Rest/AdjustmentsController.php:426
+#: Controllers/Rest/CountsController.php:938
 #: view/adminhtml/templates/product/ledger-rows.php:62
 #: view/adminhtml/web/build/admin-app.js:2
 msgid "System"
@@ -212,30 +226,32 @@ msgid "Same as parent"
 msgstr ""
 
 #: Controllers/Rest/AdjustmentsController.php:129
-#: Core/BaseRestController.php:72
+#: Core/BaseRestController.php:73
 #: Services/Counts/CountSheetPdf.php:82
 #: Services/Export/ExportBuilder.php:729
+#: Services/Labels/LabelSheet.php:344
 #: Services/Reports/StockReportExport.php:141
 #: Services/Reports/VarianceExport.php:103
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: Controllers/Rest/AdjustmentsController.php:275
-#: Services/Adjustments/AdjustmentService.php:858
+#: Services/Adjustments/AdjustmentService.php:880
+#: Services/Labels/LabelSheet.php:437
 msgid "Adjustment not found."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:636
+#: Controllers/Rest/CountsController.php:643
 #: Services/Counts/CountScheduler.php:75
 #: Services/Counts/CountSession.php:75
 msgid "Choose a date and time in the future."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:713
+#: Controllers/Rest/CountsController.php:720
 msgid "No products are due for counting."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:806
+#: Controllers/Rest/CountsController.php:813
 msgid "This product was deleted or no longer tracks stock, so its change cannot be restored."
 msgstr ""
 
@@ -271,7 +287,6 @@ msgid "Product not found."
 msgstr ""
 
 #. translators: %s: scanned code
-#. translators: %s: SKU or barcode
 #: Controllers/Rest/ProductsController.php:100
 #: Services/Adjustments/AdjustmentService.php:154
 #: Services/Counts/CountSession.php:388
@@ -293,7 +308,7 @@ msgstr ""
 msgid "Schedule not found."
 msgstr ""
 
-#: Core/BaseRestController.php:100
+#: Core/BaseRestController.php:101
 msgid "Unique identifier."
 msgstr ""
 
@@ -520,7 +535,6 @@ msgstr ""
 msgid "Keep history"
 msgstr ""
 
-#. translators: %d: months
 #: Etc/Configs.php:227
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
@@ -546,34 +560,34 @@ msgstr ""
 msgid "When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history."
 msgstr ""
 
-#: Plugin.php:114
+#: Plugin.php:122
 #: Services/Status/StatusReport.php:285
 msgid "Stock Audit"
 msgstr ""
 
-#: Plugin.php:187
+#: Plugin.php:195
 #: Services/Reasons/ReasonPolicy.php:100
 msgid "Choose a reason for this stock change."
 msgstr ""
 
-#: Plugin.php:188
+#: Plugin.php:196
 msgid "This reason needs a note."
 msgstr ""
 
-#: Plugin.php:189
+#: Plugin.php:197
 msgid "This reason needs a photo."
 msgstr ""
 
-#: Plugin.php:191
+#: Plugin.php:199
 msgid "Photo for this stock change"
 msgstr ""
 
-#: Plugin.php:192
+#: Plugin.php:200
 msgid "Use this photo"
 msgstr ""
 
 #: Services/Adjustments/AdjustmentService.php:100
-#: Services/Adjustments/AdjustmentService.php:295
+#: Services/Adjustments/AdjustmentService.php:298
 msgid "Add at least one product."
 msgstr ""
 
@@ -611,34 +625,34 @@ msgstr ""
 msgid "\"%s\" is for stock going out, but this line raises stock."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:287
+#: Services/Adjustments/AdjustmentService.php:290
 msgid "Some lines cannot be adjusted. Fix or remove them and try again."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:320
+#: Services/Adjustments/AdjustmentService.php:323
 msgid "The adjustment could not be saved."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:358
+#: Services/Adjustments/AdjustmentService.php:361
 msgid "Only a pending adjustment can be approved."
 msgstr ""
 
 #. translators: %s: why the adjustment was rejected
-#: Services/Adjustments/AdjustmentService.php:381
+#: Services/Adjustments/AdjustmentService.php:384
 #, php-format
 msgid "Rejected: %s"
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:384
+#: Services/Adjustments/AdjustmentService.php:387
 msgid "Only a pending adjustment can be rejected."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:527
+#: Services/Adjustments/AdjustmentService.php:530
 msgid "Only an applied adjustment can be undone, and only once."
 msgstr ""
 
 #. translators: %d: adjustment id
-#: Services/Adjustments/AdjustmentService.php:582
+#: Services/Adjustments/AdjustmentService.php:585
 #, php-format
 msgid "Undo of adjustment #%d"
 msgstr ""
@@ -681,7 +695,6 @@ msgstr ""
 msgid "Stock changes to look at"
 msgstr ""
 
-#. translators: 1: number of alerts, 2: site name
 #: Services/Alerts/SlackChannel.php:38
 #, php-format
 msgid "%1$d stock alert on %2$s"
@@ -689,7 +702,6 @@ msgid_plural "%1$d stock alerts on %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: site name
 #: Services/Alerts/SlackChannel.php:40
 #, php-format
 msgid "Stock alert on %s"
@@ -764,8 +776,6 @@ msgstr ""
 msgid "%1$s changed stock at %2$s, outside business hours."
 msgstr ""
 
-#. translators: 1: user name, 2: store date and time
-#. translators: 1: user name, 2: times, 3: hours
 #: Services/Anomalies/Rules/OutOfHours.php:93
 #: Services/Anomalies/Rules/RepeatedAdjustment.php:81
 msgid "A user"
@@ -827,23 +837,23 @@ msgid "Only an approved count can be applied, and only once."
 msgstr ""
 
 #. translators: 1: counted quantity, 2: expected quantity
-#: Services/Counts/CountApplier.php:153
+#: Services/Counts/CountApplier.php:172
 #, php-format
 msgid "Counted %1$s, expected %2$s"
 msgstr ""
 
-#: Services/Counts/CountApplier.php:213
+#: Services/Counts/CountApplier.php:232
 msgid "Only an applied count can be undone, and only once."
 msgstr ""
 
 #. translators: %d: count id
-#: Services/Counts/CountApplier.php:268
+#: Services/Counts/CountApplier.php:287
 #, php-format
 msgid "Undo of stock count #%d"
 msgstr ""
 
 #. translators: %d: count id
-#: Services/Counts/CountApplier.php:334
+#: Services/Counts/CountApplier.php:353
 #, php-format
 msgid "Stock count #%d"
 msgstr ""
@@ -963,6 +973,7 @@ msgstr ""
 
 #: Services/Counts/CountSession.php:799
 #: Services/Counts/CountSheetPdf.php:87
+#: Services/Labels/LabelSheet.php:396
 msgid "Count not found."
 msgstr ""
 
@@ -997,7 +1008,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:322
 #: Services/Export/ExportBuilder.php:335
 #: Services/Privacy/PrivacyService.php:131
-#: Services/Privacy/PrivacyService.php:268
+#: Services/Privacy/PrivacyService.php:277
 #: view/adminhtml/templates/pdf/count-sheet.php:78
 #: view/adminhtml/templates/product/history-panel.php:65
 #: view/adminhtml/templates/product/ledger-rows.php:26
@@ -1034,7 +1045,7 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:325
 #: Services/Export/ExportBuilder.php:338
-#: Services/Privacy/PrivacyService.php:272
+#: Services/Privacy/PrivacyService.php:281
 #: Services/Reports/StockReportExport.php:395
 #: Services/Reports/VarianceExport.php:154
 msgid "Product ID"
@@ -1103,7 +1114,7 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:343
 #: Services/Privacy/PrivacyService.php:147
-#: Services/Privacy/PrivacyService.php:294
+#: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
 #: view/adminhtml/web/build/admin-app.js:7
@@ -1213,12 +1224,12 @@ msgstr ""
 msgid "This export is not ready or has expired."
 msgstr ""
 
-#: Services/Export/PdfWriter.php:36
+#: Services/Export/PdfWriter.php:37
 msgid "The PDF library is missing. Reinstall the plugin."
 msgstr ""
 
 #. translators: 1: page number, 2: page count (dompdf placeholders)
-#: Services/Export/PdfWriter.php:54
+#: Services/Export/PdfWriter.php:58
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
@@ -1281,16 +1292,40 @@ msgstr ""
 msgid "The email could not be sent (is the email turned off under WooCommerce → Settings → Emails?)."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:158
+#: Services/History/HistoryRebuilder.php:185
 msgid "A rebuild is already running."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:161
+#: Services/History/HistoryRebuilder.php:188
 msgid "The rebuild needs WooCommerce's Action Scheduler, which is not running."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:513
+#: Services/History/HistoryRebuilder.php:540
 msgid "Stock at the start of the rebuilt history, worked back from later stock."
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:120
+msgid "A4, 24 labels (3 × 8, 70 × 37 mm)"
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:132
+msgid "A4, 21 labels (3 × 7, 70 × 42.3 mm)"
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:144
+msgid "A4, 40 labels (4 × 10, 52.5 × 29.7 mm)"
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:156
+msgid "US Letter, 30 labels (3 × 10, 2⅝ × 1 in)"
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:341
+msgid "Unknown label source."
+msgstr ""
+
+#: Services/Labels/LabelSheet.php:653
+msgid "Print stock labels"
 msgstr ""
 
 #: Services/Ledger/Correction.php:54
@@ -1300,6 +1335,179 @@ msgstr ""
 #: Services/Ledger/Correction.php:64
 #: Services/Ledger/Correction.php:85
 msgid "The correction was not recorded."
+msgstr ""
+
+#. translators: 1: product id, 2: quantity on the last ledger line, 3: live stock
+#: Services/Ledger/IntegrityCheck.php:164
+#, php-format
+msgid "Product #%1$d: the last ledger line ends at %2$s but the live stock is %3$s."
+msgstr ""
+
+#. translators: %d: number of products
+#: Services/Ledger/IntegrityCheck.php:174
+#, php-format
+msgid "%d managed product has no ledger line yet (its stock has not changed since the plugin was activated)."
+msgid_plural "%d managed products have no ledger line yet (their stock has not changed since the plugin was activated)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: ledger line id, 2: before, 3: change, 4: after
+#: Services/Ledger/IntegrityCheck.php:194
+#, php-format
+msgid "Line #%1$d: %2$s + %3$s is not %4$s."
+msgstr ""
+
+#. translators: 1: ledger line id, 2: its quantity before, 3: previous line id, 4: previous line's quantity after
+#: Services/Ledger/IntegrityCheck.php:221
+#, php-format
+msgid "Line #%1$d starts at %2$s but line #%3$d before it ended at %4$s."
+msgstr ""
+
+#. translators: 1: order id, 2: order item id, 3: number of sale lines, 4: units taken, 5: units ordered
+#: Services/Ledger/IntegrityCheck.php:253
+#, php-format
+msgid "Order #%1$d item #%2$d has %3$d sale lines and took %4$s units for %5$s ordered."
+msgstr ""
+
+#: Services/Ledger/IntegrityCheck.php:280
+#: Services/Ledger/Labels.php:48
+#: view/adminhtml/web/build/admin-app.js:1
+#: view/adminhtml/web/build/admin-app.js:12
+msgid "Adjustment"
+msgstr ""
+
+#: Services/Ledger/IntegrityCheck.php:291
+#: Services/Reports/VarianceExport.php:150
+#: view/adminhtml/templates/pdf/variance.php:90
+#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/web/build/admin-app.js:44
+msgid "Count"
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: status
+#: Services/Ledger/IntegrityCheck.php:317
+#, php-format
+msgid "%1$s #%2$d is \"%3$s\" but has ledger lines."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: line id
+#: Services/Ledger/IntegrityCheck.php:339
+#, php-format
+msgid "%1$s #%2$d: line #%3$d is applied but has no ledger line."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: product id, 4: change recorded on its lines, 5: change in the ledger
+#: Services/Ledger/IntegrityCheck.php:353
+#, php-format
+msgid "%1$s #%2$d, product #%3$d: its lines record %4$s but the ledger has %5$s."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: product id, 4: expected reverse change, 5: reverse change in the ledger
+#: Services/Ledger/IntegrityCheck.php:373
+#, php-format
+msgid "%1$s #%2$d, product #%3$d: the undo should reverse %4$s but the ledger has %5$s."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: status
+#: Services/Ledger/IntegrityCheck.php:378
+#, php-format
+msgid "%1$s #%2$d has undo lines but is \"%3$s\"."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: product id
+#: Services/Ledger/IntegrityCheck.php:404
+#, php-format
+msgid "%1$s #%2$d: product #%3$d still exists and manages stock but its undo was skipped."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: line id, 4: result
+#: Services/Ledger/IntegrityCheck.php:410
+#, php-format
+msgid "%1$s #%2$d is undone but line #%3$d is \"%4$s\"."
+msgstr ""
+
+#. translators: 1: Adjustment or Count, 2: id, 3: undo line id, 4: line it should point to
+#: Services/Ledger/IntegrityCheck.php:419
+#, php-format
+msgid "%1$s #%2$d: undo line #%3$d does not point to line #%4$d."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:444
+#, php-format
+msgid "Count line #%d belongs to a count that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:449
+#, php-format
+msgid "Scan #%d belongs to a count that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:454
+#, php-format
+msgid "Scan #%d points to a count line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:459
+#, php-format
+msgid "Adjustment line #%d belongs to an adjustment that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:464
+#, php-format
+msgid "Ledger line #%d has a reason that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:469
+#, php-format
+msgid "Ledger line #%d belongs to an event that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:474
+#, php-format
+msgid "Ledger line #%d corrects a line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:479
+#, php-format
+msgid "Count line #%d points to a ledger line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:484
+#, php-format
+msgid "Count line #%d points to an undo line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:489
+#, php-format
+msgid "Adjustment line #%d points to a ledger line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:494
+#, php-format
+msgid "Adjustment line #%d points to an undo line that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:499
+#, php-format
+msgid "Count line #%d has a reason that does not exist."
+msgstr ""
+
+#. translators: %d: row id
+#: Services/Ledger/IntegrityCheck.php:504
+#, php-format
+msgid "Adjustment #%d has a reason that does not exist."
 msgstr ""
 
 #: Services/Ledger/Labels.php:34
@@ -1372,12 +1580,6 @@ msgstr ""
 msgid "Correction"
 msgstr ""
 
-#: Services/Ledger/Labels.php:48
-#: view/adminhtml/web/build/admin-app.js:1
-#: view/adminhtml/web/build/admin-app.js:12
-msgid "Adjustment"
-msgstr ""
-
 #: Services/Ledger/Labels.php:50
 #: view/adminhtml/web/build/admin-app.js:1
 msgid "Count undone"
@@ -1430,7 +1632,7 @@ msgstr ""
 #. translators: 1: setting name, 2: old value, 3: new value
 #: Services/Ledger/Labels.php:76
 #: view/adminhtml/web/build/admin-app.js:2
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr ""
 
@@ -1443,7 +1645,7 @@ msgid "Sale ends"
 msgstr ""
 
 #. translators: %d: product id
-#: Services/Ledger/LedgerQuery.php:493
+#: Services/Ledger/LedgerQuery.php:554
 #: Services/Reports/ProductInfo.php:82
 #: Services/Reports/VarianceReport.php:488
 #, php-format
@@ -1466,35 +1668,35 @@ msgstr ""
 msgid "Stock changes"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:247
+#: Services/Privacy/PrivacyService.php:256
 msgid "Stock history was kept for accounting: quantities, dates and reasons stay; the person's name was removed from it."
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:264
+#: Services/Privacy/PrivacyService.php:273
 #: view/adminhtml/templates/product/history-panel.php:33
 msgid "Price and cost changes"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:286
+#: Services/Privacy/PrivacyService.php:295
 msgid "Stock alert reviews"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:290
+#: Services/Privacy/PrivacyService.php:299
 #: view/adminhtml/web/build/admin-app.js:76
 msgid "Reviewed"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:316
+#: Services/Privacy/PrivacyService.php:325
 msgid "Scheduled stock reports"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:320
+#: Services/Privacy/PrivacyService.php:329
 #: view/adminhtml/web/build/admin-app.js:62
 #: view/adminhtml/web/build/admin-app.js:63
 msgid "Report"
 msgstr ""
 
-#: Services/Privacy/PrivacyService.php:324
+#: Services/Privacy/PrivacyService.php:333
 msgid "Sent to"
 msgstr ""
 
@@ -1632,19 +1834,19 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: Services/Reports/ShrinkageReport.php:353
+#: Services/Reports/ShrinkageReport.php:563
 #: Services/Reports/VarianceReport.php:523
 #: view/adminhtml/web/build/admin-app.js:7
 msgid "No reason"
 msgstr ""
 
-#: Services/Reports/ShrinkageReport.php:360
+#: Services/Reports/ShrinkageReport.php:570
 #: view/adminhtml/web/build/admin-app.js:66
 msgid "No user (system)"
 msgstr ""
 
 #. translators: %d: user id
-#: Services/Reports/ShrinkageReport.php:364
+#: Services/Reports/ShrinkageReport.php:574
 #: Services/Reports/VarianceReport.php:542
 #, php-format
 msgid "Deleted user #%d"
@@ -1771,7 +1973,6 @@ msgstr ""
 msgid "Stock now"
 msgstr ""
 
-#. translators: %s: date
 #: Services/Reports/StockReportExport.php:285
 #, php-format
 msgid "Stock at the end of %s"
@@ -1924,13 +2125,6 @@ msgstr ""
 #: Services/Reports/StockReportExport.php:463
 #: Services/Reports/VarianceExport.php:235
 msgid "Summary"
-msgstr ""
-
-#: Services/Reports/VarianceExport.php:150
-#: view/adminhtml/templates/pdf/variance.php:90
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:44
-msgid "Count"
 msgstr ""
 
 #: Services/Reports/VarianceExport.php:151
@@ -2102,7 +2296,6 @@ msgstr ""
 msgid "History kept"
 msgstr ""
 
-#. translators: %d: months
 #: Services/Status/StatusReport.php:91
 #, php-format
 msgid "%d months of lines, older months as totals"
@@ -2164,7 +2357,6 @@ msgid_plural "%d Stock Audit background jobs are overdue"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of jobs
 #: Services/Status/StatusReport.php:180
 msgid "Stock Audit background jobs are running"
 msgstr ""
@@ -2197,19 +2389,19 @@ msgstr ""
 msgid "Writable, closed to the web (.htaccess), files deleted after 7 days. On Nginx, also deny the folder uploads/ext-sia-exports in the server settings."
 msgstr ""
 
-#: stock-audit-for-woocommerce.php:73
+#: stock-audit-for-woocommerce.php:72
 msgid "Stock Audit for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 
-#: stock-audit-for-woocommerce.php:74
+#: stock-audit-for-woocommerce.php:73
 msgid "Plugin dependency error"
 msgstr ""
 
-#: stock-audit-for-woocommerce.php:106
+#: stock-audit-for-woocommerce.php:105
 msgid "Settings"
 msgstr ""
 
-#: stock-audit-for-woocommerce.php:176
+#: stock-audit-for-woocommerce.php:175
 msgid "Stock Audit for WooCommerce was deactivated because WooCommerce is not active."
 msgstr ""
 
@@ -2234,7 +2426,6 @@ msgstr ""
 msgid "The count screen needs JavaScript."
 msgstr ""
 
-#. translators: %d: number of alerts
 #: view/adminhtml/templates/emails/alert.php:26
 #, php-format
 msgid "%d stock change was flagged since the last digest."
@@ -2242,7 +2433,6 @@ msgid_plural "%d stock changes were flagged since the last digest."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of alerts
 #: view/adminhtml/templates/emails/alert.php:28
 #, php-format
 msgid "%d stock change was flagged."
@@ -2334,7 +2524,7 @@ msgstr ""
 #. translators: %s: section
 #: view/adminhtml/templates/pdf/count-sheet.php:63
 #: view/adminhtml/web/build/admin-app.js:24
-#, php-format,js-format
+#, js-format,php-format
 msgid "Section: %s"
 msgstr ""
 
@@ -2376,6 +2566,10 @@ msgstr ""
 
 #: view/adminhtml/templates/pdf/count-sheet.php:123
 msgid "Write the quantity you find on the shelf. Enter the results under WooCommerce → Stock Counts → this count → Enter sheet results, using the line numbers."
+msgstr ""
+
+#: view/adminhtml/templates/pdf/labels.php:46
+msgid "No products to print labels for."
 msgstr ""
 
 #: view/adminhtml/templates/pdf/stock-report.php:122
@@ -2826,6 +3020,10 @@ msgstr ""
 
 #: view/adminhtml/web/build/admin-app.js:13
 msgid "Hide lines"
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:13
+msgid "Labels"
 msgstr ""
 
 #: view/adminhtml/web/build/admin-app.js:13
@@ -3320,6 +3518,18 @@ msgstr ""
 
 #: view/adminhtml/web/build/admin-app.js:23
 msgid "Print count sheet (PDF)"
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:23
+msgid "Label sheet"
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:23
+msgid "Labels already used on the sheet"
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:23
+msgid "Print barcode labels (PDF)"
 msgstr ""
 
 #: view/adminhtml/web/build/admin-app.js:23
