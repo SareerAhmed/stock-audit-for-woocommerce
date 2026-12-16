@@ -21,12 +21,15 @@ use EXT_SIA\Models\Ledger;
 use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\Adjustments\AdjustmentService;
 use EXT_SIA\Services\Ledger\EventGrouper;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Adjustments.
  */
 class AdjustmentsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products to delete.

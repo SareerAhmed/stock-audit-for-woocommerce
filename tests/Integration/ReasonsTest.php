@@ -18,12 +18,15 @@ use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Models\Reasons;
 use EXT_SIA\Services\Reasons\ReasonPolicy;
 use EXT_SIA\Services\Reasons\ReasonRepository;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Reasons, the reason policy, and each place a manual change can carry a reason.
  */
 class ReasonsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * UTC time the test started (price history cleanup).

@@ -16,6 +16,7 @@ use EXT_SIA\Services\Ledger\LedgerWriter;
 use EXT_SIA\Services\Reasons\ReasonRepository;
 use EXT_SIA\Services\Reports\ShrinkageReport;
 use EXT_SIA\Services\Reports\StockReportExport;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -40,6 +41,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * P1 damaged −1 = 4 at cost (the previous period).
  */
 class ShrinkageTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products made.
@@ -102,6 +105,7 @@ class ShrinkageTest extends TestCase {
 	 * Totals, rate, previous period, groups and trend.
 	 */
 	public function test_shrinkage_figures() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
 		list( $p1, $p2, $staff, $top, $kid ) = $this->scenario();
 		$report                              = ShrinkageReport::run( $this->input( $top ) );
 
@@ -179,6 +183,7 @@ class ShrinkageTest extends TestCase {
 	 * equals the figure.
 	 */
 	public function test_every_figure_matches_its_ledger_view() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
 		list( , , , $top ) = $this->scenario();
 		$report            = ShrinkageReport::run( $this->input( $top ), 0 );
 
@@ -218,6 +223,7 @@ class ShrinkageTest extends TestCase {
 	 * Ledger filters added for the dashboard.
 	 */
 	public function test_ledger_filters() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
 		list( $p1, , , $top ) = $this->scenario();
 		$this->assertSame(
 			array(
@@ -258,6 +264,7 @@ class ShrinkageTest extends TestCase {
 	 * REST route, permissions, export.
 	 */
 	public function test_rest_and_export() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
 		list( , , , $top ) = $this->scenario();
 		$request           = new \WP_REST_Request( 'GET', '/ext-sia/v1/reports/shrinkage' );
 		$request->set_query_params( $this->input( $top ) );

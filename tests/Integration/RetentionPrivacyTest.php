@@ -21,6 +21,7 @@ use EXT_SIA\Services\Reports\StockAsOf;
 use EXT_SIA\Services\Retention\RetentionService;
 use EXT_SIA\Services\Status\StatusReport;
 use EXT_SIA\Utils\DateRange;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -33,6 +34,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * Status: the WooCommerce section and Site Health tests.
  */
 class RetentionPrivacyTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Posts made.

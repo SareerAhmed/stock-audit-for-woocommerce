@@ -26,6 +26,7 @@ use EXT_SIA\Services\Counts\CountSession;
 use EXT_SIA\Services\Ledger\EventGrouper;
 use EXT_SIA\Services\Ledger\LedgerQuery;
 use EXT_SIA\Services\Ledger\LedgerWriter;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -38,6 +39,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * nothing leaves the machine.
  */
 class AnomaliesTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products made.
@@ -238,6 +241,7 @@ class AnomaliesTest extends TestCase {
 	 * stock back to before the sale.
 	 */
 	public function test_double_reduction_and_sync_overwrite() {
+		$this->ledgerMayNotAddUp( 'Writes a double reduction and a sync overwrite on purpose for the rules to find.' );
 		$id    = $this->product( 10 );
 		$order = wc_create_order();
 		$order->add_product( wc_get_product( $id ), 2 );
@@ -278,6 +282,7 @@ class AnomaliesTest extends TestCase {
 	 * Large, repeated and out-of-hours adjustments; unknown source.
 	 */
 	public function test_adjustment_rules() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines (dates, sizes) for the rules to judge; stock is not changed.' );
 		$this->settings(
 			array(
 				'alerts' => array(
@@ -557,6 +562,7 @@ class AnomaliesTest extends TestCase {
 	 * Rebuilt history lines are not checked.
 	 */
 	public function test_rebuilt_lines_are_ignored() {
+		$this->ledgerMayNotAddUp( 'Writes made-up rebuilt lines; stock is not changed.' );
 		$id = $this->product( 0 );
 		$this->line( $id, 'sale', -5, 0, array( 'is_rebuilt' => 1 ) );
 		$this->assertCount( 0, $this->flags( 'negative_stock', $id ) );

@@ -24,6 +24,7 @@ use EXT_SIA\Services\Integrations\MultiLocations;
 use EXT_SIA\Services\Integrations\OrderItemLinks;
 use EXT_SIA\Services\Ledger\EventGrouper;
 use EXT_SIA\Services\Ledger\LedgerWriter;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -34,6 +35,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * Product P keeps 10 at location A (its default) and 5 at location B.
  */
 class IntegrationsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Posts made (products, locations).

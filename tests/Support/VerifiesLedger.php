@@ -10,9 +10,47 @@ namespace EXT_SIA\Tests\Support;
 use EXT_SIA\Services\Ledger\IntegrityCheck;
 
 /**
- * Adds assertLedgerAddsUp() to a test case.
+ * Adds assertLedgerAddsUp() to a test case, and runs it after every test on
+ * the products the test made (`$this->products`), unless the test breaks the
+ * ledger on purpose and says so with ledgerMayNotAddUp().
  */
 trait VerifiesLedger {
+
+	/**
+	 * Set by a test that breaks the ledger on purpose.
+	 *
+	 * @var string
+	 */
+	private $ledgerBrokenOnPurpose = '';
+
+	/**
+	 * Skips the end-of-test check for this test.
+	 *
+	 * @param string $why Why the ledger does not add up (shown nowhere; for the reader).
+	 * @return void
+	 */
+	protected function ledgerMayNotAddUp( $why ) {
+		$this->ledgerBrokenOnPurpose = $why;
+	}
+
+	/**
+	 * After each passing test: the test's products' ledger adds up.
+	 *
+	 * @return void
+	 */
+	protected function assert_post_conditions() {
+		parent::assert_post_conditions();
+		if ( '' !== $this->ledgerBrokenOnPurpose || ! property_exists( $this, 'products' ) ) {
+			return;
+		}
+		$ids = array();
+		foreach ( (array) $this->products as $product ) {
+			$ids[] = is_object( $product ) ? (int) $product->get_id() : (int) $product;
+		}
+		if ( $ids ) {
+			$this->assertLedgerAddsUp( $ids, 'After ' . $this->getName() . ':' );
+		}
+	}
 
 	/**
 	 * Fails if the integrity check finds any problem for these products (and
@@ -32,7 +70,7 @@ trait VerifiesLedger {
 				}
 			)
 		);
-		$this->assertSame( array(), $found, trim( $message . ' The ledger does not add up.' ) );
+		$this->assertSame( array(), $found, trim( $message . ' The ledger does not add up (wp ext-sia verify).' ) );
 	}
 
 	/**

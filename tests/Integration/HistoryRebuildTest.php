@@ -14,6 +14,7 @@ use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\History\HistoryRebuilder;
 use EXT_SIA\Services\History\OrderNoteParser;
 use EXT_SIA\Services\Reports\StockAsOf;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -36,6 +37,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * removes all rebuilt lines and restores the progress option.
  */
 class HistoryRebuildTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products made.
@@ -304,7 +307,7 @@ class HistoryRebuildTest extends TestCase {
 			// live line on a third product pins that start to $base.
 			\EXT_SIA\Services\Ledger\LedgerWriter::write(
 				array(
-					'product_id' => $this->product( 'SIA rebuild anchor', 0 ),
+					'product_id' => $this->product( 'SIA rebuild anchor', 1 ),
 					'type'       => 'manual',
 					'source'     => 'test',
 					'qty_before' => 0,

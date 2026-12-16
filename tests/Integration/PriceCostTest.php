@@ -22,12 +22,15 @@ use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\Cost\CostResolver;
 use EXT_SIA\Services\Cost\PriceHistoryRepository;
 use EXT_SIA\Services\Ledger\EventGrouper;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Price history capture, cost resolution and ledger cost snapshots.
  */
 class PriceCostTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * UTC time the test started (clean-up).

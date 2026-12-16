@@ -14,12 +14,15 @@ use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\Adjustments\AdjustmentService;
 use EXT_SIA\Services\Labels\Code128;
 use EXT_SIA\Services\Labels\LabelSheet;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Class LabelsTest
  */
 class LabelsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products to delete.

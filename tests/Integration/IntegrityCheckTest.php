@@ -96,6 +96,8 @@ class IntegrityCheckTest extends TestCase {
 			)
 		);
 		wp_set_current_user( $this->adminId() );
+		// These tests break the ledger on purpose and check the result themselves.
+		$this->ledgerMayNotAddUp( 'Planted problems.' );
 	}
 
 	/**

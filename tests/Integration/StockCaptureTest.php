@@ -17,12 +17,15 @@ use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\Ledger\Correction;
 use EXT_SIA\Services\Ledger\EventGrouper;
 use EXT_SIA\Services\Ledger\LedgerWriter;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * One test per SPEC 7.1 source, plus balance, grouping, settings and corrections.
  */
 class StockCaptureTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * UTC time the test started (price history cleanup).

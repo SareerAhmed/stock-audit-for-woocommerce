@@ -85,3 +85,63 @@ Product screen script checked in the browser after the lint changes (`product-re
 ## Not covered by these tools
 
 Plugin Check (a separate tool, run in M16 and after the prefix change) still reports 122 "unescaped DB parameter" and 11 direct-query warnings in shipped files: table names from class constants inside prepared SQL, and multi-line `$wpdb` calls whose ignore comment is on another line. Unchanged by this work; see BUILD-PLAN §5.18.
+
+# Testing notes — PHPUnit integration tests (phase 3)
+
+## How the tests run
+
+- `WP_LOAD_PATH=/path/to/wp-load.php vendor/bin/phpunit`, once with
+  `EXT_SIA_TEST_HPOS=on` and once with `EXT_SIA_TEST_HPOS=off`. The tests run
+  against a throw-away test site (never a real store's database) and remove
+  everything they create in `tear_down()`.
+- Every test class uses `tests/Support/VerifiesLedger.php`. After each passing test
+  it runs the `wp ext-sia verify` checks 1–6 on that test's products and fails the
+  test if the ledger does not add up. Tests that plant made-up lines on purpose
+  (to test the checks, reports and exports themselves) opt out with
+  `ledgerMayNotAddUp( '<reason>' )`, and the reason is written in each one.
+- `@group slow` (excluded by default) is the 1,000+ product batch test:
+  `EXT_SIA_BATCH_TEST_SIZE=1050 vendor/bin/phpunit --group slow`.
+
+## SPEC 7 acceptance criteria → tests
+
+All results are from 2026-12-16, WordPress 7.2, WooCommerce 11.3.2, PHP 8.3, with
+HPOS on and off (both runs: 164 tests, 2322 assertions, 6 skipped, 0 failures).
+
+| SPEC | Criterion | Test(s) | Result |
+|---|---|---|---|
+| 7.1 | Sale, cancel, refund with restock, order item edit, product screen, quick edit, bulk edit, REST, CSV import, WP-CLI and a third-party `wc_update_product_stock()` each write exactly one line with the right source | `StockCaptureTest::test_sale_writes_one_line_per_order_line`, `test_cancel_returns_stock_in_one_line`, `test_refund_with_restock`, `test_admin_order_item_edit`, `test_product_screen_edit`, `test_quick_edit`, `test_bulk_edit_groups_lines_in_one_event`, `test_rest_update_names_api_key`, `test_csv_import_tags_file_name`, `test_wp_cli_update`, `test_third_party_plugin_is_named` | pass |
+| 7.1 | Direct `update_post_meta( $id, '_stock' )` → "Direct meta write" | `StockCaptureTest::test_direct_meta_write` | pass |
+| 7.1 | Raw SQL change to `_stock` caught by the next background check | `AnomaliesTest::test_direct_database_change`, `test_direct_database_check_with_location_lines` | pass |
+| 7.1 | Running balance matches live stock | `StockCaptureTest::test_running_balance_matches_live_stock`, plus the verify check after every test | pass |
+| 7.1 | Lines cannot be edited or deleted (UI, REST, WP-CLI); corrections link to the original | `StockCaptureTest::test_ledger_writer_is_append_only`, `test_corrections_link_to_original`, `LedgerUiTest::test_rest_ledger_and_permissions` (PUT, PATCH, DELETE refused) | pass |
+| 7.1 | Variations have their own ledger, grouped under the parent | `StockCaptureTest::test_variation_has_own_ledger_under_parent` | pass |
+| 7.2 | Save with changed stock and no required reason is blocked, nothing saved | `ReasonsTest::test_product_screen_without_reason_saves_nothing`, `test_quick_edit_without_reason_is_stopped`, `test_bulk_edit_rules_and_notice` | pass |
+| 7.2 | Bulk change of 1,000+ products runs in background batches as one event | `AdjustmentsTest::test_large_adjustment_runs_in_batches_as_one_event` (slow group, run with 1,050 products: 3 min 12 s), `StockCaptureTest::test_bulk_edit_groups_lines_in_one_event` | pass |
+| 7.2 | Above the approval threshold → "Pending approval", no stock change until approved | `AdjustmentsTest::test_threshold_holds_until_approved`, `test_value_threshold` | pass |
+| 7.2 | Undoing a bulk adjustment reverses only its own deltas | `AdjustmentsTest::test_undo_keeps_later_sales` | pass |
+| 7.3 | Two counters at once never lose or double a scan | `CountsTest::test_two_counters_at_once_never_lose_or_double_a_scan` (two real PHP processes) | pass |
+| 7.3 | Blind mode: no expected quantity in HTML, JSON or JS | `CountsTest::test_blind_mode_sends_no_stock_to_counters` | pass |
+| 7.3 | A sale during a count is not a loss after apply | `CountsTest::test_sale_during_count_is_not_a_loss` | pass |
+| 7.3 | Camera scanning in Chrome (Android) and Safari (iOS) | not testable in PHPUnit; phase 5 (Playwright, 390x844) and the manual checklist | — |
+| 7.3 | Undo of any past applied count gives the right stock; deleted products are skipped | `CountsTest::test_undo_any_past_count`, `IntegrityCheckTest::test_undo_skipped_for_existing_product` | pass |
+| 7.4 | Totals on screen = sum of exported lines; accuracy % and value accuracy | `CountsTest::test_variance_report_totals_lines_and_exports` (asserts accuracy 33.33 % and value accuracy 86.45 %) | pass |
+| 7.5 | Every dashboard figure equals its filtered ledger view | `ShrinkageTest::test_every_figure_matches_its_ledger_view` | pass |
+| — | Rebuilt history | `HistoryRebuildTest::test_rebuild`, `test_live_ledger_wins`, `test_background_activation_and_rest` | pass |
+| — | HPOS on and off | whole suite run both ways | pass |
+
+## Edge cases → tests
+
+| Case | Test | Result |
+|---|---|---|
+| Decimal stock (store sells by weight) | `EdgeCasesTest::test_decimal_stock` | pass |
+| Negative stock and backorders | `EdgeCasesTest::test_backorders_and_negative_stock`, `AnomaliesTest::test_negative_stock` | pass |
+| Manage stock off | `EdgeCasesTest::test_stock_not_tracked` | pass |
+| Deleted product | `EdgeCasesTest::test_deleted_product_keeps_history`, `CountsTest::test_undo_any_past_count` | pass |
+| Guest checkout | `EdgeCasesTest::test_guest_checkout` | pass |
+| Change of zero | `EdgeCasesTest::test_zero_change_writes_nothing` | pass |
+| Same product twice in one order | `EdgeCasesTest::test_same_product_twice_in_one_order` | pass |
+| Bundles | `EdgeCasesTest::test_bundled_items_link_to_their_bundle` (Product Bundles is not installed: its container lookup is stood in for by `tests/fixtures/product-bundles-stand-in.php`, same name and arguments) | pass |
+| Composite Products | not installed; same code path as bundles (`OrderItemLinks::link`) | not run |
+| Subscriptions | `IntegrationsTest::test_subscription_link`, skipped: WooCommerce Subscriptions is a paid plugin and not installed | skipped |
+
+The other skipped tests need WooCommerce Multi Locations (not installed).

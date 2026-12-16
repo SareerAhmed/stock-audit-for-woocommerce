@@ -16,6 +16,7 @@ use EXT_SIA\Services\Export\ExportBuilder;
 use EXT_SIA\Services\Export\RecipientList;
 use EXT_SIA\Services\Export\ScheduledReports;
 use EXT_SIA\Services\Ledger\LedgerQuery;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -27,6 +28,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * recipients from addresses and roles, timing and failures.
  */
 class ExportsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products made.
@@ -196,6 +199,7 @@ class ExportsTest extends TestCase {
 	 * mark once; the export is claimed one step at a time.
 	 */
 	public function test_ledger_csv_in_steps() {
+		$this->ledgerMayNotAddUp( 'Writes hundreds of made-up ledger lines to export; stock is not changed.' );
 		$id = $this->product( 'SIA export B', 0 );
 		$this->bulkLines( $id, 650 );
 		add_filter(
@@ -237,6 +241,7 @@ class ExportsTest extends TestCase {
 	 * A PDF lists at most the cap and says so; totals still cover all.
 	 */
 	public function test_pdf_cap() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines to export; stock is not changed.' );
 		$id = $this->product( 'SIA export C', 0 );
 		$this->bulkLines( $id, 30 );
 		add_filter(

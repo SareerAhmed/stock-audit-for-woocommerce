@@ -25,12 +25,15 @@ use EXT_SIA\Services\Ledger\LedgerQuery;
 use EXT_SIA\Services\Ledger\LedgerWriter;
 use EXT_SIA\Services\Ledger\SavedViews;
 use EXT_SIA\Services\Reasons\ReasonRepository;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Ledger UI back end.
  */
 class LedgerUiTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products to delete.
@@ -184,6 +187,7 @@ class LedgerUiTest extends TestCase {
 	 * @return void
 	 */
 	public function test_each_filter() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines to filter and page through; stock is not changed.' );
 		$term          = wp_insert_term( 'SIA UI cat ' . wp_generate_password( 6, false ), 'product_cat' );
 		$this->terms[] = (int) $term['term_id'];
 
@@ -308,6 +312,7 @@ class LedgerUiTest extends TestCase {
 	 * @return void
 	 */
 	public function test_cursor_pages() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines to filter and page through; stock is not changed.' );
 		$a   = $this->product();
 		$ids = array();
 		for ( $i = 0; $i < 5; $i++ ) {
@@ -344,6 +349,7 @@ class LedgerUiTest extends TestCase {
 	 * @return void
 	 */
 	public function test_rest_ledger_and_permissions() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines to filter and page through; stock is not changed.' );
 		$a  = $this->product();
 		$id = $this->line( $a->get_id(), -3, array( 'note' => 'Broken box' ) );
 
@@ -488,6 +494,7 @@ class LedgerUiTest extends TestCase {
 	 * @return void
 	 */
 	public function test_filter_options() {
+		$this->ledgerMayNotAddUp( 'Writes made-up ledger lines to filter and page through; stock is not changed.' );
 		$a = $this->product();
 		$this->line( $a->get_id(), 1, array( 'source' => 'ext-sia-ui-test-source' ) );
 		$data = rest_do_request( new \WP_REST_Request( 'GET', '/ext-sia/v1/ledger/filter-options' ) )->get_data();

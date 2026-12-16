@@ -28,7 +28,7 @@ this plan, so it uses its own throwaway site:
 |---|---|---|
 | 1 | Static analysis | done |
 | 2 | Data integrity command (`wp ext-sia verify`) | done |
-| 3 | PHPUnit integration tests | not started |
+| 3 | PHPUnit integration tests | done |
 | 4 | Security audit | not started |
 | 5 | E2E tests (Playwright) | not started |
 | 6 | Load and concurrency | not started |
@@ -132,6 +132,44 @@ Ran:
 | # | File:line | Cause | Fix | Test |
 |---|---|---|---|---|
 | 4 | `Services/Anomalies/DirectDbCheck.php:104` | It looked up the key `product|0` in `StockAsOf::edgeLines()`, which keeps one newest line per product **and location**. With Multi Locations, a product whose newest line has a location was compared with an older line without one, so every check wrote a false `direct_db` line (it doubled the sale in reports); and a product with only location lines was never checked. | New `StockAsOf::lastLines( $ids )`: each product's newest line whatever its location (balances are totals). The check uses it. Searched the codebase: the integrity check uses the same helper; the other per-location balance uses are item 5 below (waiting). | `AnomaliesTest::test_direct_database_check_with_location_lines` (failed before the fix) |
+
+## Phase 3 — PHPUnit integration tests (done, 2026-12-16)
+
+The suite runs on a throw-away WordPress test site, never a store's database, with
+HPOS on and off. The table of SPEC 7 acceptance criteria and edge cases against
+their tests is in `docs/TESTING-NOTES.md` (phase 3 section).
+
+Done:
+- Every test class now runs the `wp ext-sia verify` checks after each test
+  (`VerifiesLedger::assert_post_conditions`). The first run failed 20 tests: 3 were
+  the history-rebuild test's own anchor product (made with stock 0, so its synthetic
+  0→1 line did not match; now made with stock 1), and 17 are tests that write
+  made-up ledger lines on purpose to test reports, exports and the checks
+  themselves. Those opt out with a written reason each.
+- New `tests/Integration/EdgeCasesTest.php` (8 tests): decimal stock, backorders and
+  negative stock, stock not tracked, guest checkout, same product twice in one order,
+  change of zero, deleted product, bundles (with a stand-in for the Product Bundles
+  lookup, `tests/fixtures/product-bundles-stand-in.php`).
+- Every SPEC 7 acceptance bullet already had a test from the build; the mapping was
+  checked one by one. Camera scanning can only be tested in a browser (phase 5).
+
+Ran:
+- `composer lint`, `composer phpcs`, `composer phpstan`, `npm run lint:js`: clean.
+- PHPUnit, HPOS on: 164 tests, 2322 assertions, 6 skipped, 0 failures. HPOS off: the
+  same. Skipped: Multi Locations (5) and Subscriptions (1), not installed.
+- Slow group with 1,050 products (`EXT_SIA_BATCH_TEST_SIZE=1050`): pass, 3 min 12 s.
+- `wp ext-sia verify` on the test site after the suite: clean, exit 0.
+
+Not tested here: Composite Products and Subscriptions (paid plugins, not installed);
+camera scanning (phase 5).
+
+### Bugs found
+
+None new in this phase. The edge cases all behaved as SPEC describes.
+
+### Bugs fixed
+
+None (the only failures were test fixtures, described above).
 
 ## Waiting for Sareer
 

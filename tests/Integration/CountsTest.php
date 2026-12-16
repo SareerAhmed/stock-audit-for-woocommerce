@@ -31,12 +31,15 @@ use EXT_SIA\Services\Counts\CyclePlanner;
 use EXT_SIA\Services\Reports\VarianceExport;
 use EXT_SIA\Services\Reports\VarianceReport;
 use EXT_SIA\Services\Ledger\EventGrouper;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
  * Counts.
  */
 class CountsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products to delete.

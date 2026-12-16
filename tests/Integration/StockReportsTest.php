@@ -18,6 +18,7 @@ use EXT_SIA\Services\Reports\ProductInfo;
 use EXT_SIA\Services\Reports\StockAsOf;
 use EXT_SIA\Services\Reports\StockReportExport;
 use EXT_SIA\Services\Reports\ValuationReport;
+use EXT_SIA\Tests\Support\VerifiesLedger;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 /**
@@ -37,6 +38,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  * within ±11 hours.
  */
 class StockReportsTest extends TestCase {
+
+	use VerifiesLedger;
 
 	/**
 	 * Products made.
@@ -161,6 +164,7 @@ class StockReportsTest extends TestCase {
 	 * Stock at a moment is the ledger replayed to that moment.
 	 */
 	public function test_stock_as_of_replays_the_ledger() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates, including a gap; stock is not changed.' );
 		list( $a, $b, $c ) = $this->scenario();
 
 		$cases = array(
@@ -201,6 +205,7 @@ class StockReportsTest extends TestCase {
 	 * Opening + movements = closing for every row, in units and at cost.
 	 */
 	public function test_period_report_balances() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates, including a gap; stock is not changed.' );
 		list( $a, $b, $c ) = $this->scenario();
 		$report            = PeriodReport::run( '2026-03-01', '2026-03-31', array( 'category' => $this->term ) );
 
@@ -257,6 +262,7 @@ class StockReportsTest extends TestCase {
 	 * Valuation at a past date, now, gaps, groups.
 	 */
 	public function test_valuation() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates, including a gap; stock is not changed.' );
 		list( $a, $b, $c ) = $this->scenario();
 		$filters           = array( 'category' => $this->term );
 
@@ -304,6 +310,7 @@ class StockReportsTest extends TestCase {
 	 * Exports add up to the screen; REST routes, links and permissions.
 	 */
 	public function test_exports_and_rest() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates, including a gap; stock is not changed.' );
 		$this->scenario();
 		$input = array(
 			'from'     => '2026-03-01',
