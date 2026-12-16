@@ -387,12 +387,25 @@ class IntegrityCheckTest extends TestCase {
 		// Retention removed the adjustment's line; a newer line remains.
 		wc_update_product_stock( $a, 1, 'decrease' );
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Ledger::tableName() . " WHERE type = 'adjustment' AND ref_id = %d", (int) $row->id ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		$min = (int) $wpdb->get_var( 'SELECT MIN( id ) FROM ' . Ledger::tableName() ); // phpcs:ignore WordPress.DB -- Test-only query.
 		$old = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT ledger_id FROM ' . AdjustmentLines::tableName() . ' WHERE adjustment_id = %d', (int) $row->id ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		if ( $old >= $min ) {
-			$this->markTestSkipped( 'Older ledger lines exist on this site, so the removed line is not below the oldest one left.' );
+		$this->assertGreaterThan( 0, $old );
+
+		/*
+		 * Retention trims the oldest lines first, so the removed line must be
+		 * below the oldest line left. Lines older than it that other tests or
+		 * an earlier run left on this site are hidden inside a transaction
+		 * (the plugin's tables are InnoDB) and put back by the rollback.
+		 */
+		$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB -- Test-only: isolates the next deletion.
+		try {
+			$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Ledger::tableName() . ' WHERE id < %d', $old ) ); // phpcs:ignore WordPress.DB -- Test-only query, rolled back below.
+			$min = (int) $wpdb->get_var( 'SELECT MIN( id ) FROM ' . Ledger::tableName() ); // phpcs:ignore WordPress.DB -- Test-only query.
+			$this->assertGreaterThan( $old, $min );
+			$problems = $this->ledgerProblems( array( $a ) );
+		} finally {
+			$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB -- Test-only: puts the hidden lines back.
 		}
-		$this->assertSame( array(), $this->ledgerProblems( array( $a ) ) );
+		$this->assertSame( array(), $problems );
 	}
 
 	/*

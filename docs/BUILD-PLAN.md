@@ -398,6 +398,7 @@ Each is added in the reference's style: namespaced PascalCase class, one file pe
 - **N12 Status / Site Health / Privacy.** `woocommerce_system_status_report` section, `site_status_tests`, `wp_privacy_personal_data_exporters` / `erasers` (erase = set `user_id` to 0 and drop user-identifying notes; quantities stay).
 - **N13 Request-scoped context.** `Services\Ledger\RequestContext` and `RequestRegistry` are static per-request stores (no container in the reference); reset between CLI/AS batches.
 - **N14 Blocks compatibility.** `FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', EXT_SIA_FILE, true )` next to the HPOS call.
+- **N15 End-to-end tests (Playwright).** Added in testing phase 5 (2026-12-16), at Sareer's request, superseding "no Playwright download" in 5.17. `playwright.config.js` and `tests/e2e/` (dev only, kept out of the zip by `.distignore`), `@playwright/test` as a dev dependency, `npm run test:e2e`. Three projects: `api` (the 8 reviewer flows and block/classic checkout over HTTP: REST, Store API, the classic checkout form; needs no browser), `chromium` (the same flows through the screens) and `mobile` (count screen at 390x844). Shared fixtures fail a test on any console error, page error or PHP notice printed in a page, and on PHP notices written to `debug.log` (`EXT_SIA_E2E_DEBUG_LOG`). The reference plugin has no E2E tests; style follows the plugin's JS (WordPress ESLint rules, JSDoc).
 
 ---
 
@@ -657,7 +658,7 @@ Decided with the user on 2026-12-15: the user adds the Barcode & QR Code plugin 
 
 ### 5.17 Translations, QIT readiness, reviewer flows and demo data decisions (M16)
 
-Decided with the user on 2026-12-15: a complete `.pot` plus two sample languages (not 20 now); local checks instead of QIT (the user runs QIT with their WooCommerce.com account); the 8 reviewer flows as written instructions checked by hand, no Playwright download.
+Decided with the user on 2026-12-15: a complete `.pot` plus two sample languages (not 20 now); local checks instead of QIT (the user runs QIT with their WooCommerce.com account); the 8 reviewer flows as written instructions checked by hand, no Playwright download (Playwright tests were added later, in testing phase 5: see N15).
 
 - **Translations:** `languages/stock-audit-for-woocommerce.pot` (936 strings) from PHP and the **built** scripts, so the script translation files are named for the files WordPress loads. `npm run i18n` = build, `makepot`, `wp i18n update-po`, `make-mo`, `make-json`. Sample `fr_FR` and `ur`: 486 strings each (the whole count screen, menus, labels and buttons; longer help texts fall back to English), placeholders checked; `.po`, `.mo` and two script JSON files each. Checked: French on PHP and React screens in the browser, Urdu from its `.mo`.
 - **Bundle name:** the admin bundle is now `build/admin-app.js` (was `admin.js`): WP-CLI `make-json` treats a file ending in "min.js" as minified and wrote the admin translations for a non-existent `build/a.js`. The script handle is unchanged.

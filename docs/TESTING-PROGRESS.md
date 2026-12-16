@@ -30,7 +30,7 @@ this plan, so it uses its own throwaway site:
 | 2 | Data integrity command (`wp ext-sia verify`) | done |
 | 3 | PHPUnit integration tests | done |
 | 4 | Security audit | done |
-| 5 | E2E tests (Playwright) | not started |
+| 5 | E2E tests (Playwright) | done (browser specs written; they need a local run, see below) |
 | 6 | Load and concurrency | not started |
 | 7 | Compatibility matrix | not started |
 | 8 | Production build + QIT | not started |
@@ -210,6 +210,80 @@ Ran:
 |---|---|---|---|---|
 | 6 | `Controllers/Rest/CountsController.php:596` and the next three actions | The actions called `CountSession::open/pause/resume/finish()` without the `visible()` check that every other count route makes. | Each action calls `visible()` first and answers 404 like the read route. Searched: nothing else calls these service methods for a user. | `SecurityTest::test_counter_cannot_change_counts_they_cannot_see` (failed before the fix) |
 | 7 | `Controllers/Rest/CountsController.php:497` | `createItem()` took the request's `blind` flag as sent from any user allowed to create counts. | Counts created over REST by a user who may not see stock (`ProductsController::maySeeStock()`) are always blind; managers still choose. BUILD-PLAN blind-mode line updated. Searched: the other places that show stock (`CountSession::counterLine()`, the count sheet) only do so for counts that are not blind. | `SecurityTest::test_counter_cannot_read_stock_through_own_count` (failed before the fix) |
+
+## Phase 5 — E2E tests (Playwright) (done, 2026-12-16)
+
+New: `playwright.config.js`, `tests/e2e/` and `npm run test:e2e` (BUILD-PLAN N15).
+Dev only: `.distignore` keeps all of it out of the zip; `.gitignore` keeps the saved
+login and the reports out of git.
+
+Written (21 tests in 12 files):
+- **`api` project, needs no browser (10 tests).** The 8 reviewer flows of SPEC
+  section 10 through the same REST calls the screens make, plus block checkout (Store
+  API) and classic checkout (the `[woocommerce_checkout]` form posted to
+  `?wc-ajax=checkout`). Each checkout buys 3 products (qty 1, 2, 3) and checks the
+  stock, exactly one `sale` ledger line per item with the right quantity, and that the
+  order screen's "Stock movements" box shows one row per item.
+  - Flow 4 (blind count) runs as a real Stock Counter user made for the test, and
+    checks that no `stock_quantity`, `expected_at_count` or `difference` reaches them.
+  - Flow 7 checks the shrinkage report against the ledger filtered by the report's own
+    link. Flow 8 checks the period report's identity (closing = opening + the 8
+    buckets + not explained) for the totals and every row, and downloads CSV, Excel
+    and PDF exports and checks each file's signature.
+- **`chromium` project (10 tests).** The same flows and both checkouts through the
+  screens, written from the React screens' labels.
+- **`mobile` project (1 test).** The count screen at 390x844: scan box and choices on
+  screen without scrolling sideways, WordPress menu and admin bar hidden, tally and
+  quantity entry, buttons at least 24px.
+- **Failure on PHP notices and console errors.** Every browser test fails on a console
+  error, an uncaught page error or a PHP notice printed in a page. Every test fails on
+  a new PHP Notice/Warning/Deprecated/Fatal line in `debug.log` when
+  `EXT_SIA_E2E_DEBUG_LOG` points to it. The one exception, written next to it: the
+  "unexpected error" warnings WordPress logs when it cannot reach wordpress.org for
+  updates, which happen on any offline site.
+
+Ran:
+- `npx playwright test --project=api` with `EXT_SIA_E2E_DEBUG_LOG` set: **10 passed**,
+  no PHP notices logged. No test users left behind; cash on delivery set back off.
+- The debug.log filter checked against a sample log: it catches Notice and Deprecated
+  lines and skips only the offline update warning.
+- `npm run lint:js`: clean (the E2E files follow the plugin's ESLint rules).
+- `composer lint`, `composer phpcs`, `composer phpstan`: clean. PHPUnit, HPOS on and
+  off: 170 tests, 0 failures, 6 skipped (all 6 need Multi Locations or Subscriptions,
+  which are paid plugins not installed here). `wp ext-sia verify`: clean
+  (41 products, 80 lines, 12 order items, 22 counts and adjustments), exit 0.
+
+Could not run here:
+- **The `chromium` and `mobile` projects (11 tests).** This test machine blocks
+  browser downloads, and `npx playwright install chromium` was refused, so there is no
+  browser to drive. I did not work around that. To run them on your machine:
+  `npx playwright install chromium`, then
+  `WP_BASE_URL=http://localhost/wordpress EXT_SIA_E2E_DEBUG_LOG=/path/to/wp-content/debug.log npm run test:e2e`
+  (`WP_USERNAME` and `WP_PASSWORD` default to admin/admin). These specs have never
+  run, so a first failure may be a wrong selector in the test rather than a plugin
+  bug.
+
+Found along the way, not a bug: a product deleted outright shows its last stock as
+"Not explained" in the period report. The report's class docblock describes this on
+purpose (a deleted product has no closing stock to read).
+
+Test made stronger: `IntegrityCheckTest::test_trimmed_lines_are_not_orphans` skipped
+itself whenever the site already held older ledger lines (after the E2E run it
+skipped every time, so the suite showed 7 skipped instead of 6). It now hides the older
+lines inside a database transaction and rolls them back, so it always runs. Checked
+that it fails when the "trimmed by retention" rule in `IntegrityCheck::isTrimmed()` is
+broken on purpose, and that the site's 80 ledger lines are all still there afterwards.
+
+### Bugs found
+
+None. Three first-run failures were wrong assumptions in the new tests, fixed in the
+tests: a manager does see stock in a blind count (only counters must not), a line to
+recount has `status: "recount"`, and the period report's `moved` is a gross figure, not
+the change in stock.
+
+### Bugs fixed
+
+None in phase 5.
 
 ## Waiting for Sareer
 
