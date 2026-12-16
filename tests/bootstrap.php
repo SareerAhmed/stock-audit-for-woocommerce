@@ -79,3 +79,5 @@ register_shutdown_function(
 		\EXT_SIA\Core\Scheduler::cancel( \EXT_SIA\Services\Alerts\AlertDispatcher::HOOK_SEND );
 	}
 );
+
+require_once __DIR__ . '/Support/VerifiesLedger.php';

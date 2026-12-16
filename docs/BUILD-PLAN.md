@@ -332,6 +332,7 @@ Registered in the main bootstrap when `defined( 'WP_CLI' ) && WP_CLI`, via `WP_C
 | `wp ext-sia export <report> --file=…` | `EXT_SIA\Cli\ExportCommand` | `Cli/ExportCommand.php` |
 | `wp ext-sia demo [--remove]` | `EXT_SIA\Cli\DemoCommand` | `Cli/DemoCommand.php` |
 | `wp ext-sia check-db` | `EXT_SIA\Cli\CheckDbCommand` | `Cli/CheckDbCommand.php` |
+| `wp ext-sia verify [--product=<ids>] [--format=…]` | `EXT_SIA\Cli\VerifyCommand` (added 2026-12-16, testing phase 2; check in `Services/Ledger/IntegrityCheck.php`) | `Cli/VerifyCommand.php` |
 
 There is deliberately no CLI command that edits or deletes a ledger line (7.1 acceptance).
 

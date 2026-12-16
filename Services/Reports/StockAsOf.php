@@ -199,6 +199,36 @@ class StockAsOf {
 	}
 
 	/**
+	 * Each product's newest quantity line, whatever its location. Balances on
+	 * lines are the product's total stock, also on lines tagged with a
+	 * location (BUILD-PLAN §5.15), so this is what live stock must equal.
+	 *
+	 * @param int[] $ids Product ids.
+	 * @return array<int, object> product id => line (id, product_id, location_id, qty_after).
+	 */
+	public static function lastLines( array $ids ) {
+		global $wpdb;
+		$table = Ledger::tableName();
+		$out   = array();
+		foreach ( array_chunk( array_map( 'intval', $ids ), 1000 ) as $chunk ) {
+			$in   = implode( ',', $chunk );
+			$keys = $wpdb->get_col( "SELECT MAX( CONCAT( created_at, '|', LPAD( id, 20, '0' ) ) ) FROM {$table} WHERE " . self::MOVES . " AND product_id IN ({$in}) GROUP BY product_id" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; ids are integers.
+			if ( ! $keys ) {
+				continue;
+			}
+			$line_ids = array();
+			foreach ( $keys as $key ) {
+				$line_ids[] = (int) substr( (string) $key, strrpos( (string) $key, '|' ) + 1 );
+			}
+			$lines = $wpdb->get_results( "SELECT id, product_id, location_id, qty_after FROM {$table} WHERE id IN (" . implode( ',', $line_ids ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; ids are integers.
+			foreach ( $lines as $line ) {
+				$out[ (int) $line->product_id ] = $line;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Cost of products at a moment from their cost history (only products
 	 * that have one): the last change at or before it, else the old value of
 	 * the first change after it.

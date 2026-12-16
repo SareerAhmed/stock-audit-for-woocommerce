@@ -101,15 +101,15 @@ class DirectDbCheck {
 	 */
 	public static function run() {
 		$owners = CountBuilder::owners();
-		$last   = StockAsOf::edgeLines( current_time( 'mysql', true ), true, 'last' );
 		$found  = 0;
 		foreach ( array_chunk( $owners, 1000 ) as $chunk ) {
+			// The newest line of each product, whatever its location: balances are totals.
+			$last = StockAsOf::lastLines( $chunk );
 			foreach ( StockAsOf::currentStock( $chunk ) as $id => $qty ) {
-				$key = $id . '|0';
-				if ( ! isset( $last[ $key ] ) ) {
+				if ( ! isset( $last[ $id ] ) ) {
 					continue;
 				}
-				$before = (float) $last[ $key ]->qty_after;
+				$before = (float) $last[ $id ]->qty_after;
 				if ( abs( $qty - $before ) < 0.0001 ) {
 					continue;
 				}

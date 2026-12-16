@@ -58,6 +58,7 @@ Use a test site. To get sample data, run `wp ext-sia demo --user=admin` (WP-CLI)
 * `wp ext-sia export <report> --file=…` — ledger, period, variance, shrinkage, valuation or price history as CSV, Excel or PDF.
 * `wp ext-sia rebuild-history [--months=<n>]` — rebuild past sales and refunds from orders.
 * `wp ext-sia demo [--remove]` — sample data for testing.
+* `wp ext-sia verify [--product=<ids>]` — check that the stock ledger adds up (exit code 1 if not). Changes nothing.
 
 == Frequently Asked Questions ==
 

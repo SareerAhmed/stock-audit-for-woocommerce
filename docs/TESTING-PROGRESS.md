@@ -27,7 +27,7 @@ this plan, so it uses its own throwaway site:
 | # | Phase | Status |
 |---|---|---|
 | 1 | Static analysis | done |
-| 2 | Data integrity command (`wp ext-sia verify`) | not started |
+| 2 | Data integrity command (`wp ext-sia verify`) | done |
 | 3 | PHPUnit integration tests | not started |
 | 4 | Security audit | not started |
 | 5 | E2E tests (Playwright) | not started |
@@ -72,6 +72,91 @@ and the WP-CLI namespace is `wp ext-sia`. Kept that; the integrity command is
 | 2 | `tests/Integration/AnomaliesTest.php:256` | The test product was created by the signed-in admin at the real time of the run, so its initial stock line was correctly flagged "outside business hours" at night, and the test then expected no flag. Plugin behaviour is right (SPEC 7.8). | The product is created with no signed-in user; the Monday 10:00 and Sunday 03:00 assertions are unchanged. | `test_adjustment_rules` |
 | 3 | `tests/Integration/HistoryRebuildTest.php:300` | With an empty ledger, the test's "base" and the rebuild's "start of the live ledger" were both "now", read a few seconds apart. | When the ledger is empty, the test writes one live line on a third product at "base", so both read the same time. Same assertions. | `test_rebuild` |
 
+## Phase 2 — Data integrity command (done, 2026-12-16)
+
+Added `wp ext-sia verify` (`Cli/VerifyCommand.php`) and the check behind it
+(`Services/Ledger/IntegrityCheck.php`, read-only). It prints each problem and exits
+with code 1 if there is any; `--product=<ids>` limits it, `--format=table|json|csv|count`.
+
+Checks:
+1. The last quantity line of every managed product and variation equals its live
+   stock. Balances on lines are the product's total stock, also on lines tagged with
+   a Multi Locations location (BUILD-PLAN §5.15), so this is per product. Per-location
+   balances are not stored anywhere, so they cannot be verified: see "Waiting for
+   Sareer" item 1.
+2. qty_before + qty_change = qty_after on every line.
+3. Each line starts where the previous line of the same product ended (date, then
+   id; `setting` lines carry no movement and are skipped).
+4. No order item reduced twice: two or more sale lines without a cancel between, or
+   more units taken than ordered (order item read with the HPOS-safe
+   `WC_Order_Factory::get_order_item`). Rebuilt history lines are left out.
+5. Applied adjustments and counts: per product, the changes recorded on their lines
+   equal the ledger lines that point to them; an applied line with no ledger line;
+   held, rejected, unapplied or cancelled ones wrote no ledger lines.
+6. Undone ones: the reverse lines equal minus what was applied, each undo line points
+   to the line it reverses, every applied line was undone, and an undo was skipped
+   only for a deleted or no-longer-tracked product.
+7. Orphans (store-wide): count lines and scans of missing counts, scans of missing
+   lines, adjustment lines of missing adjustments, unknown reason / event / corrected
+   line on ledger lines, count and adjustment lines pointing to missing ledger lines,
+   unknown reasons on count lines and adjustments.
+
+Lines removed by retention are not reported: a reference below the oldest ledger
+line left counts as trimmed.
+
+For phase 3, `tests/Support/VerifiesLedger.php` adds `assertLedgerAddsUp( $products )`
+to any test (checks 1–6 for the test's products and the counts/adjustments that
+include them).
+
+Ran:
+- New `tests/Integration/IntegrityCheckTest.php` (11 tests): clean history (adjustment
+  + undo, count + undo, order + refund) has no problems; each check finds a planted
+  problem; trimmed lines are not reported.
+- On the demo data (`wp ext-sia demo`): clean, exit 0. After planting a direct
+  `_stock` change and a broken line with SQL: both listed, exit 1. Demo removed after.
+- `composer lint`, `composer phpcs`, `composer phpstan`, `npm run lint:js`: clean.
+- PHPUnit with HPOS on and off: 156 tests, 2183 assertions, all pass, 6 skipped
+  (Multi Locations, Subscriptions not installed).
+- `wp ext-sia verify` on the test site after the suite: clean, exit 0.
+
+### Bugs found
+
+4. The direct database check compared live stock with the newest line that has no
+   location, and skipped products whose lines all have a location.
+5. With Multi Locations, stock as of a date, period opening/closing and the retention
+   summaries add up the product total once per location (needs a decision: "Waiting
+   for Sareer" item 1).
+
+### Bugs fixed
+
+| # | File:line | Cause | Fix | Test |
+|---|---|---|---|---|
+| 4 | `Services/Anomalies/DirectDbCheck.php:104` | It looked up the key `product|0` in `StockAsOf::edgeLines()`, which keeps one newest line per product **and location**. With Multi Locations, a product whose newest line has a location was compared with an older line without one, so every check wrote a false `direct_db` line (it doubled the sale in reports); and a product with only location lines was never checked. | New `StockAsOf::lastLines( $ids )`: each product's newest line whatever its location (balances are totals). The check uses it. Searched the codebase: the integrity check uses the same helper; the other per-location balance uses are item 5 below (waiting). | `AnomaliesTest::test_direct_database_check_with_location_lines` (failed before the fix) |
+
 ## Waiting for Sareer
 
-(nothing yet)
+1. **Stock per location (Multi Locations): reports add the product total once per
+   location.** (Found in phase 2, 2026-12-16.)
+   - What happens: since M14, a ledger line tagged with a location keeps the
+     product's **total** stock in qty_before/qty_after (BUILD-PLAN §5.15, "chained
+     balances"). But stock as of a date (`StockAsOf::at()`, used by valuation and the
+     period report's opening/closing) and the retention summaries take the newest
+     line per product **and location** and add them up.
+   - Reproduced here without the paid plugin, by writing the lines the integration
+     writes: receipt 6 at location 1 (0→6), receipt 4 at location 2 (6→10), sale 5 at
+     location 1 (10→5). Real stock 5; stock as of that time reports 5 + 10 = **15**.
+   - Why I stopped: SPEC asks for stock and stock value on any date "by location"
+     (SPEC lines 126, 308) and "per location ledgers" (161). The ledger has no
+     per-location balance, so a correct per-location figure needs a design choice:
+     - **A (I suggest this):** add two columns to the ledger, location balance before
+       and after, filled by the Multi Locations integration from the per-location
+       stock it already reads around each write. Totals stay as they are; reports use
+       the location balance when grouping by location. Needs a DB migration
+       (dbDelta) and a re-test on your site with Multi Locations active.
+     - **B:** report stock as of a date per product only (total) when locations are
+       in use, and keep "by location" for movements (sales, losses), not balances.
+       Smaller, but drops the "by location" stock value that SPEC lists.
+   - Until you decide: totals are right for stores without Multi Locations (all
+     tests pass). The direct database check no longer misreads location lines
+     (bug 4, fixed).
+

@@ -178,6 +178,45 @@ class AnomaliesTest extends TestCase {
 	}
 
 	/**
+	 * Lines tagged with a location (Multi Locations) carry the product's total
+	 * stock. The check compares live stock with the product's newest line,
+	 * whatever its location: no false change from an older untagged line, and
+	 * a real change on a product with only tagged lines is still found.
+	 */
+	public function test_direct_database_check_with_location_lines() {
+		global $wpdb;
+		$id = $this->product( 10 ); // Creation line: no location, ends at 10.
+		\EXT_SIA\Services\Ledger\LedgerWriter::write(
+			array(
+				'product_id'  => $id,
+				'type'        => 'sale',
+				'source'      => 'test',
+				'location_id' => 3,
+				'qty_before'  => 10,
+				'qty_change'  => -2,
+				'qty_after'   => 8,
+			)
+		);
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = '8' WHERE post_id = %d AND meta_key = '_stock'", $id ) ); // phpcs:ignore WordPress.DB -- Test: the location plugin's own write, already in the ledger.
+		wp_cache_flush();
+		$this->assertSame( 0, DirectDbCheck::run(), 'Stock 8 is where the newest line ends.' );
+
+		$wpdb->delete(
+			\EXT_SIA\Models\Ledger::tableName(),
+			array(
+				'product_id'  => $id,
+				'location_id' => null,
+			)
+		); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = '5' WHERE post_id = %d AND meta_key = '_stock'", $id ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
+		wp_cache_flush();
+		$this->assertSame( 1, DirectDbCheck::run(), 'Only location lines: still checked.' );
+		$line = $this->lastLine( $id );
+		$this->assertSame( 'direct_db', $line->type );
+		$this->assertEquals( array( 8, -3, 5 ), array( (float) $line->qty_before, (float) $line->qty_change, (float) $line->qty_after ) );
+	}
+
+	/**
 	 * Negative stock without backorders; not with backorders; once.
 	 */
 	public function test_negative_stock() {

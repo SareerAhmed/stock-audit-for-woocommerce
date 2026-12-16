@@ -102,6 +102,7 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 			\EXT_SIA\Cli\RebuildHistoryCommand::register();
 			\EXT_SIA\Cli\ExportCommand::register();
 			\EXT_SIA\Cli\DemoCommand::register();
+			\EXT_SIA\Cli\VerifyCommand::register();
 		}
 	}
 
