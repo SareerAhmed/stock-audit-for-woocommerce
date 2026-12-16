@@ -491,7 +491,10 @@ class CountsController extends BaseRestController {
 				'title'         => $request['title'],
 				'kind'          => $request['kind'],
 				'scope'         => (array) $request['scope'],
-				'blind'         => $request['blind'],
+				// A user who may only count is never shown stock (see
+				// ProductsController::maySeeStock()), so their own counts are
+				// blind: otherwise a count of their own would show it.
+				'blind'         => ProductsController::maySeeStock() ? $request['blind'] : true,
 				'note'          => $request['note'],
 				'sections'      => (array) $request['sections'],
 				'assign_to'     => current_user_can( Capabilities::APPROVE ) ? (int) $request['assign_to'] : 0,
@@ -585,43 +588,47 @@ class CountsController extends BaseRestController {
 	}
 
 	/**
-	 * Open a draft.
+	 * Open a draft (one the user may see: see visible()).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function actionOpen( $request ) {
-		return $this->presented( CountSession::open( $request['id'] ) );
+		$row = $this->visible( $request['id'] );
+		return is_wp_error( $row ) ? $row : $this->presented( CountSession::open( (int) $row->id ) );
 	}
 
 	/**
-	 * Pause.
+	 * Pause (a count the user may see).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function actionPause( $request ) {
-		return $this->presented( CountSession::pause( $request['id'] ) );
+		$row = $this->visible( $request['id'] );
+		return is_wp_error( $row ) ? $row : $this->presented( CountSession::pause( (int) $row->id ) );
 	}
 
 	/**
-	 * Resume.
+	 * Resume (a count the user may see).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function actionResume( $request ) {
-		return $this->presented( CountSession::resume( $request['id'] ) );
+		$row = $this->visible( $request['id'] );
+		return is_wp_error( $row ) ? $row : $this->presented( CountSession::resume( (int) $row->id ) );
 	}
 
 	/**
-	 * Finish counting.
+	 * Finish counting (a count the user may see).
 	 *
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function actionFinish( $request ) {
-		return $this->presented( CountSession::finish( $request['id'] ) );
+		$row = $this->visible( $request['id'] );
+		return is_wp_error( $row ) ? $row : $this->presented( CountSession::finish( (int) $row->id ) );
 	}
 
 	/**

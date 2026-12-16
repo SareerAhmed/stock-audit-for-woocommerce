@@ -29,7 +29,7 @@ this plan, so it uses its own throwaway site:
 | 1 | Static analysis | done |
 | 2 | Data integrity command (`wp ext-sia verify`) | done |
 | 3 | PHPUnit integration tests | done |
-| 4 | Security audit | not started |
+| 4 | Security audit | done |
 | 5 | E2E tests (Playwright) | not started |
 | 6 | Load and concurrency | not started |
 | 7 | Compatibility matrix | not started |
@@ -170,6 +170,46 @@ None new in this phase. The edge cases all behaved as SPEC describes.
 ### Bugs fixed
 
 None (the only failures were test fixtures, described above).
+
+## Phase 4 — Security audit (done, 2026-12-16)
+
+Full report: `docs/SECURITY-AUDIT.md`. Tests: `tests/Integration/SecurityTest.php`.
+
+Done:
+- Probed all 65 REST method + route pairs as a visitor and as a Stock Counter on the
+  test site (scripts kept outside the repo). Every route has a capability check;
+  visitors get 401 everywhere; counters get 403 outside the count screen's routes.
+  Every argument has a type or sanitize callback.
+- Read every `admin_post_` handler (nonce + capability), every query and every
+  `phpcs:ignore` (each has its reason), the ORDER BY paths (whitelisted), the JS for
+  unsafe HTML, the PDF engine settings, CSV/XLSX formula handling, the alert
+  webhooks and `uninstall.php`. No file uploads, `eval`, obfuscation or calls home.
+- New `SecurityTest` (6 tests): every route's permission against the counter
+  whitelist and as a visitor; admin screens refused to counters; counts a counter
+  cannot see cannot be changed; count-only users cannot read stock through their
+  own count; webhooks and Slack refuse internal addresses; CSV formula cells.
+- Two medium findings fixed (bugs 6 and 7). No critical or high findings. Four low
+  ones listed in the report and left as they are (L1–L4).
+
+Ran:
+- `composer lint`, `composer phpcs`, `composer phpstan`: clean.
+- PHPUnit, HPOS on: 170 tests, 2623 assertions, 6 skipped, 0 failures. HPOS off: the
+  same.
+- `wp ext-sia verify`: clean, exit 0.
+
+### Bugs found
+
+| # | Where | What |
+|---|---|---|
+| 6 | `Controllers/Rest/CountsController.php:596` (open, pause, resume, finish) | A Stock Counter could open, pause, resume or finish a count they cannot see (another person's draft, or a count assigned to others) through `POST /counts/{id}/{action}`. Medium. |
+| 7 | `Controllers/Rest/CountsController.php:497` | A user who may only count could create a count that is not blind and read live stock from its lines, which blind mode and the product search hide from them. Medium. |
+
+### Bugs fixed
+
+| # | Where | Cause | Fix | Test |
+|---|---|---|---|---|
+| 6 | `Controllers/Rest/CountsController.php:596` and the next three actions | The actions called `CountSession::open/pause/resume/finish()` without the `visible()` check that every other count route makes. | Each action calls `visible()` first and answers 404 like the read route. Searched: nothing else calls these service methods for a user. | `SecurityTest::test_counter_cannot_change_counts_they_cannot_see` (failed before the fix) |
+| 7 | `Controllers/Rest/CountsController.php:497` | `createItem()` took the request's `blind` flag as sent from any user allowed to create counts. | Counts created over REST by a user who may not see stock (`ProductsController::maySeeStock()`) are always blind; managers still choose. BUILD-PLAN blind-mode line updated. Searched: the other places that show stock (`CountSession::counterLine()`, the count sheet) only do so for counts that are not blind. | `SecurityTest::test_counter_cannot_read_stock_through_own_count` (failed before the fix) |
 
 ## Waiting for Sareer
 
