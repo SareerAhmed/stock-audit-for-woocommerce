@@ -253,8 +253,13 @@ class AnomaliesTest extends TestCase {
 			)
 		);
 		$staff = $this->user( 'shop_manager' );
-		$id    = $this->product( 100 );
-		$in    = get_gmt_from_date( '2026-03-09 10:00:00' ); // Monday.
+		// The product's initial stock line is written at the real time of the
+		// run; made with no signed-in user it is not a staff change, so the
+		// out-of-hours checks below do not depend on when the suite runs.
+		wp_set_current_user( 0 );
+		$id = $this->product( 100 );
+		wp_set_current_user( $this->adminId() );
+		$in = get_gmt_from_date( '2026-03-09 10:00:00' ); // Monday.
 
 		$this->line(
 			$id,

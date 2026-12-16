@@ -609,7 +609,14 @@ class LabelSheet {
 				$lines[ $i ] = rtrim( mb_substr( $line, 0, $per_line - 1 ) ) . '…';
 			}
 		}
-		return array_values( array_filter( $lines, 'strlen' ) );
+		return array_values(
+			array_filter(
+				$lines,
+				static function ( $line ) {
+					return '' !== $line;
+				}
+			)
+		);
 	}
 
 	/**

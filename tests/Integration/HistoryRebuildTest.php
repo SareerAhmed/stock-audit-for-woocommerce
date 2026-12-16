@@ -298,7 +298,23 @@ class HistoryRebuildTest extends TestCase {
 
 		$min  = $wpdb->get_var( 'SELECT MIN( created_at ) FROM ' . Ledger::tableName() . ' WHERE is_rebuilt = 0' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
 		$base = $min ? (string) $min : current_time( 'mysql', true );
-		$day  = function ( $days ) use ( $base ) {
+		if ( ! $min ) {
+			// Empty ledger (a fresh test site): the rebuild would take "now" as
+			// the start of the live ledger, read seconds after this line. One
+			// live line on a third product pins that start to $base.
+			\EXT_SIA\Services\Ledger\LedgerWriter::write(
+				array(
+					'product_id' => $this->product( 'SIA rebuild anchor', 0 ),
+					'type'       => 'manual',
+					'source'     => 'test',
+					'qty_before' => 0,
+					'qty_change' => 1,
+					'qty_after'  => 1,
+					'created_at' => $base,
+				)
+			);
+		}
+		$day = function ( $days ) use ( $base ) {
 			return gmdate( 'Y-m-d H:i:s', strtotime( $base . ' UTC -' . $days . ' days' ) );
 		};
 
