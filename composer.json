@@ -17,6 +17,7 @@
         "phpunit/phpunit": "^9.6",
         "squizlabs/php_codesniffer": "^3.10",
         "szepeviktor/phpstan-wordpress": "^2.0",
+        "woocommerce/qit-cli": "^1.4",
         "woocommerce/woocommerce-sniffs": "^1.0",
         "wp-coding-standards/wpcs": "^3.1",
         "yoast/phpunit-polyfills": "^2.0"
@@ -40,7 +41,8 @@
         "prefix-namespaces": [
             "strauss",
             "php bin/patch-vendor.php"
-        ]
+        ],
+        "zip": "php bin/build-zip.php"
     },
     "extra": {
         "strauss": {

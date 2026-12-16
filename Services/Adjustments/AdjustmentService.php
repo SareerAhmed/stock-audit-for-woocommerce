@@ -335,7 +335,7 @@ class AdjustmentService {
 				}
 			}
 			$table = AdjustmentLines::tableName();
-			$wpdb->query( $wpdb->prepare( "INSERT INTO {$table} (adjustment_id, product_id, mode, qty, qty_before, location_id) VALUES " . implode( ',', $values ), $args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Plugin table; one placeholder group per line.
+			$wpdb->query( $wpdb->prepare( "INSERT INTO {$table} (adjustment_id, product_id, mode, qty, qty_before, location_id) VALUES " . implode( ',', $values ), $args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Plugin table; one placeholder group per line.
 		}
 
 		if ( ! $held ) {
@@ -774,14 +774,14 @@ class AdjustmentService {
 	private static function transition( $id, $from, $to, array $fields = array() ) {
 		global $wpdb;
 		$fields['status'] = $to;
-		return (bool) $wpdb->update(
+		return (bool) $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; update() prepares the values.
 			Adjustments::tableName(),
 			$fields,
 			array(
 				'id'     => (int) $id,
 				'status' => $from,
 			)
-		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; update() prepares the values.
+		);
 	}
 
 	/**
@@ -839,6 +839,25 @@ class AdjustmentService {
 			return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE adjustment_id = %d AND result IS NULL LIMIT 1", $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name from a class constant.
 		}
 		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE adjustment_id = %d AND result = %s LIMIT 1", $id, $result ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name from a class constant.
+	}
+
+	/**
+	 * Queues again every bulk adjustment left half applied or half undone with no step
+	 * waiting (deactivation removes this plugin's waiting steps). Each batch
+	 * picks up only the lines not yet done, so nothing is applied twice.
+	 *
+	 * @return void
+	 */
+	public static function resumeStalled() {
+		global $wpdb;
+		$table = Adjustments::tableName();
+		$rows  = $wpdb->get_results( "SELECT id, status FROM {$table} WHERE status IN ('applying','undoing')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name from a class constant; read once after activation.
+		foreach ( (array) $rows as $row ) {
+			$hook = 'applying' === $row->status ? self::HOOK_APPLY : self::HOOK_UNDO;
+			if ( ! Scheduler::has( $hook, array( (int) $row->id ) ) ) {
+				Scheduler::enqueue( $hook, array( (int) $row->id ) );
+			}
+		}
 	}
 
 	/**

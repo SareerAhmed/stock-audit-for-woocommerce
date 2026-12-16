@@ -130,7 +130,7 @@ class CountSession {
 				$values[] = '(%d, %d, %s, %s)';
 				array_push( $args, $id, $product_id, $section, 'pending' );
 			}
-			$wpdb->query( $wpdb->prepare( "INSERT INTO {$table} (count_id, product_id, section, status) VALUES " . implode( ',', $values ), $args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Plugin table; one placeholder group per line.
+			$wpdb->query( $wpdb->prepare( "INSERT INTO {$table} (count_id, product_id, section, status) VALUES " . implode( ',', $values ), $args ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Plugin table; one placeholder group per line.
 		}
 		if ( $assign ) {
 			self::assign( $id, $assign, array() );
@@ -320,13 +320,13 @@ class CountSession {
 
 		if ( in_array( $fresh->status, array( 'recount', 'recounted' ), true ) ) {
 			if ( self::secondCounter() && (int) $fresh->counted_by === (int) $user_id ) {
-				$wpdb->delete(
+				$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Undo the scan row of a refused recount.
 					$scans,
 					array(
 						'count_id'    => $id,
 						'client_uuid' => $uuid,
 					)
-				); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Undo the scan row of a refused recount.
+				);
 				return self::error( 'ext_sia_count_second_counter', __( 'This line must be recounted by someone other than the first counter.', 'stock-audit-for-woocommerce' ), 409 );
 			}
 			$set = 'set' === $mode ? $wpdb->prepare( 'recount_qty = %f', $qty ) : $wpdb->prepare( 'recount_qty = COALESCE(recount_qty, 0) + %f', $qty );
@@ -336,13 +336,13 @@ class CountSession {
 			}
 		} else {
 			if ( 'in_review' === $row->status ) {
-				$wpdb->delete(
+				$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Undo the scan row of a refused scan.
 					$scans,
 					array(
 						'count_id'    => $id,
 						'client_uuid' => $uuid,
 					)
-				); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Undo the scan row of a refused scan.
+				);
 				return self::error( 'ext_sia_count_review', __( 'Counting has finished; only lines sent for recount can be counted now.', 'stock-audit-for-woocommerce' ), 409 );
 			}
 			$set = 'set' === $mode ? $wpdb->prepare( 'counted_qty = %f', $qty ) : $wpdb->prepare( 'counted_qty = COALESCE(counted_qty, 0) + %f', $qty );
@@ -780,14 +780,14 @@ class CountSession {
 	public static function transition( $id, $from, $to, array $fields = array() ) {
 		global $wpdb;
 		$fields['status'] = $to;
-		return (bool) $wpdb->update(
+		return (bool) $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; update() prepares the values.
 			Counts::tableName(),
 			$fields,
 			array(
 				'id'     => (int) $id,
 				'status' => $from,
 			)
-		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; update() prepares the values.
+		);
 	}
 
 	/**

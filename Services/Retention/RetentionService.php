@@ -187,7 +187,7 @@ class RetentionService {
 				$row[ $bucket ]            = round( $cell[ $bucket ], 4 );
 				$row[ $bucket . '_value' ] = round( $cell[ $bucket . '_value' ], 6 );
 			}
-			$wpdb->replace( $table, $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Plugin table; replace() prepares the values.
+			$wpdb->replace( $table, $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; replace() prepares the values; writes are not cached.
 			++$written;
 		}
 

@@ -91,7 +91,10 @@ Plugin Check (a separate tool, run in M16 and after the prefix change) still rep
 ## How the tests run
 
 - `WP_LOAD_PATH=/path/to/wp-load.php vendor/bin/phpunit`, once with
-  `EXT_SIA_TEST_HPOS=on` and once with `EXT_SIA_TEST_HPOS=off`. The tests run
+  `EXT_SIA_TEST_HPOS=on` and once with `EXT_SIA_TEST_HPOS=off`. `on-sync` and
+  `off-sync` do the same with WooCommerce's compatibility mode (orders kept in
+  both tables) turned on. On multisite, also set `HTTP_HOST` to the network's
+  host (for example `HTTP_HOST=localhost:8082`). The tests run
   against a throw-away test site (never a real store's database) and remove
   everything they create in `tear_down()`.
 - Every test class uses `tests/Support/VerifiesLedger.php`. After each passing test

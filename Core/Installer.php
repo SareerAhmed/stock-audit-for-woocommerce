@@ -33,6 +33,12 @@ class Installer {
 	const OPTION_VERSION = 'ext_sia_db_version';
 
 	/**
+	 * Set on activation: the next admin page queues again any count or bulk
+	 * adjustment whose waiting steps deactivation removed.
+	 */
+	const RESUME_OPTION = 'ext_sia_resume_jobs';
+
+	/**
 	 * Model classes that own a table.
 	 *
 	 * @return string[]
@@ -110,6 +116,7 @@ class Installer {
 				switch_to_blog( (int) $site_id );
 				self::install();
 				\EXT_SIA\Services\History\HistoryRebuilder::onActivate();
+				update_option( self::RESUME_OPTION, 1, false );
 				restore_current_blog();
 			}
 			return;
@@ -117,6 +124,23 @@ class Installer {
 		self::install();
 		// First activation: queue rebuilding past sales and refunds (M12).
 		\EXT_SIA\Services\History\HistoryRebuilder::onActivate();
+		update_option( self::RESUME_OPTION, 1, false );
+	}
+
+	/**
+	 * On the first admin page after activation: queues again the counts and
+	 * bulk adjustments left half applied or half undone when the plugin was
+	 * deactivated (deactivation removes this plugin's waiting steps).
+	 *
+	 * @return void
+	 */
+	public static function resumeJobs() {
+		if ( ! get_option( self::RESUME_OPTION, false ) || ! Scheduler::available() ) {
+			return;
+		}
+		delete_option( self::RESUME_OPTION );
+		\EXT_SIA\Services\Counts\CountApplier::resumeStalled();
+		\EXT_SIA\Services\Adjustments\AdjustmentService::resumeStalled();
 	}
 
 	/**

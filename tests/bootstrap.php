@@ -25,12 +25,23 @@ define( 'WP_USE_THEMES', false );
 // EXT_SIA_TEST_HPOS=off|on runs the suite with WooCommerce's order storage
 // forced for this process only (the site's setting is not changed): the
 // legacy posts tables or HPOS. Orders made by the tests go to that storage.
-$ext_sia_hpos = getenv( 'EXT_SIA_TEST_HPOS' );
+// off-sync|on-sync do the same with WooCommerce's compatibility mode on
+// (every order is copied to the other storage too).
+$ext_sia_hpos_mode = (string) getenv( 'EXT_SIA_TEST_HPOS' );
+$ext_sia_hpos      = str_replace( '-sync', '', $ext_sia_hpos_mode );
 if ( in_array( $ext_sia_hpos, array( 'on', 'off' ), true ) ) {
+	$ext_sia_hpos_sync = $ext_sia_hpos !== $ext_sia_hpos_mode;
 	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Test bootstrap: a filter before WordPress loads (WordPress reads pre-set hooks from this global).
 	$GLOBALS['wp_filter']['pre_option_woocommerce_custom_orders_table_enabled'][10][] = array(
 		'function'      => function () use ( $ext_sia_hpos ) {
 			return 'on' === $ext_sia_hpos ? 'yes' : 'no';
+		},
+		'accepted_args' => 1,
+	);
+	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Test bootstrap: a filter before WordPress loads (WordPress reads pre-set hooks from this global).
+	$GLOBALS['wp_filter']['pre_option_woocommerce_custom_orders_table_data_sync_enabled'][10][] = array(
+		'function'      => function () use ( $ext_sia_hpos_sync ) {
+			return $ext_sia_hpos_sync ? 'yes' : 'no';
 		},
 		'accepted_args' => 1,
 	);
@@ -41,7 +52,7 @@ require_once $ext_sia_wp_load;
 if ( in_array( $ext_sia_hpos, array( 'on', 'off' ), true ) && ! getenv( 'EXT_SIA_TEST_HPOS_SHOWN' ) ) {
 	// Once: tests run in a separate process inherit the marker (their output must stay empty).
 	putenv( 'EXT_SIA_TEST_HPOS_SHOWN=1' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_putenv -- Test bootstrap: passed to child test processes.
-	fwrite( STDERR, 'Order storage: ' . ( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ? 'HPOS' : 'posts (legacy)' ) . "\n" );
+	fwrite( STDERR, 'Order storage: ' . ( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ? 'HPOS' : 'posts (legacy)' ) . ( 'yes' === get_option( 'woocommerce_custom_orders_table_data_sync_enabled' ) ? ', compatibility mode (sync on)' : '' ) . "\n" );
 }
 
 if ( ! class_exists( 'WooCommerce', false ) ) {

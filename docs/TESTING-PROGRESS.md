@@ -32,8 +32,8 @@ this plan, so it uses its own throwaway site:
 | 4 | Security audit | done |
 | 5 | E2E tests (Playwright) | done (browser specs written; they need a local run, see below) |
 | 6 | Load and concurrency | done (reports faster but still over 2 s, see item 2 below) |
-| 7 | Compatibility matrix | not started |
-| 8 | Production build + QIT | not started |
+| 7 | Compatibility matrix | done |
+| 8 | Production build + QIT | done, except the QIT run (item 3 below) |
 | 9 | Final review | not started |
 
 ## Phase 1 — Static analysis (done, 2026-12-16)
@@ -373,6 +373,110 @@ Three, all fixed (8–10).
 | 9 | `Services/Ledger/LedgerQuery.php:315`, `:368`–`:434`; `Services/Reports/ShrinkageReport.php:101` | The reason filter wrapped every line in a subquery looking for a later reason correction, so MariaDB could not use the reason index and ran the subquery for each of 2M lines. The shrinkage report ran 33 such scans (totals, previous period, each grouping, each month). | Corrections are few, so they are read once (`correctedReasons()`) and the filter becomes `reason_id IN (…)` with the corrected line ids added or removed (`reasonInSql()`); the report reads the ledger in 4 grouped passes. Searched: no other query uses the correlated reason subquery. | `ShrinkageTest::test_report_reads_the_ledger_in_few_passes` (33 queries before; failed) |
 | 10 | `Services/Reports/ShrinkageReport.php:270` | The "by product" group looked up a name, SKU and link for every product with a loss (32,540 on the seed, about 97,000 queries) before keeping the top 10. | Sort and cut to the top rows first, then look up only those. Searched: Valuation and Period pages already cut before looking up. | `ShrinkageTest::test_groups_label_only_the_rows_shown` (320 lookups for 40 rows before, 40 for 5; failed) |
 
+## Phase 7 — Compatibility (done, 2026-12-16)
+
+Every row ran the whole PHPUnit suite: 176 tests (2 new in this phase), 0 failures,
+the same 6 skipped (they need paid plugins). The rows marked "rerun" were run again
+after the last fix of this phase.
+
+| Run | WordPress / WooCommerce | PHP | Order storage | Result |
+|---|---|---|---|---|
+| Main site | 7.2 / 11.3.2 | 8.3 | HPOS | pass (rerun) |
+| Main site | 7.2 / 11.3.2 | 8.3 | posts table | pass (rerun) |
+| Main site | 7.2 / 11.3.2 | 8.3 | HPOS + compatibility mode (sync on) | pass (rerun) |
+| Main site | 7.2 / 11.3.2 | 8.3 | posts table + compatibility mode | pass (rerun) |
+| Main site | 7.2 / 11.3.2 | 7.4 (Docker `wordpress:cli-php7.4`) | HPOS, posts table | pass (rerun) |
+| Main site | 7.2 / 11.3.2 | 8.1 (Docker `wordpress:cli-php8.1`) | HPOS, posts table | pass (rerun) |
+| Previous versions | 7.1.5 / 11.2.1 | 8.3 | HPOS, posts table | pass (rerun) |
+| Multisite (subdirectory, 3 sites, network-active) | 7.2 / 11.3.2 | 8.3 | HPOS | pass (rerun) |
+
+- `EXT_SIA_TEST_HPOS` now also takes `on-sync` and `off-sync` (compatibility mode);
+  `tests/bootstrap.php` prints the storage in use. TESTING-NOTES updated.
+- Previous WordPress: wordpress.org is blocked here, so 7.1.5 came from the official
+  WordPress git mirror on GitHub (tag 7.1.5); WooCommerce 11.2.1 from its GitHub
+  release zip.
+- Block and classic checkout: the Playwright `api` project (block checkout through the
+  Store API, classic checkout through the checkout form, and the 8 reviewer flows)
+  passed 10 of 10 on both version pairs. The browser projects still need a local run
+  (see phase 5).
+- Multisite by hand: network activation made 13 tables on each site, including a site
+  created after activation; the Stock Counter role exists on each site; a stock change
+  on one site wrote ledger lines only to that site's table; `wp ext-sia verify` passes
+  per site.
+- Plugin Check 2.2.0 (from GitHub) on the release zip, installed on the 7.1.5 site:
+  - 1 ERROR, fixed: "Tested up to" must be only in readme.txt (BUILD-PLAN N18).
+  - 11 warnings (`DirectQuery` / `NoCaching`) on 7 write queries, fixed: the existing
+    notes were on the closing line of multi-line calls, or left out `NoCaching` on
+    inserts. Moved and completed, with the reason kept.
+  - Rerun: 0 errors, 141 warnings, all `PluginCheck.Security.DirectDB.UnescapedDBParameter`.
+    Every one was read: the variable is a table name (`$wpdb->prefix` plus a class
+    constant, through `Model::tableName()`), an SQL string built from those and from
+    fragments already passed through `$wpdb->prepare()`, a list of ids cast to integers,
+    or a fixed keyword (`MIN`/`MAX`, a column name). None comes from a request. Not
+    changed: the sniff flags any variable in a query, and each line already carries a
+    phpcs note with its reason. Moving table names to `%i` placeholders (possible since
+    WordPress 6.2) would silence it, at the cost of touching 141 queries; left as a
+    possible later clean-up.
+- Fact noted: right after WooCommerce's first activation, the next WP-CLI
+  `plugin activate` can exit 0 without activating anything (WooCommerce's setup
+  redirect). Running it again works. Not a plugin bug.
+
+### Bugs found
+
+Three, all fixed (11–13). The test changes below were in the tests, not the plugin.
+
+### Bugs fixed
+
+| # | Where | Cause | Fix | Test |
+|---|---|---|---|---|
+| 11 | `Core/Uninstaller.php:104` (`removeExportFiles()`) | `glob()` with `GLOB_BRACE`, a flag that does not exist on Alpine Linux or Solaris: uninstall stopped with a fatal error there. The pattern also skipped files whose names start with `,` or `!`. | `scandir()` and delete every file in the export folder. Searched: no other `GLOB_BRACE`; `bin/patch-vendor.php` uses a plain `glob()`. | `InstallerTest::test_uninstall_removes_everything_when_chosen` now also writes a hidden file and names starting with `,` and `!` (failed before) |
+| 12 | `Services/History/HistoryRebuilder.php:89`, `:167`, `:184` | Deactivation (`ext_sia_deactivate()`, main file line 86) removes every waiting `ext_sia` step. A history rebuild that was running kept the status "running" with nothing left to carry it on, so after reactivation it refused to start again ("already running"), for good. | New `isStalled()`: running or balancing with no step waiting. `start()` allows a stalled rebuild to start again, and reactivation queues it to restart on the next admin page. | `HistoryRebuildTest::test_rebuild_cut_short_by_deactivation_can_run_again` (failed before) |
+| 13 | `Core/Installer.php:39`, `:119`, `:127`, `:137`; `Plugin.php:73`; `Services/Counts/CountApplier.php:98`; `Services/Adjustments/AdjustmentService.php:851` | Same cause as 12: a count being applied or a bulk adjustment being applied or undone stayed "applying"/"undoing" after deactivation, with no step left to finish it. | Activation sets `ext_sia_resume_jobs`; on the next admin page `Installer::resumeJobs()` queues again every count and adjustment left half done (`resumeStalled()`). Each batch skips the lines already done, so nothing is applied twice. Searched: exports and scheduled reports start fresh and have no half-done state. | `InstallerTest::test_jobs_cut_short_by_deactivation_resume_after_reactivation` (failed before) |
+
+Test fixes (plugin unchanged): `SecurityTest::test_counter_cannot_read_stock_through_own_count`
+looked for the text "17" in the whole answer and failed when a product id contained
+17; it now checks that no stock field is sent and that no value equals 17, which is
+stricter (checked by planting a leak). `HistoryRebuildTest` now sets aside the site's
+own pending rebuild (multisite activation queues one) and puts it back afterwards.
+`tests/fixtures/count-scan-worker.php` keeps the caller's `HTTP_HOST`, so the
+concurrency test works on a network.
+
+## Phase 8 — Production build + QIT (done, except the QIT run: item 3 below)
+
+- `composer zip` (new `bin/build-zip.php`, BUILD-PLAN N17) after `npm run build`:
+  `dist/stock-audit-for-woocommerce.zip`, 510 files, about 4.7 MB. It follows
+  `.distignore`: no tests, docs, sources, `node_modules`, `Cli/Dev` or dev config.
+  `dist/` is git-ignored.
+- Life cycle on a fresh site (WordPress 7.2, WooCommerce 11.3.2, PHP 8.3, `WP_DEBUG`
+  and `WP_DEBUG_LOG` on, environment `production`), with a shell script kept outside the repo:
+  1. install from the zip, activate: 13 tables, Stock Counter role, admin caps, ledger
+     lines for a product stock change, `wp ext-sia verify` clean. Logged in as admin,
+     every plugin page, the settings tab, WooCommerce status and the product screens
+     answer 200 with no PHP notice in the page.
+  2. deactivate: tables and data kept, 0 waiting `ext_sia` steps.
+  3. uninstall with the default setting: plugin folder gone, tables, settings and role
+     kept, product stock unchanged.
+  4. install again over the kept data: the ledger is still there and adds up.
+  5. tick "Remove all data on uninstall", uninstall: 0 tables, 0 options, 0 meta,
+     role and caps gone, product stock unchanged.
+  `debug.log`: 0 lines from the plugin. The only entries are WordPress's own
+  "could not reach WordPress.org" warnings (no internet here) and one core notice
+  about temporary backups (no filesystem access here).
+- Same on a fresh network (3 sites): network activation set up every
+  site; uninstall with "Remove all data" ticked only on the second site removed that
+  site's data and kept the other two; after installing again and ticking it on every
+  site, uninstall left nothing on any site. Products kept on every site. `debug.log`:
+  0 lines from the plugin.
+- QIT CLI added as a dev dependency (`woocommerce/qit-cli` 1.4.0; only that package
+  added to the lock file). Its servers (qit.woo.com) are blocked from here, and a run
+  needs your WooCommerce.com vendor account: item 3 below.
+- `composer audit` reports one low advisory in `league/flysystem`, pulled in only by
+  the dev tool Strauss (used to prefix dompdf). Nothing of it ships in the zip.
+
+### Bugs found
+
+None in this phase.
+
 ## Waiting for Sareer
 
 1. **Stock per location (Multi Locations): reports add the product total once per
@@ -414,3 +518,13 @@ Three, all fixed (8–10).
      very large stores should export those reports, which already runs in the
      background (`Services/Export/ExportBuilder.php`).
      **B:** add the monthly totals table in 1.0.
+
+3. **QIT run needs your WooCommerce.com vendor account.** (Phase 8, 2026-12-16.)
+   - QIT CLI is installed as a dev dependency, but qit.woo.com is blocked from this
+     session and a run needs your vendor login, so I did not run it.
+   - On your laptop, in the plugin folder: `composer install`, `npm ci && npm run build`,
+     `composer zip`, then `vendor/bin/qit` to sign in with your vendor account. Once
+     signed in, `vendor/bin/qit list` shows the test commands (security, PHPStan, API,
+     E2E and others); run each on `dist/stock-audit-for-woocommerce.zip`. I couldn't
+     see the exact command names here, because the tool lists them only after it
+     reaches its servers. Send me any failure and I'll fix it.

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f3c21efdddfa1a9d14b458818ae5ae48",
+    "content-hash": "2cbdc01a96cb1ee47a484cb7606c583c",
     "packages": [
         {
             "name": "dompdf/dompdf",
@@ -6633,6 +6633,39 @@
             "time": "2025-10-29T15:56:20+00:00"
         },
         {
+            "name": "woocommerce/qit-cli",
+            "version": "1.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/woocommerce/qit-cli.git",
+                "reference": "fe6116f769d315a449c7d67353f5882a41b54f41"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/woocommerce/qit-cli/zipball/fe6116f769d315a449c7d67353f5882a41b54f41",
+                "reference": "fe6116f769d315a449c7d67353f5882a41b54f41",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "php": "^7.4 | ^8"
+            },
+            "bin": [
+                "qit"
+            ],
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "A command line interface for WooCommerce Quality Insights Toolkit (QIT).",
+            "support": {
+                "issues": "https://github.com/woocommerce/qit-cli/issues",
+                "source": "https://github.com/woocommerce/qit-cli/tree/1.4.0"
+            },
+            "time": "2026-12-15T17:04:33+00:00"
+        },
+        {
             "name": "woocommerce/woocommerce-sniffs",
             "version": "1.0.1",
             "source": {
@@ -6803,15 +6836,15 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": ">=7.4"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "platform-overrides": {
         "php": "7.4.33"
     },
-    "plugin-api-version": "2.2.0"
+    "plugin-api-version": "2.6.0"
 }

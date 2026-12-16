@@ -76,12 +76,41 @@ class HistoryRebuildTest extends TestCase {
 	private $savedSettings = null;
 
 	/**
+	 * The site's own rebuild steps waiting in Action Scheduler before the test
+	 * (a rebuild queued by activation), put back afterwards.
+	 *
+	 * @var array<int, array{hook: string, args: array<int|string, mixed>}>
+	 */
+	private $savedActions = array();
+
+	/**
 	 * Saves options; admin.
 	 */
 	protected function set_up() {
 		parent::set_up();
 		$this->savedProgress = get_option( HistoryRebuilder::OPTION, false );
 		$this->savedSettings = get_option( Configs::EXT_SETTINGS_KEY, null );
+		// Each test starts with no rebuild: a site whose own rebuild is still running
+		// (just activated) has its waiting steps set aside and put back in tear_down().
+		$this->savedActions = array();
+		foreach ( array( HistoryRebuilder::HOOK_BATCH, HistoryRebuilder::HOOK_BALANCE ) as $hook ) {
+			$waiting = function_exists( 'as_get_scheduled_actions' ) ? as_get_scheduled_actions(
+				array(
+					'hook'     => $hook,
+					'group'    => \EXT_SIA\Core\Scheduler::GROUP,
+					'status'   => \ActionScheduler_Store::STATUS_PENDING,
+					'per_page' => -1,
+				)
+			) : array();
+			foreach ( $waiting as $action ) {
+				$this->savedActions[] = array(
+					'hook' => $hook,
+					'args' => $action->get_args(),
+				);
+			}
+			\EXT_SIA\Core\Scheduler::cancel( $hook );
+		}
+		delete_option( HistoryRebuilder::OPTION );
 		StockCaptureController::reset();
 		update_option( 'woocommerce_manage_stock', 'yes' );
 		wp_set_current_user( $this->adminId() );
@@ -114,6 +143,9 @@ class HistoryRebuildTest extends TestCase {
 			delete_option( HistoryRebuilder::OPTION );
 		} else {
 			update_option( HistoryRebuilder::OPTION, $this->savedProgress, false );
+		}
+		foreach ( $this->savedActions as $action ) {
+			\EXT_SIA\Core\Scheduler::enqueue( $action['hook'], $action['args'] );
 		}
 		if ( null === $this->savedSettings ) {
 			delete_option( Configs::EXT_SETTINGS_KEY );
@@ -236,6 +268,29 @@ class HistoryRebuildTest extends TestCase {
 		$this->assertCount( 7, $lines, 'The later note is not rebuilt.' );
 		$this->assertEquals( 30, (float) end( $lines )->qty_after, 'Anchored on the live line\'s stock before.' );
 		$this->assertEquals( 35, (float) $lines[0]->qty_after );
+	}
+
+	/**
+	 * Deactivating the plugin while a rebuild runs removes its waiting steps.
+	 * The rebuild must not stay "running" for ever: reactivation queues it
+	 * again, and Tools can start it again.
+	 */
+	public function test_rebuild_cut_short_by_deactivation_can_run_again() {
+		$this->scenario();
+		$this->assertSame( 'running', HistoryRebuilder::start( 1 )['status'] );
+
+		\EXT_SIA\ext_sia_deactivate();
+		$this->assertFalse( \EXT_SIA\Core\Scheduler::has( HistoryRebuilder::HOOK_BATCH ), 'Deactivation removed the waiting step.' );
+
+		HistoryRebuilder::onActivate();
+		$this->assertSame( 'queued', HistoryRebuilder::progress()['status'], 'Reactivation queues the rebuild again.' );
+
+		update_option( HistoryRebuilder::OPTION, array_merge( HistoryRebuilder::progress(), array( 'status' => 'running' ) ), false );
+		$again = HistoryRebuilder::start( 1 );
+		$this->assertFalse( is_wp_error( $again ), 'Tools can start a rebuild that has nothing left waiting.' );
+		$this->assertSame( 'running', $again['status'] );
+		$this->assertTrue( \EXT_SIA\Core\Scheduler::has( HistoryRebuilder::HOOK_BATCH ) );
+		$this->assertSame( 'ext_sia_rebuild_running', HistoryRebuilder::start( 1 )->get_error_code(), 'A rebuild with a waiting step still refuses a second start.' );
 	}
 
 	/**

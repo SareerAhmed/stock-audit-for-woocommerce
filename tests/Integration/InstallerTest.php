@@ -377,6 +377,51 @@ class InstallerTest extends TestCase {
 	}
 
 	/**
+	 * Deactivation removes the waiting steps of a count or bulk adjustment
+	 * that is being applied or undone. After reactivation the next admin page
+	 * queues them again, so none stays "applying" or "undoing" for ever.
+	 */
+	public function test_jobs_cut_short_by_deactivation_resume_after_reactivation() {
+		global $wpdb;
+		$now = current_time( 'mysql', true );
+		$wpdb->insert(
+			\EXT_SIA\Models\Counts::tableName(),
+			array(
+				'status'     => 'applying',
+				'created_at' => $now,
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row, removed below.
+		$count = (int) $wpdb->insert_id;
+		$wpdb->insert(
+			\EXT_SIA\Models\Adjustments::tableName(),
+			array(
+				'status'     => 'undoing',
+				'created_at' => $now,
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row, removed below.
+		$adjustment = (int) $wpdb->insert_id;
+		$hooks      = array(
+			array( \EXT_SIA\Services\Counts\CountApplier::HOOK_APPLY, $count ),
+			array( \EXT_SIA\Services\Adjustments\AdjustmentService::HOOK_UNDO, $adjustment ),
+		);
+		try {
+			\EXT_SIA\ext_sia_deactivate();
+			Installer::activate();
+			Installer::resumeJobs();
+			foreach ( $hooks as $hook ) {
+				$this->assertTrue( \EXT_SIA\Core\Scheduler::has( $hook[0], array( $hook[1] ) ), $hook[0] . ' queued again.' );
+			}
+			$this->assertFalse( get_option( Installer::RESUME_OPTION, false ), 'Checked once after activation, not on every page.' );
+		} finally {
+			foreach ( $hooks as $hook ) {
+				\EXT_SIA\Core\Scheduler::cancel( $hook[0], array( $hook[1] ) );
+			}
+			$wpdb->delete( \EXT_SIA\Models\Counts::tableName(), array( 'id' => $count ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
+			$wpdb->delete( \EXT_SIA\Models\Adjustments::tableName(), array( 'id' => $adjustment ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
+		}
+	}
+
+	/**
 	 * When chosen, uninstall removes tables, options, caps and the role.
 	 * The site's real data is moved aside first and put back in tear_down().
 	 */
@@ -387,7 +432,10 @@ class InstallerTest extends TestCase {
 			array( 'uninstall' => array( 'remove_data' => array( 'value' => true ) ) )
 		);
 		$exports = \EXT_SIA\Services\Export\ExportBuilder::dir();
-		file_put_contents( $exports . 'test-export.csv', 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		// Any file name, a dot file and one starting with a comma or "!" included.
+		foreach ( array( 'test-export.csv', '.test-hidden', ',test-comma.csv', '!test-bang.csv' ) as $name ) {
+			file_put_contents( $exports . $name, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		}
 		Uninstaller::cleanupSite();
 		$this->assertDirectoryDoesNotExist( $exports, 'Export files go too.' );
 

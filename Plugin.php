@@ -69,6 +69,8 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 	public function initializePlugin() {
 		// Upgrade tables when the schema version changed since the last request.
 		Installer::maybeInstall();
+		// After activation: queue again any count or adjustment that deactivation cut short.
+		add_action( 'admin_init', array( Installer::class, 'resumeJobs' ) );
 
 		// Controllers are added here module by module (see docs/BUILD-PLAN.md).
 		\EXT_SIA\Controllers\StockCaptureController::init();

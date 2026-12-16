@@ -13,7 +13,9 @@
 if ( 'cli' !== PHP_SAPI || $argc < 7 ) {
 	exit( 1 );
 }
-$_SERVER['HTTP_HOST'] = 'localhost';
+if ( empty( $_SERVER['HTTP_HOST'] ) ) {
+	$_SERVER['HTTP_HOST'] = 'localhost'; // A multisite test run passes its own host.
+}
 define( 'WP_USE_THEMES', false );
 require_once $argv[1];
 

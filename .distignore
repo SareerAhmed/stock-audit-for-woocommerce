@@ -25,3 +25,4 @@ phpstan.neon.dist
 /test-results
 /playwright-report
 /Cli/Dev
+/dist

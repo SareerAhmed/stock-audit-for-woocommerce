@@ -82,7 +82,20 @@ class HistoryRebuilder {
 	 * @return void
 	 */
 	public static function onActivate() {
-		if ( false !== get_option( self::OPTION, false ) ) {
+		$saved = get_option( self::OPTION, false );
+		if ( false !== $saved ) {
+			// Deactivation removes the waiting steps; a rebuild cut short that way
+			// starts again (on the next admin page) instead of staying "running".
+			if ( self::isStalled() ) {
+				update_option(
+					self::OPTION,
+					array(
+						'status' => 'queued',
+						'months' => isset( $saved['months'] ) ? (int) $saved['months'] : self::months(),
+					),
+					false
+				);
+			}
 			return;
 		}
 		if ( ! Flag::isOn( SettingsReader::value( 'history_rebuild', 'rebuild_enabled', true ) ) ) {
@@ -145,6 +158,20 @@ class HistoryRebuilder {
 	}
 
 	/**
+	 * Whether the saved progress says "running" or "balancing" while no step of
+	 * it waits in Action Scheduler (removed by deactivation, or by hand), so
+	 * nothing will ever move it on.
+	 *
+	 * @return bool
+	 */
+	public static function isStalled() {
+		if ( ! in_array( self::progress()['status'], array( 'running', 'balancing' ), true ) || ! function_exists( 'as_has_scheduled_action' ) ) {
+			return false;
+		}
+		return ! Scheduler::has( self::HOOK_BATCH ) && ! Scheduler::has( self::HOOK_BALANCE );
+	}
+
+	/**
 	 * Starts a rebuild: removes earlier rebuilt lines, works out the window
 	 * and queues the first batch (or runs everything now).
 	 *
@@ -154,7 +181,7 @@ class HistoryRebuilder {
 	 */
 	public static function start( $months, $now = false ) {
 		$progress = self::progress();
-		if ( in_array( $progress['status'], array( 'running', 'balancing' ), true ) && ! $now ) {
+		if ( in_array( $progress['status'], array( 'running', 'balancing' ), true ) && ! $now && ! self::isStalled() ) {
 			return new \WP_Error( 'ext_sia_rebuild_running', __( 'A rebuild is already running.', 'stock-audit-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( ! $now && ! Scheduler::available() ) {

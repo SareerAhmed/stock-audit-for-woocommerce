@@ -101,9 +101,12 @@ class Uninstaller {
 		if ( ! is_dir( $dir ) ) {
 			return;
 		}
-		foreach ( (array) glob( $dir . '{,.}[!.,!..]*', GLOB_BRACE ) as $file ) {
-			if ( is_file( $file ) ) {
-				wp_delete_file( $file );
+		// scandir(), not glob() with GLOB_BRACE: that flag does not exist on some
+		// systems (Alpine Linux, Solaris), and the folder holds .htaccess too.
+		$names = scandir( $dir );
+		foreach ( false === $names ? array() : $names as $name ) {
+			if ( is_file( $dir . $name ) ) {
+				wp_delete_file( $dir . $name );
 			}
 		}
 		@rmdir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- The plugin's own, now empty, folder.

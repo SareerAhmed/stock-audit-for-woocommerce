@@ -89,6 +89,25 @@ class CountApplier {
 	}
 
 	/**
+	 * Queues again every count left half applied or half undone with no step
+	 * waiting (deactivation removes this plugin's waiting steps). Each batch
+	 * picks up only the lines not yet done, so nothing is applied twice.
+	 *
+	 * @return void
+	 */
+	public static function resumeStalled() {
+		global $wpdb;
+		$table = \EXT_SIA\Models\Counts::tableName();
+		$rows  = $wpdb->get_results( "SELECT id, status FROM {$table} WHERE status IN ('applying','undoing')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name from a class constant; read once after activation.
+		foreach ( (array) $rows as $row ) {
+			$hook = 'applying' === $row->status ? self::HOOK_APPLY : self::HOOK_UNDO;
+			if ( ! Scheduler::has( $hook, array( (int) $row->id ) ) ) {
+				Scheduler::enqueue( $hook, array( (int) $row->id ) );
+			}
+		}
+	}
+
+	/**
 	 * Action Scheduler callback: one batch, then queues the next.
 	 *
 	 * @param int $id Count id.

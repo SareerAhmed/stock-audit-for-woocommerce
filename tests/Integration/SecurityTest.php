@@ -306,8 +306,22 @@ class SecurityTest extends TestCase {
 		$this->assertNotEmpty( $lines->get_data() );
 		foreach ( $lines->get_data() as $line ) {
 			$this->assertArrayNotHasKey( 'stock_quantity', $line );
+			$this->assertArrayNotHasKey( 'expected_at_count', $line );
+			$this->assertArrayNotHasKey( 'difference', $line );
 		}
-		$this->assertStringNotContainsString( '17', (string) wp_json_encode( $lines->get_data() ), 'The stock figure is nowhere in the answer.' );
+		// The stock figure is nowhere in the answer: no value is 17, and no text holds
+		// it. Ids are numbers, so an id such as 9175 is not mistaken for the stock.
+		$shown = $lines->get_data();
+		array_walk_recursive(
+			$shown,
+			function ( $value, $key ) {
+				if ( is_numeric( $value ) ) {
+					$this->assertNotEquals( 17, (float) $value, 'Stock figure in "' . $key . '".' );
+				} elseif ( is_string( $value ) ) {
+					$this->assertDoesNotMatchRegularExpression( '/(?<![0-9])17(?![0-9])/', $value, 'Stock figure in "' . $key . '".' );
+				}
+			}
+		);
 
 		// A manager still chooses.
 		wp_set_current_user( $this->adminId() );
