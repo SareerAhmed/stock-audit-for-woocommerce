@@ -33,7 +33,7 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 };
 ?>
 <div class="ext-sia-variance ext-sia-period">
-	<form method="get" class="ext-sia-toolbar ext-sia-variance__filters">
+	<form method="get" class="ext-sia-filter-box ext-sia-filter-box--grid">
 		<input type="hidden" name="page" value="<?php echo esc_attr( ReportsPage::SLUG ); ?>">
 		<input type="hidden" name="tab" value="period">
 		<?php foreach ( array( 'all', 'orderby' ) as $ext_sia_key ) : ?>

@@ -34,7 +34,7 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 };
 ?>
 <div class="ext-sia-variance">
-	<form method="get" class="ext-sia-toolbar ext-sia-variance__filters">
+	<form method="get" class="ext-sia-filter-box ext-sia-filter-box--grid">
 		<input type="hidden" name="page" value="<?php echo esc_attr( ReportsPage::SLUG ); ?>">
 		<input type="hidden" name="tab" value="variance">
 		<?php if ( ! empty( $ext_sia_filters['count'] ) ) : ?>
@@ -51,7 +51,7 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 			<input type="date" id="ext-sia-report-after" name="after" value="<?php echo esc_attr( $ext_sia_filters['after'] ?? '' ); ?>">
 		</p>
 		<p class="ext-sia-field">
-			<label for="ext-sia-report-before"><?php esc_html_e( 'to', 'stock-audit-for-woocommerce' ); ?></label>
+			<label for="ext-sia-report-before"><?php esc_html_e( 'To', 'stock-audit-for-woocommerce' ); ?></label>
 			<input type="date" id="ext-sia-report-before" name="before" value="<?php echo esc_attr( $ext_sia_filters['before'] ?? '' ); ?>">
 		</p>
 		<?php View::adminEcho( 'admin.reports.category-field', $data ); ?>

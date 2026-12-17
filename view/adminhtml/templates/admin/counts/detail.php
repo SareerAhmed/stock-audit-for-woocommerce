@@ -112,22 +112,19 @@ $ext_sia_back  = CountsPage::link();
 				<button type="button" class="button-link ext-sia-link-danger" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_path . '/cancel' ); ?>" data-body="{}" data-confirm="<?php esc_attr_e( 'Cancel this count? No stock changes.', 'stock-audit-for-woocommerce' ); ?>"><?php esc_html_e( 'Cancel count', 'stock-audit-for-woocommerce' ); ?></button>
 			<?php endif; ?>
 			<?php if ( 'applied' === $ext_sia_status || 'undone' === $ext_sia_status ) : ?>
-				<a href="
 				<?php
-				echo esc_url(
-					AdminUi::url(
-						'ext-sia-reports',
-						array(
-							'tab'   => 'variance',
-							'count' => $ext_sia_id,
-						)
+				$ext_sia_variance = AdminUi::url(
+					'ext-sia-reports',
+					array(
+						'tab'   => 'variance',
+						'count' => $ext_sia_id,
 					)
 				);
 				?>
-							"><?php esc_html_e( 'Variance report', 'stock-audit-for-woocommerce' ); ?></a>
+				<a class="button" href="<?php echo esc_url( $ext_sia_variance ); ?>"><?php esc_html_e( 'Variance report', 'stock-audit-for-woocommerce' ); ?></a>
 			<?php endif; ?>
 			<?php if ( ! empty( $ext_sia_count['ledger_url'] ) ) : ?>
-				<a href="<?php echo esc_url( $ext_sia_count['ledger_url'] ); ?>"><?php esc_html_e( 'See in the stock ledger', 'stock-audit-for-woocommerce' ); ?></a>
+				<a class="button" href="<?php echo esc_url( $ext_sia_count['ledger_url'] ); ?>"><?php esc_html_e( 'See in the stock ledger', 'stock-audit-for-woocommerce' ); ?></a>
 			<?php endif; ?>
 		</div>
 

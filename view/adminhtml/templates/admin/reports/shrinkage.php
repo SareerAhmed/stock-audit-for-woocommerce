@@ -23,7 +23,7 @@ $ext_sia_filters = $data['filters'];
 $ext_sia_drill   = __( 'Open these ledger lines', 'stock-audit-for-woocommerce' );
 ?>
 <div class="ext-sia-variance ext-sia-shrinkage">
-	<form method="get" class="ext-sia-toolbar ext-sia-variance__filters">
+	<form method="get" class="ext-sia-filter-box ext-sia-filter-box--grid">
 		<input type="hidden" name="page" value="<?php echo esc_attr( ReportsPage::SLUG ); ?>">
 		<input type="hidden" name="tab" value="shrinkage">
 		<?php

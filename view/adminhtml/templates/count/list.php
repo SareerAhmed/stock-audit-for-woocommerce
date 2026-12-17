@@ -65,7 +65,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</span>
 						</td>
 						<td class="column-actions">
-							<a class="button button-primary" href="<?php echo esc_url( $ext_sia_count['url'] ); ?>">
+							<a class="button" href="<?php echo esc_url( $ext_sia_count['url'] ); ?>">
 								<?php esc_html_e( 'Start counting', 'stock-audit-for-woocommerce' ); ?>
 								<span class="screen-reader-text"><?php echo esc_html( $ext_sia_count['title'] ); ?></span>
 							</a>

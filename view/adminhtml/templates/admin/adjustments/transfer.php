@@ -37,7 +37,7 @@ endif;
 				<label for="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_label ); ?></label>
 				<select id="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>" name="<?php echo esc_attr( $ext_sia_key ); ?>" data-type="int" required>
 					<option value=""><?php esc_html_e( 'Choose…', 'stock-audit-for-woocommerce' ); ?></option>
-													<?php foreach ( (array) $data['locations'] as $ext_sia_location ) : ?>
+					<?php foreach ( (array) $data['locations'] as $ext_sia_location ) : ?>
 						<option value="<?php echo (int) $ext_sia_location['id']; ?>" data-name="<?php echo esc_attr( $ext_sia_location['name'] ); ?>"><?php echo esc_html( $ext_sia_location['name'] ); ?></option>
 					<?php endforeach; ?>
 				</select>
@@ -52,5 +52,5 @@ endif;
 		<label for="ext-sia-transfer-note"><?php esc_html_e( 'Note', 'stock-audit-for-woocommerce' ); ?></label>
 		<textarea id="ext-sia-transfer-note" name="note" rows="2" class="large-text"></textarea>
 	</p>
-	<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Transfer stock', 'stock-audit-for-woocommerce' ); ?></button></p>
+	<p class="ext-sia-form-actions"><button type="submit" class="button button-primary"><?php esc_html_e( 'Transfer stock', 'stock-audit-for-woocommerce' ); ?></button></p>
 </form>

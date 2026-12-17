@@ -127,7 +127,7 @@ $ext_sia_modes   = array(
 	<div class="ext-sia-preview-summary" aria-live="polite"></div>
 	<p class="ext-sia-form-actions">
 		<button type="button" class="button button-primary" data-preview disabled><?php esc_html_e( 'Preview changes', 'stock-audit-for-woocommerce' ); ?></button>
-		<button type="button" class="button button-primary" data-save disabled
+		<button type="button" class="button" data-save disabled
 			data-label-approval="<?php esc_attr_e( 'Send for approval', 'stock-audit-for-woocommerce' ); ?>"
 			data-label="<?php echo esc_attr( $ext_sia_receipt ? __( 'Receive goods', 'stock-audit-for-woocommerce' ) : __( 'Apply adjustment', 'stock-audit-for-woocommerce' ) ); ?>"><?php echo esc_html( $ext_sia_receipt ? __( 'Receive goods', 'stock-audit-for-woocommerce' ) : __( 'Apply adjustment', 'stock-audit-for-woocommerce' ) ); ?></button>
 		<span class="spinner"></span>

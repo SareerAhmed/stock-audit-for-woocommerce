@@ -130,19 +130,14 @@ $ext_sia_views      = array(
 					<?php if ( 'open' === $ext_sia_item['status'] && $data['can_review'] ) : ?>
 						<?php
 						$ext_sia_what = (string) $ext_sia_item['title'] . ( ! empty( $ext_sia_item['product'] ) ? ' — ' . $ext_sia_item['product']['name'] : '' );
-						?>
-						<button type="button" class="button button-small" data-open="#ext-sia-review" data-action="<?php echo esc_attr( 'POST /ext-sia/v1/anomalies/' . (int) $ext_sia_item['id'] . '/review' ); ?>" data-text="
-						<?php
-						echo esc_attr(
-							AdminUi::json(
-								array(
-									'what' => $ext_sia_what,
-									'text' => (string) $ext_sia_item['text'],
-								)
+						$ext_sia_text = AdminUi::json(
+							array(
+								'what' => $ext_sia_what,
+								'text' => (string) $ext_sia_item['text'],
 							)
 						);
 						?>
-																													"><?php esc_html_e( 'Mark reviewed', 'stock-audit-for-woocommerce' ); ?></button>
+						<button type="button" class="button button-small" data-open="#ext-sia-review" data-action="<?php echo esc_attr( 'POST /ext-sia/v1/anomalies/' . (int) $ext_sia_item['id'] . '/review' ); ?>" data-text="<?php echo esc_attr( $ext_sia_text ); ?>"><?php esc_html_e( 'Mark reviewed', 'stock-audit-for-woocommerce' ); ?></button>
 					<?php endif; ?>
 				</div>
 				<?php if ( 'reviewed' === $ext_sia_item['status'] ) : ?>

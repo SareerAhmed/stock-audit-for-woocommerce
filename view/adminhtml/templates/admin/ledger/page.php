@@ -48,15 +48,16 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 		<div class="notice notice-error inline"><p><?php echo esc_html( $data['error'] ); ?></p></div>
 	<?php endif; ?>
 
-	<form method="get" class="ext-sia-filters postbox">
+	<form method="get" class="ext-sia-filter-box">
+		<h2 class="ext-sia-filter-box__title"><?php esc_html_e( 'Filter lines', 'stock-audit-for-woocommerce' ); ?></h2>
 		<input type="hidden" name="page" value="<?php echo esc_attr( LedgerPage::SLUG ); ?>">
 		<?php foreach ( array( 'line', 'shrinkage', 'no_user', 'no_location' ) as $ext_sia_hidden ) : ?>
 			<?php if ( ! empty( $ext_sia_f[ $ext_sia_hidden ] ) ) : ?>
 				<input type="hidden" name="<?php echo esc_attr( $ext_sia_hidden ); ?>" value="<?php echo esc_attr( is_array( $ext_sia_f[ $ext_sia_hidden ] ) ? implode( ',', $ext_sia_f[ $ext_sia_hidden ] ) : '1' ); ?>">
 			<?php endif; ?>
 		<?php endforeach; ?>
-		<div class="inside ext-sia-filters__grid">
-			<p class="ext-sia-filters__wide">
+		<div class="ext-sia-filter-box__grid">
+			<p class="ext-sia-field ext-sia-field--wide">
 				<label for="ext-sia-f-product"><?php esc_html_e( 'Products', 'stock-audit-for-woocommerce' ); ?></label>
 				<select id="ext-sia-f-product" name="product[]" multiple class="ext-sia-product-search">
 					<?php foreach ( LedgerPage::productNames( $ext_sia_list( 'product' ) ) as $ext_sia_id => $ext_sia_name ) : ?>
@@ -64,7 +65,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 					<?php endforeach; ?>
 				</select>
 			</p>
-			<p>
+			<p class="ext-sia-field">
 				<label for="ext-sia-f-sku"><?php esc_html_e( 'SKU', 'stock-audit-for-woocommerce' ); ?></label>
 				<input type="text" id="ext-sia-f-sku" name="sku" value="<?php echo esc_attr( $ext_sia_f['sku'] ?? '' ); ?>">
 			</p>
@@ -74,7 +75,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 					continue;
 				}
 				?>
-				<p>
+				<p class="ext-sia-field">
 					<label for="ext-sia-f-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_field[0] ); ?></label>
 					<select id="ext-sia-f-<?php echo esc_attr( $ext_sia_key ); ?>" name="<?php echo esc_attr( $ext_sia_key ); ?>[]" multiple class="ext-sia-select">
 						<?php foreach ( $ext_sia_field[1] as $ext_sia_value => $ext_sia_label ) : ?>
@@ -83,26 +84,28 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 					</select>
 				</p>
 			<?php endforeach; ?>
-			<p>
+			<p class="ext-sia-field">
 				<label for="ext-sia-f-order"><?php esc_html_e( 'Order number', 'stock-audit-for-woocommerce' ); ?></label>
 				<input type="number" min="1" id="ext-sia-f-order" name="order" value="<?php echo esc_attr( (string) ( $ext_sia_f['order'] ?? '' ) ); ?>">
 			</p>
-			<p>
+			<p class="ext-sia-field">
 				<label for="ext-sia-f-event"><?php esc_html_e( 'Event', 'stock-audit-for-woocommerce' ); ?></label>
 				<input type="number" min="1" id="ext-sia-f-event" name="event" value="<?php echo esc_attr( (string) ( $ext_sia_f['event'] ?? '' ) ); ?>">
 			</p>
-			<p>
+			<p class="ext-sia-field">
 				<label for="ext-sia-f-from"><?php esc_html_e( 'From', 'stock-audit-for-woocommerce' ); ?></label>
 				<input type="date" id="ext-sia-f-from" name="from" value="<?php echo esc_attr( $ext_sia_f['from'] ?? '' ); ?>">
 			</p>
-			<p>
+			<p class="ext-sia-field">
 				<label for="ext-sia-f-to"><?php esc_html_e( 'To', 'stock-audit-for-woocommerce' ); ?></label>
 				<input type="date" id="ext-sia-f-to" name="to" value="<?php echo esc_attr( $ext_sia_f['to'] ?? '' ); ?>">
 			</p>
-		</div>
-		<div class="ext-sia-filters__actions">
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Apply filters', 'stock-audit-for-woocommerce' ); ?></button>
-			<a class="button-link" href="<?php echo esc_url( AdminUi::url( LedgerPage::SLUG ) ); ?>"><?php esc_html_e( 'Clear', 'stock-audit-for-woocommerce' ); ?></a>
+			<p class="ext-sia-field ext-sia-field--buttons">
+				<button type="submit" class="button"><?php esc_html_e( 'Apply filters', 'stock-audit-for-woocommerce' ); ?></button>
+				<?php if ( $ext_sia_filtered ) : ?>
+					<a class="button-link" href="<?php echo esc_url( AdminUi::url( LedgerPage::SLUG ) ); ?>"><?php esc_html_e( 'Clear filters', 'stock-audit-for-woocommerce' ); ?></a>
+				<?php endif; ?>
+			</p>
 		</div>
 	</form>
 
@@ -116,12 +119,12 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 				$ext_sia_without = $ext_sia_f;
 				unset( $ext_sia_without[ $ext_sia_key ] );
 				?>
-				<li><?php echo esc_html( $ext_sia_label ); ?> <a href="<?php echo esc_url( LedgerPage::link( $ext_sia_without ) ); ?>" aria-label="<?php esc_attr_e( 'Remove this filter', 'stock-audit-for-woocommerce' ); ?>">×</a></li>
+				<li><?php echo esc_html( $ext_sia_label ); ?> <a class="ext-sia-chip-remove" href="<?php echo esc_url( LedgerPage::link( $ext_sia_without ) ); ?>" aria-label="<?php esc_attr_e( 'Remove this filter', 'stock-audit-for-woocommerce' ); ?>">×</a></li>
 			<?php endforeach; ?>
 		</ul>
 	<?php endif; ?>
 
-	<div class="ext-sia-toolbar">
+	<div class="ext-sia-tablenav">
 		<div class="ext-sia-views">
 			<label class="screen-reader-text" for="ext-sia-views"><?php esc_html_e( 'Saved views', 'stock-audit-for-woocommerce' ); ?></label>
 			<select id="ext-sia-views" data-go>
@@ -134,42 +137,51 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 			<?php if ( $data['view'] ) : ?>
 				<button type="button" class="button-link button-link-delete" data-rest="DELETE /ext-sia/v1/saved-views/<?php echo esc_attr( rawurlencode( (string) $data['view']['id'] ) ); ?>" data-then="url:<?php echo esc_url( $data['link'] ); ?>"><?php esc_html_e( 'Delete view', 'stock-audit-for-woocommerce' ); ?></button>
 			<?php endif; ?>
-			<button type="button" class="button-link" data-copy="<?php echo esc_url( $data['link'] ); ?>"><?php esc_html_e( 'Copy link', 'stock-audit-for-woocommerce' ); ?></button>
+			<button type="button" class="button" data-copy="<?php echo esc_url( $data['link'] ); ?>"><?php esc_html_e( 'Copy link', 'stock-audit-for-woocommerce' ); ?></button>
 		</div>
-		<?php if ( $data['totals'] ) : ?>
-			<div class="ext-sia-totals">
-				<?php
-				echo esc_html(
-					sprintf(
-						/* translators: 1: number of lines, 2: net quantity change */
-						_n( '%1$s line, net change %2$s', '%1$s lines, net change %2$s', (int) $data['totals']['count'], 'stock-audit-for-woocommerce' ),
-						AdminUi::qty( $data['totals']['count'] ),
-						AdminUi::qty( $data['totals']['qty_change'], true )
-					)
-				);
-				if ( (int) $data['totals']['count'] ) {
-					echo ' · ' . esc_html(
+		<div class="ext-sia-tablenav__end">
+			<?php if ( $data['totals'] ) : ?>
+				<span class="ext-sia-totals">
+					<?php
+					echo esc_html(
 						sprintf(
-							/* translators: 1: value at cost, 2: value at retail */
-							__( '%1$s at cost, %2$s at retail', 'stock-audit-for-woocommerce' ),
-							AdminUi::money( $data['totals']['value'] ?? null ),
-							AdminUi::money( $data['totals']['retail'] ?? null )
+							/* translators: 1: number of lines, 2: net quantity change */
+							_n( '%1$s line, net change %2$s', '%1$s lines, net change %2$s', (int) $data['totals']['count'], 'stock-audit-for-woocommerce' ),
+							AdminUi::qty( $data['totals']['count'] ),
+							AdminUi::qty( $data['totals']['qty_change'], true )
 						)
 					);
-				}
-				?>
-			</div>
-		<?php endif; ?>
+					if ( (int) $data['totals']['count'] ) {
+						echo ' · ' . esc_html(
+							sprintf(
+								/* translators: 1: value at cost, 2: value at retail */
+								__( '%1$s at cost, %2$s at retail', 'stock-audit-for-woocommerce' ),
+								AdminUi::money( $data['totals']['value'] ?? null ),
+								AdminUi::money( $data['totals']['retail'] ?? null )
+							)
+						);
+					}
+					?>
+				</span>
+			<?php endif; ?>
+			<?php
+			AdminUi::exportMenu(
+				array(
+					array(
+						'report'  => 'ledger',
+						'filters' => $ext_sia_f,
+						'label'   => __( 'These lines', 'stock-audit-for-woocommerce' ),
+					),
+					array(
+						'report'  => 'price_history',
+						'filters' => array_intersect_key( $ext_sia_f, array_flip( array( 'product', 'category', 'from', 'to' ) ) ),
+						'label'   => __( 'Price and cost history (same products and dates)', 'stock-audit-for-woocommerce' ),
+					),
+				)
+			);
+			?>
+		</div>
 	</div>
-
-	<?php
-	AdminUi::exportButtons( 'ledger', $ext_sia_f, __( 'Export these lines:', 'stock-audit-for-woocommerce' ) );
-	AdminUi::exportButtons(
-		'price_history',
-		array_intersect_key( $ext_sia_f, array_flip( array( 'product', 'category', 'from', 'to' ) ) ),
-		__( 'Price and cost history (same products and dates):', 'stock-audit-for-woocommerce' )
-	);
-	?>
 
 	<?php if ( ! $data['lines'] && ! $data['error'] ) : ?>
 		<p class="ext-sia-empty">
@@ -194,12 +206,12 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 		?>
 	<?php endif; ?>
 
-	<div class="tablenav bottom ext-sia-more">
+	<div class="ext-sia-tablenav ext-sia-more">
 		<?php if ( $data['cursor'] ) : ?>
-			<a class="button" href="<?php echo esc_url( $data['link'] ); ?>"><?php esc_html_e( 'Newest lines', 'stock-audit-for-woocommerce' ); ?></a>
+			<a class="button" href="<?php echo esc_url( $data['link'] ); ?>"><?php esc_html_e( '« Newest lines', 'stock-audit-for-woocommerce' ); ?></a>
 		<?php endif; ?>
 		<?php if ( $data['next_cursor'] ) : ?>
-			<a class="button" href="<?php echo esc_url( LedgerPage::link( $ext_sia_f, array( 'cursor' => $data['next_cursor'] ) ) ); ?>"><?php esc_html_e( 'Older lines', 'stock-audit-for-woocommerce' ); ?></a>
+			<a class="button" href="<?php echo esc_url( LedgerPage::link( $ext_sia_f, array( 'cursor' => $data['next_cursor'] ) ) ); ?>"><?php esc_html_e( 'Older lines ›', 'stock-audit-for-woocommerce' ); ?></a>
 		<?php endif; ?>
 	</div>
 

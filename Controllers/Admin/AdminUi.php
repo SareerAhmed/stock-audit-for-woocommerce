@@ -317,20 +317,42 @@ class AdminUi {
 	}
 
 	/**
-	 * Prints export buttons for a report.
+	 * Prints the export menu for one report.
 	 *
 	 * @param string               $report  Report.
 	 * @param array<string, mixed> $filters Filters.
-	 * @param string               $label   Text before the buttons.
+	 * @param string               $label   Name of what is exported.
 	 * @return void
 	 */
 	public static function exportButtons( $report, array $filters, $label = '' ) {
+		self::exportMenu(
+			array(
+				array(
+					'report'  => $report,
+					'filters' => $filters,
+					'label'   => $label ? $label : __( 'This report', 'stock-audit-for-woocommerce' ),
+				),
+			),
+			true
+		);
+	}
+
+	/**
+	 * Prints one "Export" menu with CSV / Excel / PDF buttons for each group.
+	 *
+	 * @param array<int, array{report: string, filters: array<string, mixed>, label: string}> $groups Groups.
+	 * @param bool                                                                            $row    Put it on its own row at the right.
+	 * @return void
+	 */
+	public static function exportMenu( array $groups, $row = false ) {
+		foreach ( $groups as $key => $group ) {
+			$groups[ $key ]['filters'] = self::clean( $group['filters'] );
+		}
 		\EXT_SIA\Core\View::adminEcho(
 			'admin.parts.export-buttons',
 			array(
-				'report'  => $report,
-				'filters' => self::clean( $filters ),
-				'label'   => $label ? $label : __( 'Download:', 'stock-audit-for-woocommerce' ),
+				'groups' => $groups,
+				'row'    => (bool) $row,
 			)
 		);
 	}

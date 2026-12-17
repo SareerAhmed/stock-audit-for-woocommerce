@@ -40,7 +40,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 					<p class="ext-sia-muted"><?php echo esc_html( sprintf( __( 'Rebuilt from %1$s to %2$s (when the live ledger starts).', 'stock-audit-for-woocommerce' ), AdminUi::dateTime( $ext_sia_progress['since'] ), AdminUi::dateTime( $ext_sia_progress['cutoff'] ) ) ); ?></p>
 				<?php endif; ?>
 			<?php endif; ?>
-			<form class="ext-sia-toolbar" data-rest="POST /ext-sia/v1/tools/rebuild-history">
+			<form class="ext-sia-form-row" data-rest="POST /ext-sia/v1/tools/rebuild-history">
 				<p class="ext-sia-field">
 					<label for="ext-sia-rebuild-months"><?php esc_html_e( 'Months back', 'stock-audit-for-woocommerce' ); ?></label>
 					<input type="number" id="ext-sia-rebuild-months" name="months" min="1" max="120" class="small-text" data-type="int" value="<?php echo (int) ( $ext_sia_progress['months'] ?? 12 ); ?>">
@@ -117,7 +117,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 			<h3><?php esc_html_e( 'Add a report', 'stock-audit-for-woocommerce' ); ?></h3>
 			<form data-rest="POST /ext-sia/v1/schedules" data-success="<?php esc_attr_e( 'Scheduled report added.', 'stock-audit-for-woocommerce' ); ?>">
 				<div class="ext-sia-form-error"></div>
-				<div class="ext-sia-toolbar ext-sia-schedule-form">
+				<div class="ext-sia-form-row">
 					<?php
 					$ext_sia_selects = array(
 						'report'    => array( __( 'Report', 'stock-audit-for-woocommerce' ), $data['reports'], 'period' ),
@@ -136,8 +136,8 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 						</p>
 					<?php endforeach; ?>
 				</div>
-				<p>
-					<label for="ext-sia-schedule-emails"><?php esc_html_e( 'Email addresses', 'stock-audit-for-woocommerce' ); ?></label><br>
+				<p class="ext-sia-field">
+					<label for="ext-sia-schedule-emails"><?php esc_html_e( 'Email addresses', 'stock-audit-for-woocommerce' ); ?></label>
 					<textarea id="ext-sia-schedule-emails" name="recipients[emails]" rows="2" class="large-text" aria-describedby="ext-sia-schedule-emails-help"></textarea>
 					<span class="description" id="ext-sia-schedule-emails-help"><?php esc_html_e( 'One per line or separated by commas.', 'stock-audit-for-woocommerce' ); ?></span>
 				</p>
@@ -147,14 +147,14 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 						<label class="ext-sia-choice"><input type="checkbox" name="recipients[roles][]" value="<?php echo esc_attr( $ext_sia_role ); ?>"> <?php echo esc_html( $ext_sia_label ); ?></label>
 					<?php endforeach; ?>
 				</fieldset>
-				<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Add scheduled report', 'stock-audit-for-woocommerce' ); ?></button></p>
+				<p class="ext-sia-form-actions"><button type="submit" class="button button-primary"><?php esc_html_e( 'Add scheduled report', 'stock-audit-for-woocommerce' ); ?></button></p>
 			</form>
 		</section>
 	<?php endif; ?>
 
 	<section class="ext-sia-panel-box" id="exports">
 		<h2><?php esc_html_e( 'Your exports', 'stock-audit-for-woocommerce' ); ?></h2>
-		<p class="ext-sia-muted"><?php esc_html_e( 'Files from the Download buttons on the ledger and report pages, kept for 7 days.', 'stock-audit-for-woocommerce' ); ?></p>
+		<p class="ext-sia-muted"><?php esc_html_e( 'Files from the Export menus on the ledger and report pages, kept for 7 days.', 'stock-audit-for-woocommerce' ); ?></p>
 		<?php if ( ! $data['exports'] ) : ?>
 			<p><?php esc_html_e( 'No exports yet.', 'stock-audit-for-woocommerce' ); ?></p>
 		<?php else : ?>

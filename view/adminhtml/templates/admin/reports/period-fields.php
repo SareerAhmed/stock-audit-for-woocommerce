@@ -53,6 +53,6 @@ foreach ( $ext_sia_presets as $ext_sia_key => $ext_sia_range ) {
 	<input type="date" id="ext-sia-report-from" name="from" value="<?php echo esc_attr( $ext_sia_from ); ?>">
 </p>
 <p class="ext-sia-field">
-	<label for="ext-sia-report-to"><?php esc_html_e( 'to', 'stock-audit-for-woocommerce' ); ?></label>
+	<label for="ext-sia-report-to"><?php esc_html_e( 'To', 'stock-audit-for-woocommerce' ); ?></label>
 	<input type="date" id="ext-sia-report-to" name="to" value="<?php echo esc_attr( $ext_sia_to ); ?>">
 </p>

@@ -715,6 +715,7 @@ After the count page (5.20) the owner asked to remove React from the whole plugi
 - **Enhanced selects:** WooCommerce's own `selectWoo` and `woocommerce_admin_styles` handles (VERIFY-NOTES 5.21).
 - **Nothing kept in React:** no block editor or block checkout UI in the plugin needed it. `@wordpress/scripts` stays only as the build tool.
 - **Reference pattern:** PHP templates through `View`, as in the reference plugin. New pattern only in the small `data-rest` JS layer (noted under N1).
+- **Design polish (2026-12-17, owner: "iske design ache kro button ke color etc alignment etc sabh kuch"):** shared building blocks in `admin.scss`: `.ext-sia-filter-box` (white box, `__grid` of label-above `.ext-sia-field` cells, Apply in the last cell), `.ext-sia-tablenav` (views left, totals and Export right), `.ext-sia-form-row` and `.ext-sia-form-actions`. Exports are one menu per page: `AdminUi::exportMenu( $groups, $row )` renders `admin/parts/export-buttons.php` as a native `<details>` menu with small buttons per report (`AdminUi::exportButtons()` wraps it for one report); `behaviors.js` closes it on an outside click, Escape or a format click. Only one `button-primary` per screen. New pattern: the `<details>` export menu (the reference plugin has no export UI); E2E `08-period-export.spec.js` opens it before choosing a format.
 
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 

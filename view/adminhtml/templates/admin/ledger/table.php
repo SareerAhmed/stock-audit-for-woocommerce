@@ -21,13 +21,13 @@ $ext_sia_filters = (array) ( $data['filters'] ?? array() );
 		<tr>
 			<th scope="col" class="ext-sia-col-date"><?php esc_html_e( 'Date', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col" class="ext-sia-col-product"><?php esc_html_e( 'Product', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num"><?php esc_html_e( 'Change', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Source', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Reason and note', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'User', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Reference', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-change"><?php esc_html_e( 'Change', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-stock"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-source"><?php esc_html_e( 'Source', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-reason"><?php esc_html_e( 'Reason and note', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-user"><?php esc_html_e( 'User', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-ref"><?php esc_html_e( 'Reference', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-cost"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?></th>
 			<?php if ( $data['can_correct'] ) : ?>
 				<th scope="col" class="ext-sia-col-action"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'stock-audit-for-woocommerce' ); ?></span></th>
 			<?php endif; ?>
@@ -132,19 +132,15 @@ $ext_sia_filters = (array) ( $data['filters'] ?? array() );
 							$ext_sia_line['product_name'],
 							AdminUi::qty( $ext_sia_line['qty_change'], true )
 						);
-						?>
-						<button type="button" class="button button-small" data-open="#ext-sia-correct" data-action="<?php echo esc_attr( 'POST /ext-sia/v1/ledger/' . (int) $ext_sia_line['id'] . '/corrections' ); ?>" data-text="
-						<?php
-						echo esc_attr(
-							AdminUi::json(
-								array(
-									'title'   => sprintf( /* translators: %d: ledger line id */ __( 'Correct line #%d', 'stock-audit-for-woocommerce' ), (int) $ext_sia_line['id'] ),
-									'summary' => $ext_sia_summary,
-								)
+						$ext_sia_text = AdminUi::json(
+							array(
+								/* translators: %d: ledger line id */
+								'title'   => sprintf( __( 'Correct line #%d', 'stock-audit-for-woocommerce' ), (int) $ext_sia_line['id'] ),
+								'summary' => $ext_sia_summary,
 							)
 						);
 						?>
-																													"><?php esc_html_e( 'Correct', 'stock-audit-for-woocommerce' ); ?></button>
+						<button type="button" class="button button-small" data-open="#ext-sia-correct" data-action="<?php echo esc_attr( 'POST /ext-sia/v1/ledger/' . (int) $ext_sia_line['id'] . '/corrections' ); ?>" data-text="<?php echo esc_attr( $ext_sia_text ); ?>"><?php esc_html_e( 'Correct', 'stock-audit-for-woocommerce' ); ?></button>
 					</td>
 				<?php endif; ?>
 			</tr>

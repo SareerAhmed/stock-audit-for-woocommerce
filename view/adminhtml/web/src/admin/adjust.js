@@ -114,6 +114,7 @@ function start( form ) {
 		const ready = plan && ! plan.errors.length && plan.lines.length;
 		previewButton.disabled = ! rows.length;
 		previewButton.classList.toggle( 'button-primary', ! ready );
+		saveButton.classList.toggle( 'button-primary', !! ready );
 		saveButton.disabled = ! ready;
 		saveButton.textContent =
 			plan && plan.needs_approval

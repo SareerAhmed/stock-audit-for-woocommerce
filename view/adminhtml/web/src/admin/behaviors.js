@@ -382,12 +382,17 @@ function exportsButtons() {
 		event.preventDefault();
 		const group =
 			button.closest( '.ext-sia-export-links' ) || button.parentNode;
-		const status = group.querySelector( '[data-export-status]' );
+		const box = button.closest( '.ext-sia-export' ) || group;
+		const status = box.querySelector( '[data-export-status]' );
 		const [ report, format ] = button.dataset.export.split( ':' );
 		const filters = group.dataset.filters
 			? JSON.parse( group.dataset.filters )
 			: {};
-		const all = group.querySelectorAll( 'button[data-export]' );
+		const all = box.querySelectorAll( 'button[data-export]' );
+		const menu = button.closest( 'details' );
+		if ( menu ) {
+			menu.open = false;
+		}
 		const say = ( text, isError ) => {
 			if ( status ) {
 				status.textContent = text;
@@ -447,6 +452,28 @@ function exportsButtons() {
 				stop();
 				say( message( error ), true );
 			} );
+	} );
+}
+
+/**
+ * Closes open export menus on a click outside them or on Escape.
+ */
+function menus() {
+	const close = ( except ) =>
+		document
+			.querySelectorAll( '.ext-sia-export__menu[open]' )
+			.forEach( ( menu ) => {
+				if ( menu !== except ) {
+					menu.open = false;
+				}
+			} );
+	document.addEventListener( 'click', ( event ) =>
+		close( event.target.closest( '.ext-sia-export__menu' ) )
+	);
+	document.addEventListener( 'keydown', ( event ) => {
+		if ( event.key === 'Escape' ) {
+			close( null );
+		}
 	} );
 }
 
@@ -596,6 +623,7 @@ export default function start() {
 	restButtons();
 	dialogs();
 	exportsButtons();
+	menus();
 	copyButtons();
 	goSelects();
 	autoSubmit();

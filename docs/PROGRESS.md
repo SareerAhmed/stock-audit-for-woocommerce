@@ -272,3 +272,10 @@
   - Checked on a test site (WordPress 7.2, WooCommerce 11.3.2): every page and tab renders without PHP notices; the built script on the rendered Anomalies and Tools pages (jsdom) sends the review, database check, scheduled report and rebuild requests with the right bodies.
   - To do: `npm run i18n` to refresh the `.pot` and script translations (many strings moved from JS to PHP).
 
+- 2026-12-17 — **Admin page design polish** (owner: "iske design ache kro button ke color etc alignment etc sabh kuch", with a Stock Ledger screenshot; decisions in BUILD-PLAN §5.21). Added to PR #3.
+  - Filters: every filter form is a white box with a grid of fields, label above the field, same width; the Apply button sits in the last grid cell and is a normal button (only the page's main action is blue).
+  - Exports: the rows of six CSV / Excel / PDF buttons are now one **Export** menu (`<details>`) with small buttons per report; it closes on an outside click, Escape or a format click. Ledger has two groups (these lines; price and cost history).
+  - Ledger: toolbar is one row (saved views on the left, totals and Export on the right); fixed column widths so Source and Reason no longer wrap into four lines; paging links on the right.
+  - Other pages: same filter box on the four report tabs; one blue button per screen (Preview turns into Save when the preview is ready on New adjustment; Approve, Start counting and row actions are normal buttons); Reject uses the red text style; Tools and Transfer forms aligned; dialog fields label-above.
+  - Tests: full suite 193 tests, 2814 assertions, 0 failures (6 skipped, as before). PHPCS 0, PHPStan level 6 0, ESLint 0, `npm run build` OK. E2E `08-period-export.spec.js` now opens the Export menu first; E2E not run here (no browser installed).
+  - Checked on the test site: all 14 pages and tabs return 200 without PHP notices; the built script on the rendered ledger (jsdom) opens and closes the Export menu and sends the export request (price history, Excel) with the status shown.

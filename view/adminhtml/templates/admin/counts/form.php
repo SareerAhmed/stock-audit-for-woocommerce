@@ -136,7 +136,7 @@ $ext_sia_when     = array(
 					<span data-show-if="kind=partial"><?php esc_html_e( 'Only these products (optional)', 'stock-audit-for-woocommerce' ); ?></span>
 					<span data-show-if="kind=cycle"><?php esc_html_e( 'Products to count', 'stock-audit-for-woocommerce' ); ?></span>
 				</th>
-				<td class="ext-sia-form-adders">
+				<td>
 					<?php
 					View::adminEcho(
 						'admin.parts.product-adder',

@@ -1,6 +1,7 @@
 /**
  * Reviewer flow 8 (SPEC 10): the period report for this month, exported as
- * CSV, Excel and PDF. Files are built in the background and download when ready.
+ * CSV, Excel and PDF from the Export menu. Files are built in the background
+ * and download when ready.
  *
  */
 
@@ -18,6 +19,8 @@ test( '8. period report export', async ( { page, api, request } ) => {
 	const magic = { CSV: null, Excel: 'PK', PDF: '%PDF' };
 	for ( const label of Object.keys( magic ) ) {
 		const download = page.waitForEvent( 'download', { timeout: 90000 } );
+		// The formats sit in the Export menu.
+		await page.locator( '.ext-sia-export summary' ).first().click();
 		await page
 			.getByRole( 'button', { name: label, exact: true } )
 			.first()

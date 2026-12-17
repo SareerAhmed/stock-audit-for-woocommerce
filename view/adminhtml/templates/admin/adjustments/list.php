@@ -39,6 +39,7 @@ foreach ( $data['items'] as $ext_sia_item ) {
 	<span data-refresh="5000" hidden></span>
 <?php endif; ?>
 <form method="get" class="ext-sia-toolbar">
+	<h2 class="ext-sia-toolbar__title"><?php esc_html_e( 'Adjustments', 'stock-audit-for-woocommerce' ); ?></h2>
 	<input type="hidden" name="page" value="<?php echo esc_attr( AdjustmentsPage::SLUG ); ?>">
 	<input type="hidden" name="tab" value="history">
 	<label for="ext-sia-adj-status"><?php esc_html_e( 'Show', 'stock-audit-for-woocommerce' ); ?></label>
@@ -114,8 +115,8 @@ foreach ( $data['items'] as $ext_sia_item ) {
 					<?php endif; ?>
 					<?php /* translators: 1: adjustment id, 2: new status */ $ext_sia_done = __( 'Adjustment #%1$d: %2$s.', 'stock-audit-for-woocommerce' ); ?>
 					<?php if ( $data['can_approve'] && 'pending' === $ext_sia_item['status'] ) : ?>
-						<button type="button" class="button button-primary button-small" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_route . 'approve' ); ?>" data-success="<?php echo esc_attr( sprintf( $ext_sia_done, $ext_sia_id, AdjustmentsPage::statusLabel( 'approved' ) ) ); ?>"><?php esc_html_e( 'Approve', 'stock-audit-for-woocommerce' ); ?></button>
-						<button type="button" class="button button-small ext-sia-button-delete" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_route . 'reject' ); ?>" data-confirm="<?php esc_attr_e( 'Reject this adjustment? No stock will change.', 'stock-audit-for-woocommerce' ); ?>" data-success="<?php echo esc_attr( sprintf( $ext_sia_done, $ext_sia_id, AdjustmentsPage::statusLabel( 'rejected' ) ) ); ?>"><?php esc_html_e( 'Reject', 'stock-audit-for-woocommerce' ); ?></button>
+						<button type="button" class="button button-small" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_route . 'approve' ); ?>" data-success="<?php echo esc_attr( sprintf( $ext_sia_done, $ext_sia_id, AdjustmentsPage::statusLabel( 'approved' ) ) ); ?>"><?php esc_html_e( 'Approve', 'stock-audit-for-woocommerce' ); ?></button>
+						<button type="button" class="button button-small ext-sia-button-danger" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_route . 'reject' ); ?>" data-confirm="<?php esc_attr_e( 'Reject this adjustment? No stock will change.', 'stock-audit-for-woocommerce' ); ?>" data-success="<?php echo esc_attr( sprintf( $ext_sia_done, $ext_sia_id, AdjustmentsPage::statusLabel( 'rejected' ) ) ); ?>"><?php esc_html_e( 'Reject', 'stock-audit-for-woocommerce' ); ?></button>
 					<?php endif; ?>
 					<?php if ( $data['can_undo'] && 'applied' === $ext_sia_item['status'] ) : ?>
 						<button type="button" class="button button-small" data-rest="<?php echo esc_attr( 'POST ' . $ext_sia_route . 'undo' ); ?>" data-confirm="<?php esc_attr_e( 'Undo this adjustment? Each product gets back the change this adjustment made; sales and receipts since then stay counted.', 'stock-audit-for-woocommerce' ); ?>" data-success="<?php echo esc_attr( sprintf( $ext_sia_done, $ext_sia_id, AdjustmentsPage::statusLabel( 'undone' ) ) ); ?>"><?php esc_html_e( 'Undo', 'stock-audit-for-woocommerce' ); ?></button>

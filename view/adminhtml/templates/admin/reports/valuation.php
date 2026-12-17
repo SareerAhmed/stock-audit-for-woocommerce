@@ -25,7 +25,7 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 };
 ?>
 <div class="ext-sia-variance ext-sia-valuation">
-	<form method="get" class="ext-sia-toolbar ext-sia-variance__filters">
+	<form method="get" class="ext-sia-filter-box ext-sia-filter-box--grid">
 		<input type="hidden" name="page" value="<?php echo esc_attr( ReportsPage::SLUG ); ?>">
 		<input type="hidden" name="tab" value="valuation">
 		<?php if ( ! empty( $ext_sia_filters['orderby'] ) ) : ?>
