@@ -221,6 +221,11 @@ class CountsController extends BaseRestController {
 							'type'    => 'boolean',
 							'default' => false,
 						),
+						'view'     => array(
+							'type'    => 'string',
+							'enum'    => array( 'full', 'counter' ),
+							'default' => 'full',
+						),
 						'page'     => array(
 							'type'    => 'integer',
 							'minimum' => 1,
@@ -455,7 +460,9 @@ class CountsController extends BaseRestController {
 		if ( is_wp_error( $row ) ) {
 			return $row;
 		}
-		$full   = current_user_can( Capabilities::APPROVE );
+		// The count screen asks for the counter's view even for approvers, so a
+		// blind count shows no stock there to anyone (SPEC 7.3).
+		$full   = current_user_can( Capabilities::APPROVE ) && 'counter' !== $request['view'];
 		$status = $request['status'];
 		$status = is_array( $status ) ? $status : array_filter( explode( ',', (string) $status ) );
 		$result = CountSession::lines(
@@ -463,7 +470,7 @@ class CountsController extends BaseRestController {
 			array(
 				'status'   => $status,
 				'section'  => $request['section'],
-				'mine'     => $request['mine'] || ! $full,
+				'mine'     => $request['mine'] || ! current_user_can( Capabilities::APPROVE ),
 				'user_id'  => get_current_user_id(),
 				'page'     => $request['page'],
 				'per_page' => $request['per_page'],
@@ -824,23 +831,7 @@ class CountsController extends BaseRestController {
 	 * @return object|\WP_Error
 	 */
 	private function visible( $id ) {
-		$row = CountSession::find( $id );
-		if ( ! $row ) {
-			return CountSession::notFound();
-		}
-		if ( current_user_can( Capabilities::APPROVE ) ) {
-			return $row;
-		}
-		$found = CountSession::query(
-			array(
-				'id'       => (int) $row->id,
-				'for_user' => get_current_user_id(),
-			)
-		);
-		if ( $found['total'] ) {
-			return $row;
-		}
-		return CountSession::notFound();
+		return CountSession::visibleTo( (int) $id, get_current_user_id() );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Full-screen count page for phones and tablets
+ * Stock count page (counting on a phone, tablet or desktop)
  *
  * @package EXT_SIA\Controllers
  */
@@ -9,6 +9,7 @@ namespace EXT_SIA\Controllers;
 
 use EXT_SIA\Core\Capabilities;
 use EXT_SIA\Core\View;
+use EXT_SIA\Services\Counts\CountSession;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -19,12 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * SPEC 7.3: a count screen that works in a phone or tablet browser with no
  * app. A top-level admin page (`ext-sia-count`, capability ext_sia_count_stock) so
- * the Stock Counter role, which has no WooCommerce menu, can reach it; the
- * wp-admin menu and footer are hidden on it. Users who may only count are
- * sent here after logging in and from the dashboard (SPEC 7.10 "A Stock
- * Counter role that sees only the count screen").
+ * the Stock Counter role, which has no WooCommerce menu, can reach it. Users
+ * who may only count are sent here after logging in and from the dashboard
+ * (SPEC 7.10 "A Stock Counter role that sees only the count screen"; the
+ * role's only menu item is this page).
  *
- * The React app is the `count` bundle (BUILD-PLAN N1), boot data in
+ * The page is rendered in PHP as a normal wp-admin screen (owner's choice,
+ * 2026-12-17: no React and no full-screen mode here). Without `count` it
+ * lists the counts this person may work on; with `count` it shows the scan
+ * box and the lines. The `count` script (plain JavaScript, BUILD-PLAN 5.20)
+ * adds scanning, the offline queue and live updates; boot data in
  * `window.EXT_SIA_count`.
  *
  * @package EXT_SIA
@@ -39,6 +44,29 @@ class CountScreenController {
 	const SLUG = 'ext-sia-count';
 
 	/**
+	 * Count states in which lines can be counted.
+	 */
+	const SCANNING = array( 'open', 'counting', 'in_review' );
+
+	/**
+	 * Count states listed on the page.
+	 */
+	const LISTED = array( 'open', 'counting', 'paused', 'in_review' );
+
+	/**
+	 * Lines read per query, and the most queries (as the REST API allows).
+	 */
+	const LINES_PER_PAGE  = 500;
+	const LINES_MAX_PAGES = 40;
+
+	/**
+	 * The count shown on this request (null until read, false when none).
+	 *
+	 * @var object|false|null
+	 */
+	private static $count = null;
+
+	/**
 	 * Registers hooks.
 	 *
 	 * @return void
@@ -46,7 +74,6 @@ class CountScreenController {
 	public static function init() {
 		add_filter( 'login_redirect', array( __CLASS__, 'loginRedirect' ), 10, 3 );
 		add_action( 'admin_init', array( __CLASS__, 'dashboardRedirect' ) );
-		add_filter( 'admin_body_class', array( __CLASS__, 'bodyClass' ) );
 	}
 
 	/**
@@ -124,17 +151,66 @@ class CountScreenController {
 	}
 
 	/**
-	 * Body class that hides the wp-admin chrome on the count screen.
+	 * Address of the page, or of one count on it.
 	 *
-	 * @param string $classes Classes.
+	 * @param int $count_id Count id, 0 for the list of counts.
 	 * @return string
 	 */
-	public static function bodyClass( $classes ) {
-		return self::isScreen() ? $classes . ' ext-sia-count-screen' : $classes;
+	public static function url( $count_id = 0 ) {
+		$url = admin_url( 'admin.php?page=' . self::SLUG );
+		return $count_id ? add_query_arg( 'count', (int) $count_id, $url ) : $url;
 	}
 
 	/**
-	 * Renders the mount point.
+	 * The count asked for in the address (`count`), when this user may see it.
+	 *
+	 * @return object|false
+	 */
+	public static function currentCount() {
+		if ( null === self::$count ) {
+			$id          = isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which count to show; access is checked below.
+			$row         = $id ? CountSession::visibleTo( $id, get_current_user_id() ) : false;
+			self::$count = $row && ! is_wp_error( $row ) ? $row : false;
+		}
+		return self::$count;
+	}
+
+	/**
+	 * Forgets the count read for this request (tests).
+	 *
+	 * @return void
+	 */
+	public static function reset() {
+		self::$count = null;
+	}
+
+	/**
+	 * Count status label (same words as the admin screens).
+	 *
+	 * @param string $status Status.
+	 * @return string
+	 */
+	public static function statusLabel( $status ) {
+		$labels = array(
+			'draft'             => __( 'Draft', 'stock-audit-for-woocommerce' ),
+			'open'              => __( 'Open', 'stock-audit-for-woocommerce' ),
+			'counting'          => __( 'Counting', 'stock-audit-for-woocommerce' ),
+			'paused'            => __( 'Paused', 'stock-audit-for-woocommerce' ),
+			'finishing'         => __( 'Finishing…', 'stock-audit-for-woocommerce' ),
+			'in_review'         => __( 'Recounts', 'stock-audit-for-woocommerce' ),
+			'awaiting_approval' => __( 'Awaiting approval', 'stock-audit-for-woocommerce' ),
+			'approved'          => __( 'Approved', 'stock-audit-for-woocommerce' ),
+			'applying'          => __( 'Applying…', 'stock-audit-for-woocommerce' ),
+			'applied'           => __( 'Applied', 'stock-audit-for-woocommerce' ),
+			'undoing'           => __( 'Undoing…', 'stock-audit-for-woocommerce' ),
+			'undone'            => __( 'Undone', 'stock-audit-for-woocommerce' ),
+			'cancelled'         => __( 'Cancelled', 'stock-audit-for-woocommerce' ),
+		);
+		return $labels[ $status ] ?? $status;
+	}
+
+	/**
+	 * Renders the page.
 	 *
 	 * @return void
 	 */
@@ -142,12 +218,124 @@ class CountScreenController {
 		if ( ! current_user_can( Capabilities::COUNT_STOCK ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'stock-audit-for-woocommerce' ) );
 		}
-		View::adminEcho(
-			'count.screen',
+		View::adminEcho( 'count.screen', self::pageData() );
+	}
+
+	/**
+	 * Everything the page template shows.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function pageData() {
+		$asked = isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which count to show; access is checked in currentCount().
+		$count = self::currentCount();
+		$data  = array(
+			'built'      => file_exists( EXT_SIA_PLUGIN_DIR . 'view/adminhtml/web/build/count.js' ),
+			'can_manage' => current_user_can( Capabilities::APPROVE ),
+			'counts_url' => admin_url( 'admin.php?page=ext-sia-counts' ),
+			'list_url'   => self::url(),
+			'not_found'  => $asked > 0 && ! $count,
+			'count'      => null,
+			'counts'     => array(),
+		);
+		if ( $count ) {
+			$data['count'] = self::countData( $count );
+		} else {
+			$data['counts'] = self::countsData();
+		}
+		return $data;
+	}
+
+	/**
+	 * The counts this person may work on.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function countsData() {
+		$result = CountSession::query(
 			array(
-				'built' => file_exists( EXT_SIA_PLUGIN_DIR . 'view/adminhtml/web/build/count.js' ),
+				'status'   => self::LISTED,
+				'for_user' => current_user_can( Capabilities::APPROVE ) ? 0 : get_current_user_id(),
+				'per_page' => 50,
 			)
 		);
+		$out    = array();
+		foreach ( $result['items'] as $row ) {
+			$progress = CountSession::progress( (int) $row->id );
+			$total    = (int) array_sum( $progress );
+			$waiting  = (int) ( $progress['pending'] ?? 0 ) + (int) ( $progress['recount'] ?? 0 );
+			$out[]    = array(
+				'id'     => (int) $row->id,
+				'title'  => (string) $row->title,
+				'status' => (string) $row->status,
+				'label'  => self::statusLabel( (string) $row->status ),
+				'done'   => $total - $waiting,
+				'total'  => $total,
+				'url'    => self::url( (int) $row->id ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * One count with the lines this person may count, as the counter sees
+	 * them (CountSession::counterLine(): no stock on a blind count, even for
+	 * managers).
+	 *
+	 * @param object $row Count.
+	 * @return array<string, mixed>
+	 */
+	private static function countData( $row ) {
+		$lines = array();
+		for ( $page = 1; $page <= self::LINES_MAX_PAGES; $page++ ) {
+			$result = CountSession::lines(
+				(int) $row->id,
+				array(
+					'mine'     => true,
+					'user_id'  => get_current_user_id(),
+					'page'     => $page,
+					'per_page' => self::LINES_PER_PAGE,
+				)
+			);
+			foreach ( $result['items'] as $line ) {
+				$lines[] = CountSession::counterLine( $line, $row );
+			}
+			if ( count( $result['items'] ) < self::LINES_PER_PAGE ) {
+				break;
+			}
+		}
+		$status  = (string) $row->status;
+		$recount = 'in_review' === $status;
+		$todo    = 0;
+		foreach ( $lines as $i => $line ) {
+			$lines[ $i ]['todo'] = $recount ? 'recount' === $line['status'] : 'pending' === $line['status'];
+			$todo               += $lines[ $i ]['todo'] ? 1 : 0;
+		}
+		return array(
+			'id'       => (int) $row->id,
+			'title'    => (string) $row->title,
+			'status'   => $status,
+			'label'    => self::statusLabel( $status ),
+			'blind'    => (bool) (int) $row->blind,
+			'can_scan' => in_array( $status, self::SCANNING, true ),
+			'recount'  => $recount,
+			'lines'    => $lines,
+			'todo'     => $todo,
+			'done'     => count( $lines ) - $todo,
+		);
+	}
+
+	/**
+	 * A number without trailing zeros, or a dash for none.
+	 *
+	 * @param float|int|string|null $value Value.
+	 * @return string
+	 */
+	public static function qty( $value ) {
+		if ( null === $value || '' === $value ) {
+			return '—';
+		}
+		return (string) ( round( (float) $value, 4 ) + 0 );
 	}
 
 	/**
@@ -156,16 +344,14 @@ class CountScreenController {
 	 * @return array<string, mixed>
 	 */
 	public static function bootData() {
-		$user = wp_get_current_user();
+		$user  = wp_get_current_user();
+		$count = self::currentCount();
 		return array(
-			'userId'    => (int) $user->ID,
-			'userName'  => (string) $user->display_name,
-			'countId'   => isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which count to show; the REST API checks access.
-			'canManage' => current_user_can( Capabilities::APPROVE ),
-			'adminUrl'  => admin_url(),
-			'countsUrl' => admin_url( 'admin.php?page=ext-sia-counts' ),
-			'logoutUrl' => wp_logout_url( admin_url( 'admin.php?page=' . self::SLUG ) ),
-			'countOnly' => self::countOnly( $user ),
+			'userId'  => (int) $user->ID,
+			'countId' => $count ? (int) $count->id : 0,
+			'status'  => $count ? (string) $count->status : '',
+			'blind'   => $count ? (bool) (int) $count->blind : true,
+			'listUrl' => self::url(),
 		);
 	}
 }

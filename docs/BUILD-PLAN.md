@@ -430,7 +430,7 @@ The owner accepted every proposal in the table above. The binding choices:
 
 - **C1/C2:** namespace `SIA`; constants `SIA_*`; options, hooks, AJAX actions, tables and handles `ext_sia_*` / `ext-sia-*`.
 - **C3:** keep the reference autoloader for plugin classes. Composer is for dev tools, plus the PDF/XLSX libraries prefixed with Strauss.
-- **C4:** React for the ledger, adjustments, counts, reports, anomalies, tools and the count screen. Settings stay in the WC Settings tab (Core/Woo). Product, order and quick-edit additions stay in jQuery.
+- **C4:** React for the ledger, adjustments, counts, reports, anomalies, tools and the count screen (the count screen changed to PHP and plain JavaScript on 2026-12-17 at the owner's request, see 5.20). Settings stay in the WC Settings tab (Core/Woo). Product, order and quick-edit additions stay in jQuery.
 - **C5:** REST `ext-sia/v1` for all data; `AjaxRouter` only for small jQuery actions.
 - **C6:** uninstall keeps history unless the merchant chose to remove it.
 - **C7:** each settings field type sanitises its own value on save.
@@ -692,6 +692,17 @@ The user chose to print barcode labels from Stock Audit itself instead of depend
 - **PdfWriter:** third argument `$settings` (`paper`, `page_numbers`); existing callers unchanged.
 - **Barcode drawing:** an SVG data URI per label (dompdf's php-svg-lib draws it as vectors). Checked by rendering PDFs to PNG and decoding with zxing-cpp; measured bar widths match the encoder.
 - **Not done:** right-to-left names (Urdu, Arabic) print with unjoined letters, a dompdf limit shared with the other PDFs.
+
+### 5.20 Count page in normal WordPress admin style (2026-12-17)
+
+The owner saw the count page (`admin.php?page=ext-sia-count`) render bare: no admin menu, a plain "Signed in as" line and an unstyled list of counts. He asked for it to look like the plugin's other pages and said React is not needed there ("mujhe react ke koi khas need nhe he, ap isko normal baqi plugin ke trah design karlo").
+
+- **Why it looked bare:** by design (C4 and SPEC 11 "a separate lightweight React page that works full-screen on phones"). `CountScreenController::bodyClass()` added `ext-sia-count-screen`, and `count.scss` hid `#adminmenumain`, `#wpfooter`, admin notices and, on phones, the admin bar. The React picker drew its own minimal header.
+- **Decision (owner's request, changes C4 for this one screen):** the count page is PHP-rendered standard admin markup (`.wrap`, `h1.wp-heading-inline`, `page-title-action`, `notice`, `postbox`, `widefat striped` tables, `subsubsub`, `button`), with the admin menu, admin bar and footer kept on every screen size. SPEC 11's "full-screen" is dropped for this page; everything else in SPEC 7.3 stays (phone and tablet browser, large touch targets, offline queue and retry, camera/USB/Bluetooth scanning, tally and quantity modes, blind mode, recounts).
+- **Files:** `Controllers/CountScreenController.php` (page data, no body class), templates `count/screen.php`, `count/list.php` (counts table), `count/counting.php` (scan box, lines table, quantity dialog), `count/line-row.php`. The `count` bundle is plain JavaScript (no React; dependencies `wp-api-fetch` and `wp-i18n` only): `src/count/index.js`, `Scanner.js` (BarcodeDetector, else the zxing chunk loaded on demand), unchanged `OfflineQueue.js` and `feedback.js`. `CountPicker.js` and `CountScreen.js` removed.
+- **Server-side lines:** the first paint comes from PHP (all of the user's lines, 500 per query, up to 40 pages); the script refreshes every 20 seconds while nothing waits to be sent. The page uses the counter view for everyone, so approvers see a blind count as a counter does. New REST argument `view=counter` on `GET /counts/{id}/lines` gives that view to approvers.
+- **Access:** `CountSession::visibleTo( $id, $user_id )` (approvers: any count; others: counts the REST list shows them). A count the user may not open, or a bad id, shows the list with an error notice.
+- **Reference pattern:** the reference plugin renders its admin screens in PHP templates through `View`; this page now follows that pattern. No new pattern.
 
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 
