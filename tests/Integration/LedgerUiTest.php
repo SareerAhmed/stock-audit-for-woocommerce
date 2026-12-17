@@ -609,7 +609,7 @@ class LedgerUiTest extends TestCase {
 	}
 
 	/**
-	 * Admin page renders its mount point; links carry filters.
+	 * Admin page renders as a server-rendered page; links carry filters.
 	 *
 	 * @return void
 	 */
@@ -622,7 +622,8 @@ class LedgerUiTest extends TestCase {
 		} finally {
 			unset( $_GET['page'] );
 		}
-		$this->assertStringContainsString( 'id="ext-sia-admin-root" data-page="ledger"', $html );
+		$this->assertStringContainsString( 'ext-sia-page ext-sia-ledger-page', $html );
+		$this->assertStringNotContainsString( 'ext-sia-admin-root', $html );
 
 		$url = Labels::ledgerUrl(
 			array(
@@ -635,7 +636,8 @@ class LedgerUiTest extends TestCase {
 		$this->assertStringContainsString( 'from=2026-01-01', $url );
 
 		$boot = BackendController::bootData( 'ledger' );
-		$this->assertTrue( $boot['caps']['ext_sia_view_ledger'] );
+		$this->assertSame( 'ledger', $boot['page'] );
+		$this->assertArrayHasKey( 'symbol', $boot['currency'] );
 	}
 
 	/*

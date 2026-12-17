@@ -1,52 +1,174 @@
-// Stock Audit admin app. Colours follow wp-admin so the screens look native.
+// Stock Audit admin pages (server-rendered PHP, BUILD-PLAN 5.21).
+// Colours, spacing and controls follow wp-admin so the screens look native:
+// core .button / .button-primary, white boxes with the #c3c4c7 border,
+// labels above fields, and wp-list-table tables.
 
-.ext-sia-app {
+$ext-sia-border: #c3c4c7;
+$ext-sia-border-light: #dcdcde;
+$ext-sia-text: #1d2327;
+$ext-sia-muted: #646970;
+
+.ext-sia-page {
+	> .description {
+		max-width: 60em;
+		margin: 4px 0 16px;
+	}
+
 	.ext-sia-intro {
 		color: #50575e;
 		max-width: 60em;
 	}
 
 	.ext-sia-muted {
-		color: #646970;
+		color: $ext-sia-muted;
 		font-size: 12px;
+	}
+
+	.nav-tab-wrapper {
+		margin-bottom: 0;
 	}
 }
 
-.ext-sia-filters {
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	padding: 16px;
-	margin: 16px 0;
+/* ---------------------------------------------------------------------
+ * Fields: the label always sits above its control.
+ * ------------------------------------------------------------------- */
+.ext-sia-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	margin: 0 0 12px;
 
-	&__grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 16px;
-		align-items: start;
+	> label {
+		font-weight: 600;
+		color: $ext-sia-text;
 	}
 
-	&__wide {
+	.description {
+		font-size: 12px;
+	}
+
+	&--wide {
 		grid-column: span 2;
 
 		@media (max-width: 600px) {
-			grid-column: span 1;
+			grid-column: auto;
 		}
 	}
 
-	&__actions {
-		display: flex;
+	// A single checkbox: label beside the box, lined up with the controls.
+	&--check {
+		flex-direction: row;
+		align-items: center;
+		gap: 6px;
+		min-height: 30px;
+
+		> label {
+			font-weight: 400;
+		}
+	}
+
+	// A row of buttons at the end of a form.
+	&--buttons {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	// Label and control on one line (small toolbars).
+	&--inline {
+		flex-direction: row;
+		align-items: center;
 		gap: 8px;
-		margin-top: 16px;
+		margin: 0;
+
+		> label {
+			font-weight: 400;
+		}
 	}
 }
 
-.ext-sia-toolbar {
+/* ---------------------------------------------------------------------
+ * Filter box: a white box with an even grid of fields (ledger, reports).
+ * ------------------------------------------------------------------- */
+.ext-sia-filter-box {
+	margin: 16px 0;
+	padding: 12px 16px 16px;
+	background: #fff;
+	border: 1px solid $ext-sia-border;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+
+	&__title {
+		margin: 0 0 12px;
+		padding: 0;
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	&__grid,
+	&--grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 12px 16px;
+		align-items: end;
+	}
+
+	.ext-sia-field {
+		margin: 0;
+
+		> input:not([type="checkbox"]):not([type="radio"]),
+		> select,
+		> textarea,
+		.select2-container {
+			width: 100% !important;
+			min-width: 0;
+			max-width: 100%;
+			margin: 0;
+		}
+	}
+
+	.ext-sia-field--check,
+	.ext-sia-field--buttons {
+		min-height: 30px;
+	}
+}
+
+/* Forms laid out as one row of fields (tools, schedules). */
+.ext-sia-form-row {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
+	align-items: flex-end;
+	gap: 12px 16px;
+	margin: 12px 0;
+
+	.ext-sia-field {
+		margin: 0;
+	}
+
+	select {
+		min-width: 180px;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Table navigation: one row above a table, actions left, summary right.
+ * ------------------------------------------------------------------- */
+.ext-sia-tablenav {
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
-	margin-bottom: 12px;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 12px 0 8px;
+
+	&__end {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		margin-left: auto;
+	}
 }
 
 .ext-sia-views {
@@ -55,22 +177,172 @@
 	align-items: center;
 	gap: 8px;
 
-	.components-base-control {
+	select {
 		min-width: 200px;
+		margin: 0;
 	}
 }
 
 .ext-sia-totals {
-	font-weight: 600;
+	color: #50575e;
 }
 
+/* Small toolbars above a table: a title left, controls right. */
+.ext-sia-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 12px 0 8px;
+
+	> label {
+		font-weight: 600;
+	}
+
+	select {
+		margin: 0;
+	}
+
+	.ext-sia-field {
+		margin: 0;
+	}
+}
+
+.ext-sia-toolbar__title {
+	margin: 0 auto 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------
+ * Export menu: one "Export" button opening CSV / Excel / PDF buttons.
+ * ------------------------------------------------------------------- */
+.ext-sia-export {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ext-sia-export__menu {
+	position: relative;
+
+	// ".wp-core-ui .button" sets display: inline-block; this selector is
+	// stronger so the label and the arrow sit side by side, centred.
+	.wp-core-ui & > summary.button,
+	> summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		.dashicons {
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			font-size: 16px;
+			line-height: 1;
+			vertical-align: middle;
+			transition: transform 0.15s;
+		}
+	}
+
+	&[open] > summary .dashicons {
+		transform: rotate(180deg);
+	}
+}
+
+.ext-sia-export__panel {
+	position: absolute;
+	top: calc(100% + 4px);
+	right: 0;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 260px;
+	padding: 12px;
+	background: #fff;
+	border: 1px solid $ext-sia-border;
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.ext-sia-export-links {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	+ .ext-sia-export-links {
+		padding-top: 10px;
+		border-top: 1px solid #f0f0f1;
+	}
+}
+
+.ext-sia-export__label {
+	font-weight: 600;
+	color: $ext-sia-text;
+}
+
+.ext-sia-export__buttons {
+	display: flex;
+	gap: 6px;
+}
+
+.ext-sia-export__status:empty {
+	display: none;
+}
+
+/* A report's export menu sits on its own row at the right. */
+.ext-sia-export-row {
+	display: flex;
+	justify-content: flex-end;
+	margin: 8px 0 16px;
+}
+
+/* ---------------------------------------------------------------------
+ * Stock ledger table.
+ * ------------------------------------------------------------------- */
 .ext-sia-ledger {
 	.ext-sia-col-date {
-		width: 11em;
+		width: 11%;
 	}
 
 	.ext-sia-col-product {
-		width: 18%;
+		width: 16%;
+	}
+
+	.ext-sia-col-change {
+		width: 6%;
+	}
+
+	.ext-sia-col-stock {
+		width: 7%;
+	}
+
+	.ext-sia-col-source {
+		width: 12%;
+	}
+
+	.ext-sia-col-user {
+		width: 9%;
+	}
+
+	.ext-sia-col-ref {
+		width: 9%;
+	}
+
+	.ext-sia-col-cost {
+		width: 7%;
+	}
+
+	.ext-sia-col-action {
+		width: 6.5em;
+		text-align: right;
 	}
 
 	.ext-sia-col-num {
@@ -79,8 +351,14 @@
 		white-space: nowrap;
 	}
 
-	.ext-sia-col-action {
-		width: 6em;
+	td,
+	th {
+		overflow-wrap: anywhere;
+	}
+
+	th.ext-sia-col-num,
+	th.ext-sia-col-action {
+		overflow-wrap: normal;
 	}
 
 	td.is-in {
@@ -134,18 +412,18 @@
 }
 
 .ext-sia-more {
-	margin: 16px 0;
-	text-align: center;
+	justify-content: flex-end;
+	margin: 12px 0;
 }
 
 .ext-sia-empty {
 	background: #fff;
-	border: 1px solid #c3c4c7;
+	border: 1px solid $ext-sia-border;
 	padding: 24px;
 	text-align: center;
 }
 
-.ext-sia-modal__actions {
+.ext-sia-dialog__actions {
 	display: flex;
 	justify-content: flex-end;
 	gap: 8px;
@@ -153,21 +431,17 @@
 }
 
 /* Adjustments (M6). */
-.ext-sia-intro {
-	color: #646970;
-	max-width: 760px;
-}
-
-.ext-sia-tabs .components-tab-panel__tabs {
-	margin-bottom: 16px;
-	border-bottom: 1px solid #dcdcde;
-}
-
 .ext-sia-panel-box {
 	background: #fff;
-	border: 1px solid #dcdcde;
-	padding: 16px;
+	border: 1px solid $ext-sia-border;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	padding: 16px 20px;
 	margin-bottom: 16px;
+
+	> h2:first-child,
+	> h3:first-child {
+		margin-top: 0;
+	}
 
 	> * + * {
 		margin-top: 16px;
@@ -177,7 +451,19 @@
 .ext-sia-form-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 16px;
+	gap: 12px 16px;
+	align-items: end;
+
+	.ext-sia-field {
+		margin: 0;
+
+		> input:not([type="checkbox"]):not([type="radio"]),
+		> select {
+			width: 100%;
+			max-width: 100%;
+			margin: 0;
+		}
+	}
 }
 
 .ext-sia-form-adders {
@@ -190,8 +476,37 @@
 		max-width: 520px;
 	}
 
-	> .components-button {
+	> .button {
 		margin-top: 28px;
+	}
+
+	.ext-sia-paste {
+		padding-top: 26px;
+
+		summary {
+			cursor: pointer;
+			color: #2271b1;
+		}
+	}
+}
+
+.ext-sia-adder {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	> label {
+		font-weight: 600;
+	}
+
+	> input {
+		width: 100%;
+		max-width: 520px;
+		margin: 0;
+	}
+
+	.description {
+		margin: 0;
 	}
 }
 
@@ -260,7 +575,7 @@
 .ext-sia-adjustments .ext-sia-col-actions {
 	width: 230px;
 
-	.components-button {
+	.button {
 		margin: 0 6px 4px 0;
 	}
 }
@@ -286,12 +601,6 @@
 	color: #50575e;
 }
 
-.ext-sia-pager {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin-top: 12px;
-}
 
 /* Stock counts (M7) */
 .ext-sia-count-head {
@@ -308,28 +617,27 @@
 	white-space: pre-line;
 }
 
-.ext-sia-progress {
-	height: 8px;
-	max-width: 480px;
-	background: #dcdcde;
-	border-radius: 4px;
-	overflow: hidden;
-
-	span {
-		display: block;
-		height: 100%;
-		background: var(--wp-admin-theme-color, #2271b1);
-	}
-}
-
 .ext-sia-count-actions,
 .ext-sia-review-bar,
 .ext-sia-inline-fields {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 12px;
+	align-items: center;
+	gap: 8px 12px;
 	margin: 12px 0;
+
+	> label {
+		font-weight: 600;
+	}
+
+	> label:has(input) {
+		font-weight: 400;
+	}
+
+	select,
+	input {
+		margin: 0;
+	}
 }
 
 .ext-sia-count-tools {
@@ -383,7 +691,7 @@
 		vertical-align: middle;
 	}
 
-	.components-base-control {
+	input {
 		max-width: 120px;
 	}
 }
@@ -410,14 +718,6 @@
 }
 
 /* Reports (M8) */
-.ext-sia-report-title {
-	margin-bottom: 4px;
-}
-
-.ext-sia-variance__filters {
-	flex-wrap: wrap;
-	align-items: flex-end;
-}
 
 .ext-sia-tiles {
 	display: grid;
@@ -455,13 +755,6 @@
 	}
 }
 
-.ext-sia-export-links {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin: 8px 0 16px;
-}
-
 .ext-sia-variance__cols {
 	display: grid;
 	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -482,11 +775,6 @@
 	h3 {
 		margin: 0;
 	}
-}
-
-.ext-sia-toolbar__title {
-	margin: 0;
-	align-self: center;
 }
 
 .ext-sia-variance table .num,
@@ -564,10 +852,11 @@
 
 .ext-sia-trend__bar {
 	fill: #257de0;
+}
 
-	&.is-active {
-		fill: #1b64be;
-	}
+.ext-sia-trend a:hover .ext-sia-trend__bar,
+.ext-sia-trend a:focus .ext-sia-trend__bar {
+	fill: #1b64be;
 }
 
 .ext-sia-trend__hit {
@@ -575,22 +864,6 @@
 	cursor: pointer;
 }
 
-.ext-sia-trend__tip {
-	position: absolute;
-	top: 0;
-	transform: translateX(-50%);
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	padding: 8px 10px;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-	font-size: 12px;
-	pointer-events: none;
-	white-space: nowrap;
-}
 
 .ext-sia-trend__table {
 	margin-top: 12px;
@@ -681,7 +954,6 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-left: auto;
 }
 
 .ext-sia-webhook-secret {
@@ -719,17 +991,8 @@
 }
 
 /* Exports and scheduled reports (M13) */
-.ext-sia-ledger-page .ext-sia-export-links {
-	margin: 4px 0;
-}
-
 .ext-sia-row-actions {
 	white-space: nowrap;
-}
-
-.ext-sia-schedule-form {
-	flex-wrap: wrap;
-	align-items: flex-end;
 }
 
 .ext-sia-roles {
@@ -742,4 +1005,156 @@
 		margin-bottom: 6px;
 		font-weight: 600;
 	}
+}
+
+/* Server-rendered page building blocks (BUILD-PLAN 5.21). */
+.ext-sia-tab-body {
+	margin-top: 16px;
+}
+
+.ext-sia-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 2px 0;
+}
+
+.ext-sia-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ext-sia-form-error:empty {
+	display: none;
+}
+
+.ext-sia-form-error .notice {
+	margin: 8px 0;
+}
+
+.ext-sia-link-danger,
+.ext-sia-link-danger:hover,
+.ext-sia-link-danger:focus {
+	color: #b32d2e;
+}
+
+.button.ext-sia-button-danger {
+	color: #b32d2e;
+	border-color: #b32d2e;
+
+	&:hover,
+	&:focus {
+		color: #fff;
+		background: #b32d2e;
+		border-color: #b32d2e;
+	}
+}
+
+.ext-sia-chip-remove {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 0 4px;
+	color: #50575e;
+	text-decoration: none;
+	font-size: 14px;
+	line-height: 1;
+
+	&:hover,
+	&:focus {
+		color: #b32d2e;
+	}
+}
+
+.ext-sia-preview-summary:empty {
+	display: none;
+}
+
+.ext-sia-history {
+	border-left: 4px solid #72aee6;
+}
+
+.ext-sia-page .num,
+.ext-sia-page .ext-sia-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.ext-sia-dialog {
+	width: min(560px, calc(100vw - 32px));
+	padding: 20px 24px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	h2 {
+		margin-top: 0;
+	}
+
+	form > p:not(.ext-sia-dialog__actions) {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		> label {
+			font-weight: 600;
+		}
+
+		> input:not([type="checkbox"]):not([type="radio"]),
+		> select {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+}
+
+.ext-sia-page select.ext-sia-select,
+.ext-sia-page .ext-sia-product-search {
+	min-width: 240px;
+}
+
+.ext-sia-page .select2-container {
+	min-width: 240px;
+}
+
+/* wp-admin list table navigation inside our pages: let it grow with the
+ * taller buttons of newer WordPress and keep its controls on one line. */
+.ext-sia-page .tablenav {
+	height: auto;
+	min-height: 30px;
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		padding-right: 12px;
+
+		select {
+			margin: 0;
+		}
+	}
+
+	@media (max-width: 782px) {
+		&.top .actions {
+			display: flex;
+			float: none;
+			margin-bottom: 8px;
+		}
+	}
+}
+
+/* Settings-style forms (form-table): keep searchable selects a normal width. */
+.ext-sia-page .form-table .select2-container {
+	max-width: 25em;
+}
+
+.ext-sia-form-actions {
+	margin: 16px 0 0;
 }

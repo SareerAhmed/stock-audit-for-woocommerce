@@ -48,7 +48,7 @@ test( '3. full count with scanning', async ( { page, api } ) => {
 		// Progress is shown on the count page.
 		await openAdmin( page, 'counts', { count: count.id } );
 		await expect( page.getByText( title ) ).toBeVisible();
-		await expect( page.locator( '.ext-sia-app' ) ).toContainText(
+		await expect( page.locator( '.ext-sia-page' ) ).toContainText(
 			/\d+\s*\/\s*\d+|%/
 		);
 	} finally {

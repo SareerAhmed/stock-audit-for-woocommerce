@@ -1,7 +1,8 @@
 /**
- * The count screen on a phone (390x844): fits the screen without sideways
- * scrolling, the scan box and counting modes are on screen, the wp-admin
- * chrome is hidden, and scanning and typing a quantity work (SPEC 7.3).
+ * The count page on a phone (390x844): a normal wp-admin page (admin bar
+ * and menu toggle kept), fits the screen without sideways scrolling, the
+ * scan box and counting modes are on screen, and scanning and typing a
+ * quantity work (SPEC 7.3).
  *
  */
 
@@ -35,8 +36,14 @@ test( 'count screen at 390x844', async ( { page, api } ) => {
 		await expect(
 			page.getByRole( 'radio', { name: 'Quantity: type how many' } )
 		).toBeInViewport();
-		await expect( page.locator( '#adminmenumain' ) ).toBeHidden();
-		await expect( page.locator( '#wpadminbar' ) ).toBeHidden();
+		// A normal admin page: the admin bar and its menu toggle stay.
+		await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
+		await expect(
+			page.locator( '#wp-admin-bar-menu-toggle' )
+		).toBeVisible();
+		await expect(
+			page.getByRole( 'heading', { level: 1, name: count.title } )
+		).toBeVisible();
 
 		const sideways = await page.evaluate(
 			() =>

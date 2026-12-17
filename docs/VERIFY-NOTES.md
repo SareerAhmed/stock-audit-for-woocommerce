@@ -143,3 +143,9 @@ Checked against the plugins' own code on this machine (read only).
 
 **Not on this machine (waiting for the user):** Product Bundles (code uses `wc_pb_get_bundled_order_item_container()` only if it exists — not yet checked) and the FmeAddons Barcode & QR Code plugin.
 
+## 5.21 — admin pages without React (2026-12-17)
+
+| Item | Finding | Source | Decision |
+|---|---|---|---|
+| Enhanced selects on our admin pages | WooCommerce registers the script handle `selectWoo` (also a dependency of `wc-enhanced-select`) and the style handle `woocommerce_admin_styles` (`assets/css/admin.css`, which styles `.select2`) for its admin screens. | `includes/admin/class-wc-admin-assets.php` lines 102, 336 (WooCommerce 11.3.2) | `Plugin::onAdminEnqueueScripts()` enqueues both on the plugin's pages; `behaviors.js` turns `select.ext-sia-select` and the product search into selectWoo boxes when it is loaded. |
+

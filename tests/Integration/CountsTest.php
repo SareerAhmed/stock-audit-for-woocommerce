@@ -1060,6 +1060,88 @@ class CountsTest extends TestCase {
 		$this->assertSame( 'https://example.invalid/', CountScreenController::loginRedirect( 'https://example.invalid/', 'https://example.invalid/', $counter ), 'A front-end destination is kept.' );
 	}
 
+	/**
+	 * The count page is a normal admin page: it lists the counts a
+	 * counter may work on, shows a picked count's lines, and keeps the
+	 * admin menu (no body class that hides it).
+	 *
+	 * @return void
+	 */
+	public function test_count_page_lists_counts_and_shows_lines() {
+		$a       = $this->product( 4, 'SIA-CNT-PAGE-A' );
+		$b       = $this->product( 6, 'SIA-CNT-PAGE-B' );
+		$count   = $this->makeCount( array( $a, $b ), true, array( 'title' => 'Page test count' ) );
+		$counter = $this->user( 'ext_sia_stock_counter' );
+		wp_set_current_user( $counter );
+
+		$this->assertFalse( method_exists( CountScreenController::class, 'bodyClass' ), 'No body class turns the page into a bare full-screen app.' );
+		$this->assertStringNotContainsString( 'adminmenu', (string) file_get_contents( EXT_SIA_PLUGIN_DIR . 'view/adminhtml/web/src/count/count.scss' ), 'The page styles leave the admin menu alone.' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local source file.
+
+		$html = $this->countPage( 0 );
+		$this->assertStringContainsString( 'class="wrap ext-sia-count"', $html );
+		$this->assertStringContainsString( 'wp-heading-inline', $html );
+		$this->assertStringContainsString( 'Page test count', $html );
+		$this->assertStringContainsString( '0 of 2 counted', $html );
+		$this->assertStringContainsString( esc_url( CountScreenController::url( $count->id ) ), $html );
+		$this->assertStringNotContainsString( 'Manage counts', $html, 'Counters get no link to the manager screens.' );
+
+		$this->scanOk( $count->id, array( 'code' => 'SIA-CNT-PAGE-A' ) );
+		$html = $this->countPage( $count->id );
+		$this->assertStringContainsString( 'data-count="' . (int) $count->id . '"', $html );
+		$this->assertStringContainsString( 'SIA-CNT-PAGE-A', $html );
+		$this->assertStringContainsString( 'SIA-CNT-PAGE-B', $html );
+		$this->assertStringContainsString( '1 of 2 left', $html );
+		$this->assertStringContainsString( 'id="ext-sia-code"', $html );
+		$this->assertStringContainsString( 'Finish counting', $html );
+		$this->assertSame( (int) $count->id, CountScreenController::bootData()['countId'] );
+
+		wp_set_current_user( $this->adminId() );
+		$this->assertStringContainsString( 'Manage counts', $this->countPage( 0 ) );
+	}
+
+	/**
+	 * A blind count's page carries no stock figures, and a count the user
+	 * may not see (or a bad id) falls back to the list with a notice.
+	 *
+	 * @return void
+	 */
+	public function test_count_page_blind_and_hidden_counts() {
+		$a       = $this->product( 41, 'SIA-CNT-PAGE-BLIND' );
+		$blind   = $this->makeCount( array( $a ), true, array( 'blind' => true ) );
+		$counter = $this->user( 'ext_sia_stock_counter' );
+		wp_set_current_user( $counter );
+
+		$html = $this->countPage( $blind->id );
+		$this->assertStringContainsString( 'SIA-CNT-PAGE-BLIND', $html );
+		$this->assertStringNotContainsString( 'stock_quantity', $html );
+		$this->assertDoesNotMatchRegularExpression( '/(?<![\w.:#-])41(?![\w.:%])/', $html, 'The page leaks the stock figure.' );
+
+		// Approvers see the same counter view of a blind count here.
+		wp_set_current_user( $this->adminId() );
+		$this->assertDoesNotMatchRegularExpression( '/(?<![\w.:#-])41(?![\w.:%])/', $this->countPage( $blind->id ) );
+		$request = new \WP_REST_Request( 'GET', '/ext-sia/v1/counts/' . $blind->id . '/lines' );
+		$request->set_query_params( array( 'view' => 'counter' ) );
+		$json = wp_json_encode( rest_do_request( $request )->get_data() );
+		$this->assertStringNotContainsString( 'expected_at_count', $json );
+		$this->assertStringNotContainsString( 'stock_quantity', $json );
+
+		// Assigned to someone else: a counter can't open it.
+		$other = $this->makeCount( array( $a ), true );
+		$this->assertNotWPError( CountSession::assign( $other->id, $this->adminId(), array() ) );
+		wp_set_current_user( $counter );
+		$this->assertWPError( CountSession::visibleTo( $other->id, $counter ) );
+		$this->assertWPError( CountSession::visibleTo( $blind->id, 0 ) );
+		$this->assertNotWPError( CountSession::visibleTo( $blind->id, $counter ) );
+		$this->assertNotWPError( CountSession::visibleTo( $other->id, $this->adminId() ) );
+
+		foreach ( array( $other->id, 999999999 ) as $id ) {
+			$html = $this->countPage( $id );
+			$this->assertStringContainsString( 'notice-error', $html, 'Count ' . $id );
+			$this->assertStringNotContainsString( 'id="ext-sia-code"', $html, 'Count ' . $id );
+			$this->assertSame( 0, CountScreenController::bootData()['countId'] );
+		}
+	}
+
 	/*
 	 * ------------------------------------------------------------------
 	 * Module 8: variance report.
@@ -1628,6 +1710,21 @@ class CountsTest extends TestCase {
 		}
 		$this->users[] = $id;
 		return $id;
+	}
+
+	/**
+	 * The count page as a user sees it.
+	 *
+	 * @param int $count_id Count id in the address, 0 for none.
+	 * @return string
+	 */
+	private function countPage( $count_id ) {
+		$_GET['count'] = (string) (int) $count_id;
+		CountScreenController::reset();
+		ob_start();
+		CountScreenController::render();
+		$html = (string) ob_get_clean();
+		return $html;
 	}
 
 	/**

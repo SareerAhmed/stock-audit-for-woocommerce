@@ -1,0 +1,161 @@
+<?php
+/**
+ * Server-rendered admin pages (BUILD-PLAN 5.21)
+ *
+ * @package EXT_SIA\Tests\Integration
+ */
+
+namespace EXT_SIA\Tests\Integration;
+
+use EXT_SIA\Controllers\BackendController;
+use Yoast\PHPUnitPolyfills\TestCases\TestCase;
+
+/**
+ * Class AdminPagesTest
+ *
+ * Every plugin admin page, and every tab of the tabbed ones, renders as a
+ * plain WordPress admin page: a .wrap with its heading and content, no
+ * React mount point and no PHP notices.
+ *
+ * @package EXT_SIA\Tests\Integration
+ */
+class AdminPagesTest extends TestCase {
+
+	/**
+	 * User before the test.
+	 *
+	 * @var int
+	 */
+	private $user = 0;
+
+	/**
+	 * Runs as an administrator.
+	 *
+	 * @return void
+	 */
+	protected function set_up() {
+		parent::set_up();
+		$this->user = get_current_user_id();
+		$ids        = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		wp_set_current_user( (int) $ids[0] );
+	}
+
+	/**
+	 * Restores the user and the query string.
+	 *
+	 * @return void
+	 */
+	protected function tear_down() {
+		$_GET = array();
+		wp_set_current_user( $this->user );
+		parent::tear_down();
+	}
+
+	/**
+	 * Every registered page has a server-rendered page class.
+	 *
+	 * @return void
+	 */
+	public function test_every_page_has_a_page_class() {
+		foreach ( BackendController::pages() as $slug => $page ) {
+			$this->assertNotSame( '', BackendController::pageClass( $page['page'] ), $slug );
+		}
+	}
+
+	/**
+	 * Pages and tabs render their WordPress admin markup.
+	 *
+	 * @dataProvider pageProvider
+	 *
+	 * @param array<string, string> $query  Query string.
+	 * @param string[]              $expect Text the page shows.
+	 * @return void
+	 */
+	public function test_page_renders( array $query, array $expect ) {
+		$html = $this->render( $query );
+		$this->assertStringContainsString( 'class="wrap ext-sia-page', $html );
+		$this->assertStringNotContainsString( 'ext-sia-admin-root', $html );
+		$this->assertStringNotContainsString( 'Warning:', $html );
+		$this->assertStringNotContainsString( 'Notice:', $html );
+		foreach ( $expect as $text ) {
+			$this->assertStringContainsString( $text, $html );
+		}
+	}
+
+	/**
+	 * Pages and tabs to render.
+	 *
+	 * @return array<string, array<int, mixed>>
+	 */
+	public static function pageProvider() {
+		return array(
+			'ledger'              => array( array( 'page' => 'ext-sia-ledger' ), array( 'Stock Ledger' ) ),
+			'adjustments'         => array( array( 'page' => 'ext-sia-adjustments' ), array( 'Stock Adjustments', 'nav-tab-wrapper' ) ),
+			'adjustments receive' => array(
+				array(
+					'page' => 'ext-sia-adjustments',
+					'tab'  => 'receive',
+				),
+				array( 'Stock Adjustments' ),
+			),
+			'adjustments history' => array(
+				array(
+					'page' => 'ext-sia-adjustments',
+					'tab'  => 'history',
+				),
+				array( 'Stock Adjustments' ),
+			),
+			'counts'              => array( array( 'page' => 'ext-sia-counts' ), array( 'Stock Counts' ) ),
+			'reports variance'    => array( array( 'page' => 'ext-sia-reports' ), array( 'Stock Reports', 'nav-tab-wrapper' ) ),
+			'reports period'      => array(
+				array(
+					'page' => 'ext-sia-reports',
+					'tab'  => 'period',
+				),
+				array( 'Opening + movements = closing' ),
+			),
+			'reports valuation'   => array(
+				array(
+					'page' => 'ext-sia-reports',
+					'tab'  => 'valuation',
+				),
+				array( 'Stock at the end of' ),
+			),
+			'reports shrinkage'   => array(
+				array(
+					'page' => 'ext-sia-reports',
+					'tab'  => 'shrinkage',
+				),
+				array( 'ext-sia-tiles' ),
+			),
+			'anomalies'           => array( array( 'page' => 'ext-sia-anomalies' ), array( 'Stock Anomalies', 'subsubsub' ) ),
+			'anomalies all'       => array(
+				array(
+					'page'   => 'ext-sia-anomalies',
+					'status' => 'all',
+				),
+				array( 'Stock Anomalies' ),
+			),
+			'tools'               => array( array( 'page' => 'ext-sia-tools' ), array( 'Rebuild past history', 'Scheduled reports', 'Your exports' ) ),
+		);
+	}
+
+	/**
+	 * Renders a page.
+	 *
+	 * @param array<string, string> $query Query string.
+	 * @return string HTML.
+	 */
+	private function render( array $query ) {
+		$_GET = $query;
+		ob_start();
+		BackendController::renderPage();
+		return (string) ob_get_clean();
+	}
+}

@@ -1,28 +1,20 @@
 /**
- * Stock Audit admin app: mounts the React page named by the root element.
+ * Stock Audit admin pages. The pages are rendered on the server with
+ * WordPress admin markup; this adds what plain HTML cannot do: forms that
+ * call the REST API, dialogs, enhanced selects, export progress and the
+ * few page-specific helpers.
  */
-import { createRoot } from '@wordpress/element';
-import LedgerPage from './pages/LedgerPage';
-import AdjustmentsPage from './pages/AdjustmentsPage';
-import CountsPage from './pages/CountsPage';
-import ReportsPage from './pages/ReportsPage';
-import AnomaliesPage from './pages/AnomaliesPage';
-import ToolsPage from './pages/ToolsPage';
+import start from './behaviors';
+import adjustForms from './adjust';
+import transferForm from './transfer';
+import countForm from './count-form';
+import countDetail from './count-detail';
+import anomalies from './anomalies';
 import './admin.scss';
 
-const PAGES = {
-	ledger: LedgerPage,
-	adjustments: AdjustmentsPage,
-	counts: CountsPage,
-	reports: ReportsPage,
-	anomalies: AnomaliesPage,
-	tools: ToolsPage,
-};
-
-const root = document.getElementById( 'ext-sia-admin-root' );
-if ( root ) {
-	const Page = PAGES[ root.dataset.page ];
-	if ( Page ) {
-		createRoot( root ).render( <Page /> );
-	}
-}
+start();
+adjustForms();
+transferForm();
+countForm();
+countDetail();
+anomalies();

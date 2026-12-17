@@ -523,6 +523,32 @@ class CountSession {
 	}
 
 	/**
+	 * A count a user may see: approvers see every count; counters see the
+	 * counts they created and the counts they may work on (see query()).
+	 * Used by the REST API and the count screen.
+	 *
+	 * @param int $id      Count id.
+	 * @param int $user_id User.
+	 * @return object|\WP_Error
+	 */
+	public static function visibleTo( $id, $user_id ) {
+		$row = self::find( $id );
+		if ( ! $row || ! $user_id ) {
+			return self::notFound();
+		}
+		if ( user_can( (int) $user_id, \EXT_SIA\Core\Capabilities::APPROVE ) ) {
+			return $row;
+		}
+		$found = self::query(
+			array(
+				'id'       => (int) $row->id,
+				'for_user' => (int) $user_id,
+			)
+		);
+		return $found['total'] ? $row : self::notFound();
+	}
+
+	/**
 	 * One line.
 	 *
 	 * @param int $line_id Line id.
