@@ -252,3 +252,7 @@
   - Real code fixes found by PHPStan: WP_Error cast in DemoSeeder, order-item type checks, email class checks before trigger(), `array_filter( 'strlen' )`, int casts, explicit PDF footer font. 16 inline `@phpstan-ignore` and all 453 `phpcs:ignore` / 6 `eslint-disable` carry their reason.
   - Prefix in the request was `sia_` / `SIA`; kept `ext_sia_` / `EXT_SIA` (changed earlier today).
   - Tests: 139, 0 failures, 6 skipped because Multi Locations and WooCommerce Subscriptions were found inactive on the dev site (they were active before). Reactivate them to run those 6.
+- 2026-12-17 — **Count screen opened with no count.**
+  - Stock count (`admin.php?page=ext-sia-count`) showed "Invalid parameter(s): id" and Back. `wp_localize_script` stringifies `countId` 0 to `"0"`. That string is truthy, so the screen requested `/ext-sia/v1/counts/0`, which the id argument (minimum 1) rejects.
+  - Boot data now includes `countId` only when it is a positive id, so the bundle already on the site shows the list of counts. The screen also ignores a non-positive id after the next `npm run build`.
+  - Test: `test_count_screen_boot_omits_a_missing_count`. Not checked in a browser on this machine (no WordPress install here).

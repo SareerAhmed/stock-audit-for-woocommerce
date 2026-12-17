@@ -1057,6 +1057,30 @@ class CountsTest extends TestCase {
 		$this->assertSame( 'https://example.invalid/', CountScreenController::loginRedirect( 'https://example.invalid/', 'https://example.invalid/', $counter ), 'A front-end destination is kept.' );
 	}
 
+	/**
+	 * No count in the URL must not boot the screen with id 0.
+	 *
+	 * WordPress's wp_localize_script stringifies 0 to "0", and the screen
+	 * then requests a count the API rejects as "Invalid parameter(s): id".
+	 *
+	 * @return void
+	 */
+	public function test_count_screen_boot_omits_a_missing_count() {
+		wp_set_current_user( $this->adminId() );
+		try {
+			unset( $_GET['count'] );
+			$this->assertArrayNotHasKey( 'countId', CountScreenController::bootData() );
+
+			$_GET['count'] = '0';
+			$this->assertArrayNotHasKey( 'countId', CountScreenController::bootData() );
+
+			$_GET['count'] = '15';
+			$this->assertSame( 15, CountScreenController::bootData()['countId'] );
+		} finally {
+			unset( $_GET['count'] );
+		}
+	}
+
 	/*
 	 * ------------------------------------------------------------------
 	 * Module 8: variance report.
