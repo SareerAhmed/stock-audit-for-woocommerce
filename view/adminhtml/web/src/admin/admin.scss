@@ -227,6 +227,9 @@ $ext-sia-muted: #646970;
 .ext-sia-export__menu {
 	position: relative;
 
+	// ".wp-core-ui .button" sets display: inline-block; this selector is
+	// stronger so the label and the arrow sit side by side, centred.
+	.wp-core-ui & > summary.button,
 	> summary {
 		display: inline-flex;
 		align-items: center;
@@ -240,7 +243,10 @@ $ext-sia-muted: #646970;
 		.dashicons {
 			width: 16px;
 			height: 16px;
+			margin: 0;
 			font-size: 16px;
+			line-height: 1;
+			vertical-align: middle;
 			transition: transform 0.15s;
 		}
 	}
