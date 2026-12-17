@@ -12,8 +12,8 @@ const { openAdmin } = require( '../utils/ui' );
 test( '8. period report export', async ( { page, api, request } ) => {
 	await createProduct( api, { stock: 4 } );
 	await openAdmin( page, 'reports', { tab: 'period' } );
-	await expect( page.locator( '.ext-sia-app' ) ).toContainText( 'Opening' );
-	await expect( page.locator( '.ext-sia-app' ) ).toContainText( 'Closing' );
+	await expect( page.locator( '.ext-sia-page' ) ).toContainText( 'Opening' );
+	await expect( page.locator( '.ext-sia-page' ) ).toContainText( 'Closing' );
 
 	const magic = { CSV: null, Excel: 'PK', PDF: '%PDF' };
 	for ( const label of Object.keys( magic ) ) {

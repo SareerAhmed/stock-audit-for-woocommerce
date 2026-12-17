@@ -206,6 +206,9 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 			$page      = \EXT_SIA\Controllers\BackendController::currentPage();
 			$appHandle = $assetManager->createScriptFromBuild( 'admin-app', 'admin' );
 			$assetManager->setLocalizedData( 'admin', \EXT_SIA\Controllers\BackendController::bootData( $page['page'] ) );
+			// WooCommerce's own enhanced selects (selectWoo) and admin styles, as on its screens (VERIFY-NOTES).
+			wp_enqueue_script( 'selectWoo' );
+			wp_enqueue_style( 'woocommerce_admin_styles' );
 		}
 		if ( 'count' === $context ) {
 			$appHandle = $assetManager->createScriptFromBuild( 'count', 'count' );

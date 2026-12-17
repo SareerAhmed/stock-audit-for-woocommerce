@@ -8,7 +8,6 @@
 namespace EXT_SIA\Controllers;
 
 use EXT_SIA\Core\Capabilities;
-use EXT_SIA\Core\View;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class BackendController {
 
 	/**
-	 * Admin page slug => array( title, menu title, capability, React page ).
+	 * Admin page slug => array( title, menu title, capability, page key ).
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -116,7 +115,7 @@ class BackendController {
 	}
 
 	/**
-	 * Renders a page's React mount point.
+	 * Renders the current plugin page.
 	 *
 	 * @return void
 	 */
@@ -125,31 +124,41 @@ class BackendController {
 		if ( ! $page || ! current_user_can( $page['capability'] ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'stock-audit-for-woocommerce' ) );
 		}
-		View::adminEcho(
-			'app.root',
-			array(
-				'page'  => $page['page'],
-				'title' => $page['title'],
-				'built' => file_exists( EXT_SIA_PLUGIN_DIR . 'view/adminhtml/web/build/admin-app.js' ),
-			)
-		);
+		$class = self::pageClass( $page['page'] );
+		if ( '' === $class ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'stock-audit-for-woocommerce' ) );
+		}
+		call_user_func( array( $class, 'render' ) );
 	}
 
 	/**
-	 * Boot data for the React app (`window.EXT_SIA_admin`).
+	 * Server-rendered page class of a page (BUILD-PLAN 5.21).
 	 *
-	 * @param string $page React page.
+	 * @param string $page Page key.
+	 * @return string Class name, or empty.
+	 */
+	public static function pageClass( $page ) {
+		$classes = array(
+			'ledger'      => Admin\LedgerPage::class,
+			'adjustments' => Admin\AdjustmentsPage::class,
+			'counts'      => Admin\CountsPage::class,
+			'reports'     => Admin\ReportsPage::class,
+			'anomalies'   => Admin\AnomaliesPage::class,
+			'tools'       => Admin\ToolsPage::class,
+		);
+		return isset( $classes[ $page ] ) ? $classes[ $page ] : '';
+	}
+
+	/**
+	 * Store settings for the admin scripts' number, money and date
+	 * formatting (`window.EXT_SIA_admin`).
+	 *
+	 * @param string $page Page key.
 	 * @return array<string, mixed>
 	 */
 	public static function bootData( $page ) {
-		$caps = array();
-		foreach ( Capabilities::all() as $cap ) {
-			$caps[ $cap ] = current_user_can( $cap );
-		}
 		return array(
 			'page'     => $page,
-			'adminUrl' => admin_url(),
-			'caps'     => $caps,
 			'currency' => array(
 				'symbol'    => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 				'position'  => get_option( 'woocommerce_currency_pos', 'left' ),
@@ -158,11 +167,7 @@ class BackendController {
 				'thousands' => wc_get_price_thousand_separator(),
 			),
 			'timezone' => wp_timezone_string(),
-			// Label sheet layouts (key => name) for the label print buttons.
-			'labels'   => \EXT_SIA\Services\Labels\LabelSheet::layoutOptions(),
 			'locale'   => str_replace( '_', '-', determine_locale() ),
-			// Role names for scheduled report recipients (Tools page only).
-			'roles'    => 'tools' === $page ? array_map( 'translate_user_role', wp_list_pluck( wp_roles()->roles, 'name' ) ) : array(),
 		);
 	}
 }

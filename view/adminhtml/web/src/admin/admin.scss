@@ -1,6 +1,7 @@
-// Stock Audit admin app. Colours follow wp-admin so the screens look native.
+// Stock Audit admin pages (server-rendered PHP, BUILD-PLAN 5.21).
+// Colours follow wp-admin so the screens look native.
 
-.ext-sia-app {
+.ext-sia-page {
 	.ext-sia-intro {
 		color: #50575e;
 		max-width: 60em;
@@ -55,7 +56,7 @@
 	align-items: center;
 	gap: 8px;
 
-	.components-base-control {
+	select {
 		min-width: 200px;
 	}
 }
@@ -145,7 +146,7 @@
 	text-align: center;
 }
 
-.ext-sia-modal__actions {
+.ext-sia-dialog__actions {
 	display: flex;
 	justify-content: flex-end;
 	gap: 8px;
@@ -158,10 +159,6 @@
 	max-width: 760px;
 }
 
-.ext-sia-tabs .components-tab-panel__tabs {
-	margin-bottom: 16px;
-	border-bottom: 1px solid #dcdcde;
-}
 
 .ext-sia-panel-box {
 	background: #fff;
@@ -190,7 +187,7 @@
 		max-width: 520px;
 	}
 
-	> .components-button {
+	> .button {
 		margin-top: 28px;
 	}
 }
@@ -260,7 +257,7 @@
 .ext-sia-adjustments .ext-sia-col-actions {
 	width: 230px;
 
-	.components-button {
+	.button {
 		margin: 0 6px 4px 0;
 	}
 }
@@ -286,12 +283,6 @@
 	color: #50575e;
 }
 
-.ext-sia-pager {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin-top: 12px;
-}
 
 /* Stock counts (M7) */
 .ext-sia-count-head {
@@ -306,20 +297,6 @@
 
 .ext-sia-count-note {
 	white-space: pre-line;
-}
-
-.ext-sia-progress {
-	height: 8px;
-	max-width: 480px;
-	background: #dcdcde;
-	border-radius: 4px;
-	overflow: hidden;
-
-	span {
-		display: block;
-		height: 100%;
-		background: var(--wp-admin-theme-color, #2271b1);
-	}
 }
 
 .ext-sia-count-actions,
@@ -383,7 +360,7 @@
 		vertical-align: middle;
 	}
 
-	.components-base-control {
+	input {
 		max-width: 120px;
 	}
 }
@@ -410,9 +387,6 @@
 }
 
 /* Reports (M8) */
-.ext-sia-report-title {
-	margin-bottom: 4px;
-}
 
 .ext-sia-variance__filters {
 	flex-wrap: wrap;
@@ -564,10 +538,11 @@
 
 .ext-sia-trend__bar {
 	fill: #257de0;
+}
 
-	&.is-active {
-		fill: #1b64be;
-	}
+.ext-sia-trend a:hover .ext-sia-trend__bar,
+.ext-sia-trend a:focus .ext-sia-trend__bar {
+	fill: #1b64be;
 }
 
 .ext-sia-trend__hit {
@@ -575,22 +550,6 @@
 	cursor: pointer;
 }
 
-.ext-sia-trend__tip {
-	position: absolute;
-	top: 0;
-	transform: translateX(-50%);
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	padding: 8px 10px;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-	font-size: 12px;
-	pointer-events: none;
-	white-space: nowrap;
-}
 
 .ext-sia-trend__table {
 	margin-top: 12px;
@@ -742,4 +701,150 @@
 		margin-bottom: 6px;
 		font-weight: 600;
 	}
+}
+
+/* Server-rendered page building blocks (BUILD-PLAN 5.21). */
+.ext-sia-tab-body {
+	margin-top: 16px;
+}
+
+.ext-sia-page .ext-sia-toolbar {
+	align-items: flex-end;
+	justify-content: flex-start;
+}
+
+.ext-sia-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 0 12px;
+
+	> label {
+		font-weight: 600;
+	}
+
+	.description {
+		font-size: 12px;
+	}
+
+	&--inline {
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&--check {
+		flex-direction: row;
+		align-items: center;
+		gap: 6px;
+
+		> label {
+			font-weight: 400;
+		}
+	}
+
+	&--buttons {
+		flex-direction: row;
+		align-items: center;
+		gap: 12px;
+	}
+}
+
+.ext-sia-toolbar .ext-sia-field {
+	margin: 0;
+}
+
+.ext-sia-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 2px 0;
+}
+
+.ext-sia-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ext-sia-form-error:empty {
+	display: none;
+}
+
+.ext-sia-form-error .notice {
+	margin: 8px 0;
+}
+
+.ext-sia-link-danger,
+.ext-sia-link-danger:hover,
+.ext-sia-link-danger:focus {
+	color: #b32d2e;
+}
+
+.button.ext-sia-button-danger {
+	color: #b32d2e;
+	border-color: #b32d2e;
+
+	&:hover,
+	&:focus {
+		color: #fff;
+		background: #b32d2e;
+		border-color: #b32d2e;
+	}
+}
+
+.ext-sia-chip-remove {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 0 4px;
+	color: #50575e;
+	text-decoration: none;
+	font-size: 14px;
+	line-height: 1;
+
+	&:hover,
+	&:focus {
+		color: #b32d2e;
+	}
+}
+
+.ext-sia-preview-summary:empty {
+	display: none;
+}
+
+.ext-sia-history {
+	border-left: 4px solid #72aee6;
+}
+
+.ext-sia-page .num,
+.ext-sia-page .ext-sia-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.ext-sia-dialog {
+	width: min(560px, calc(100vw - 32px));
+	padding: 20px 24px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.35);
+	}
+
+	h2 {
+		margin-top: 0;
+	}
+}
+
+.ext-sia-page select.ext-sia-select,
+.ext-sia-page .ext-sia-product-search {
+	min-width: 240px;
+}
+
+.ext-sia-page .select2-container {
+	min-width: 240px;
 }
