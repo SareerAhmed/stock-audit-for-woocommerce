@@ -156,16 +156,22 @@ class CountScreenController {
 	 * @return array<string, mixed>
 	 */
 	public static function bootData() {
-		$user = wp_get_current_user();
-		return array(
+		$user     = wp_get_current_user();
+		$count_id = isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which count to show; the REST API checks access.
+		$data     = array(
 			'userId'    => (int) $user->ID,
 			'userName'  => (string) $user->display_name,
-			'countId'   => isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which count to show; the REST API checks access.
 			'canManage' => current_user_can( Capabilities::APPROVE ),
 			'adminUrl'  => admin_url(),
 			'countsUrl' => admin_url( 'admin.php?page=ext-sia-counts' ),
 			'logoutUrl' => wp_logout_url( admin_url( 'admin.php?page=' . self::SLUG ) ),
 			'countOnly' => self::countOnly( $user ),
 		);
+		// Omit 0. wp_localize_script would turn it into the string "0",
+		// which the count screen treats as a real id (see the screen bundle).
+		if ( $count_id > 0 ) {
+			$data['countId'] = $count_id;
+		}
+		return $data;
 	}
 }

@@ -9,7 +9,11 @@ import './count.scss';
 const boot = window.EXT_SIA_count || {};
 
 function App() {
-	const [ id, setId ] = useState( boot.countId || 0 );
+	// wp_localize_script stringifies numbers, so a missing count arrives as
+	// the string "0". That string is truthy, and the screen then requests
+	// /counts/0, which WordPress rejects as "Invalid parameter(s): id".
+	const countId = Number( boot.countId );
+	const [ id, setId ] = useState( countId > 0 ? countId : 0 );
 
 	const go = ( next ) => {
 		const url = new URL( window.location.href );
