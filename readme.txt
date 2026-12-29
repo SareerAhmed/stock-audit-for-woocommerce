@@ -18,7 +18,7 @@ Count your stock, see what went missing and what it cost, and know the reason fo
 
 **Stock counts on a phone.** Full, partial, cycle and blind counts in the browser with the phone camera, a USB or Bluetooth scanner, or a printed sheet. Several people can count at once. Differences go to recount and approval, and an applied count can be undone.
 
-**A reason for every change.** Manual changes, bulk adjustments and goods received ask for a reason from your own list (damaged, theft, lost, count correction and more). Large changes can wait for approval. Every adjustment can be undone.
+**A reason for every change.** Manual changes, bulk adjustments and goods received ask for a reason from your own list (damaged, theft, lost, count correction and more). Large changes made by staff who may not approve wait for an approver; administrators and shop managers can approve, so their own changes apply at once. Every adjustment can be undone.
 
 **Shrinkage and variance in money.** The value of missing stock at cost and retail by reason, product, category, location and staff member, the shrinkage rate against sales, count accuracy, and the products that are often wrong. Every figure opens the ledger lines behind it.
 
@@ -77,6 +77,10 @@ No. History is kept unless you tick "Remove all data on uninstall" under WooComm
 = Does it call outside servers? =
 
 No. Slack and webhook alerts go only to the URLs you enter.
+
+= Why did my large adjustment not wait for approval? =
+
+The approval thresholds hold adjustments made by people who may not approve. Administrators and shop managers have the "approve" permission, so their own adjustments apply at once. To make a staff member's large changes wait, give them a role with "adjust stock" but without "approve" (for example with a role editor plugin).
 
 == Changelog ==
 

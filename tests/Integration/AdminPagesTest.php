@@ -83,6 +83,9 @@ class AdminPagesTest extends TestCase {
 		$this->assertStringNotContainsString( 'ext-sia-admin-root', $html );
 		$this->assertStringNotContainsString( 'Warning:', $html );
 		$this->assertStringNotContainsString( 'Notice:', $html );
+		// An element id becomes a global (window.exports); these names make
+		// core's UMD scripts (hoverintent-js for the admin bar) fail.
+		$this->assertDoesNotMatchRegularExpression( '/\\sid="(exports|module|define|require)"/', $html );
 		foreach ( $expect as $text ) {
 			$this->assertStringContainsString( $text, $html );
 		}
@@ -142,7 +145,8 @@ class AdminPagesTest extends TestCase {
 				),
 				array( 'Stock Anomalies' ),
 			),
-			'tools'               => array( array( 'page' => 'ext-sia-tools' ), array( 'Rebuild past history', 'Scheduled reports', 'Your exports' ) ),
+			// id="ext-sia-exports": a bare id="exports" became window.exports and broke core's hoverintent-js (admin bar menus).
+			'tools'               => array( array( 'page' => 'ext-sia-tools' ), array( 'Rebuild past history', 'Scheduled reports', 'Your exports', 'id="ext-sia-exports"' ) ),
 		);
 	}
 

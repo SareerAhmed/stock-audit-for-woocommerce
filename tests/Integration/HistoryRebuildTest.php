@@ -9,6 +9,8 @@ namespace EXT_SIA\Tests\Integration;
 
 use EXT_SIA\Controllers\StockCaptureController;
 use EXT_SIA\Etc\Configs;
+use EXT_SIA\Services\Anomalies\DirectDbCheck;
+use EXT_SIA\Models\Anomalies;
 use EXT_SIA\Models\Ledger;
 use EXT_SIA\Models\PriceHistory;
 use EXT_SIA\Services\History\HistoryRebuilder;
@@ -268,6 +270,56 @@ class HistoryRebuildTest extends TestCase {
 		$this->assertCount( 7, $lines, 'The later note is not rebuilt.' );
 		$this->assertEquals( 30, (float) end( $lines )->qty_after, 'Anchored on the live line\'s stock before.' );
 		$this->assertEquals( 35, (float) $lines[0]->qty_after );
+	}
+
+	/**
+	 * A sale made while the plugin was off (after the live ledger started)
+	 * is written from the order's note by the direct database check, as a
+	 * rebuilt line of that order; only the rest of the difference is an
+	 * unknown change. Running the check or a rebuild again adds nothing and
+	 * keeps that line.
+	 *
+	 * @return void
+	 */
+	public function test_sale_while_plugin_was_off() {
+		global $wpdb;
+		$p    = $this->product( 'SIA gap P', 7 );
+		$base = gmdate( 'Y-m-d H:i:s', time() - 2 * HOUR_IN_SECONDS );
+		$wpdb->insert( // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
+			Ledger::tableName(),
+			array(
+				'product_id' => $p,
+				'parent_id'  => 0,
+				'type'       => 'manual',
+				'source'     => 'test',
+				'qty_before' => 0,
+				'qty_change' => 10,
+				'qty_after'  => 10,
+				'user_id'    => 0,
+				'is_rebuilt' => 0,
+				'created_at' => $base,
+			)
+		);
+		// Plugin off: the order took 2 (WooCommerce's note), and 1 more went by raw SQL. Stock is 7.
+		$order = $this->order( $p, 2, gmdate( 'Y-m-d H:i:s', time() - HOUR_IN_SECONDS ) );
+		$this->note( $order, 'Stock levels reduced: SIA gap P (10&rarr;8)', gmdate( 'Y-m-d H:i:s', time() - HOUR_IN_SECONDS ) );
+
+		$this->assertSame( 1, DirectDbCheck::run(), 'Only the raw SQL change is unknown.' );
+		$lines = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . Ledger::tableName() . ' WHERE product_id = %d AND created_at > %s ORDER BY created_at, id', $p, $base ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
+		$this->assertCount( 2, $lines );
+		$this->assertSame( 'sale', $lines[0]->type );
+		$this->assertSame( HistoryRebuilder::SOURCE_GAP, $lines[0]->source );
+		$this->assertSame( '1', (string) $lines[0]->is_rebuilt );
+		$this->assertSame( $order->get_id(), (int) $lines[0]->order_id );
+		$this->assertEquals( array( 10, -2, 8 ), array( (float) $lines[0]->qty_before, (float) $lines[0]->qty_change, (float) $lines[0]->qty_after ) );
+		$this->assertSame( 'direct_db', $lines[1]->type );
+		$this->assertEquals( array( 8, -1, 7 ), array( (float) $lines[1]->qty_before, (float) $lines[1]->qty_change, (float) $lines[1]->qty_after ) );
+
+		$this->assertSame( 0, DirectDbCheck::run(), 'Nothing left to explain.' );
+		HistoryRebuilder::start( 1, true );
+		$this->assertSame( 1, $this->linesForOrder( $order->get_id() ), 'A rebuild keeps the line and adds no copy.' );
+		$this->assertLedgerAddsUp( array( $p ) );
+		$wpdb->delete( Anomalies::tableName(), array( 'product_id' => $p ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
 	}
 
 	/**

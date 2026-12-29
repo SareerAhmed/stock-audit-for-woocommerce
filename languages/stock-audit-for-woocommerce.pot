@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T11:00:30+01:00\n"
+"POT-Creation-Date: 2026-12-29T11:04:29+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stock-audit-for-woocommerce\n"
@@ -152,21 +152,21 @@ msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:129
 #: Controllers/Admin/CountsPage.php:198
-#: Controllers/CountScreenController.php:202
+#: Controllers/CountScreenController.php:234
 #: view/adminhtml/web/build/admin-app.js:6
 msgid "Approved"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:130
 #: Controllers/Admin/CountsPage.php:199
-#: Controllers/CountScreenController.php:203
+#: Controllers/CountScreenController.php:235
 msgid "Applying…"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:131
 #: Controllers/Admin/AdjustmentsPage.php:147
 #: Controllers/Admin/CountsPage.php:200
-#: Controllers/CountScreenController.php:204
+#: Controllers/CountScreenController.php:236
 #: Services/Reports/VarianceExport.php:152
 #: view/adminhtml/web/build/admin-app.js:6
 msgid "Applied"
@@ -178,14 +178,14 @@ msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:133
 #: Controllers/Admin/CountsPage.php:201
-#: Controllers/CountScreenController.php:205
+#: Controllers/CountScreenController.php:237
 msgid "Undoing…"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:134
 #: Controllers/Admin/AdjustmentsPage.php:150
 #: Controllers/Admin/CountsPage.php:202
-#: Controllers/CountScreenController.php:206
+#: Controllers/CountScreenController.php:238
 #: view/adminhtml/templates/admin/reports/variance-lines.php:54
 msgid "Undone"
 msgstr ""
@@ -290,8 +290,8 @@ msgid "Adjustment"
 msgstr ""
 
 #: Controllers/Admin/AdminUi.php:260
-#: Controllers/CountScreenController.php:86
-#: Controllers/CountScreenController.php:87
+#: Controllers/CountScreenController.php:118
+#: Controllers/CountScreenController.php:119
 #: Services/Ledger/Labels.php:49
 #: view/adminhtml/templates/count/list.php:15
 msgid "Stock count"
@@ -378,44 +378,44 @@ msgid "Cycle count plan"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:191
-#: Controllers/CountScreenController.php:195
+#: Controllers/CountScreenController.php:227
 msgid "Draft"
 msgstr ""
 
 #. translators: %d: open flags
 #: Controllers/Admin/CountsPage.php:192
-#: Controllers/CountScreenController.php:196
+#: Controllers/CountScreenController.php:228
 #: view/adminhtml/templates/admin/anomalies/page.php:21
 msgid "Open"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:193
-#: Controllers/CountScreenController.php:197
+#: Controllers/CountScreenController.php:229
 msgid "Counting"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:194
-#: Controllers/CountScreenController.php:198
+#: Controllers/CountScreenController.php:230
 msgid "Paused"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:195
-#: Controllers/CountScreenController.php:199
+#: Controllers/CountScreenController.php:231
 msgid "Finishing…"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:196
-#: Controllers/CountScreenController.php:200
+#: Controllers/CountScreenController.php:232
 msgid "Recounts"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:197
-#: Controllers/CountScreenController.php:201
+#: Controllers/CountScreenController.php:233
 msgid "Awaiting approval"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:203
-#: Controllers/CountScreenController.php:207
+#: Controllers/CountScreenController.php:239
 msgid "Cancelled"
 msgstr ""
 
@@ -466,7 +466,7 @@ msgstr ""
 #: Controllers/Admin/ReportsPage.php:58
 #: Controllers/Admin/ToolsPage.php:79
 #: Services/Export/ScheduledReportEmail.php:107
-#: Services/Reports/StockReportExport.php:352
+#: Services/Reports/StockReportExport.php:354
 msgid "Shrinkage"
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 #: Controllers/Admin/ReportsPage.php:61
 #: Controllers/Admin/ToolsPage.php:78
 #: Services/Export/ScheduledReportEmail.php:108
-#: Services/Reports/StockReportExport.php:283
+#: Services/Reports/StockReportExport.php:285
 msgid "Stock valuation"
 msgstr ""
 
@@ -554,7 +554,7 @@ msgstr ""
 
 #: Controllers/Admin/ToolsPage.php:77
 #: Services/Export/ScheduledReportEmail.php:105
-#: Services/Reports/StockReportExport.php:238
+#: Services/Reports/StockReportExport.php:240
 msgid "Stock period report"
 msgstr ""
 
@@ -640,7 +640,7 @@ msgstr ""
 
 #: Controllers/BackendController.php:125
 #: Controllers/BackendController.php:129
-#: Controllers/CountScreenController.php:219
+#: Controllers/CountScreenController.php:251
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
@@ -742,16 +742,16 @@ msgstr ""
 msgid "Reason id or slug."
 msgstr ""
 
-#: Controllers/Rest/LedgerController.php:158
+#: Controllers/Rest/LedgerController.php:167
 msgid "Also return the number of lines and the net quantity change for the filters."
 msgstr ""
 
-#: Controllers/Rest/LedgerController.php:205
+#: Controllers/Rest/LedgerController.php:214
 #: Services/Ledger/Correction.php:39
 msgid "Ledger line not found."
 msgstr ""
 
-#: Controllers/Rest/LedgerController.php:251
+#: Controllers/Rest/LedgerController.php:260
 msgid "That reason does not exist."
 msgstr ""
 
@@ -841,7 +841,7 @@ msgid "Approval above quantity"
 msgstr ""
 
 #: Etc/Configs.php:68
-msgid "Adjustments that change more units than this wait for approval. 0 turns this off."
+msgid "Adjustments that change more units than this wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
 #: Etc/Configs.php:75
@@ -849,7 +849,7 @@ msgid "Approval above value"
 msgstr ""
 
 #: Etc/Configs.php:76
-msgid "Adjustments worth more than this at cost wait for approval. 0 turns this off."
+msgid "Adjustments worth more than this at cost wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
 #: Etc/Configs.php:86
@@ -1194,7 +1194,7 @@ msgstr ""
 msgid "Flag not found."
 msgstr ""
 
-#: Services/Anomalies/DirectDbCheck.php:130
+#: Services/Anomalies/DirectDbCheck.php:165
 msgid "Found by the direct database check: stock was changed without WordPress."
 msgstr ""
 
@@ -1357,7 +1357,7 @@ msgstr ""
 
 #: Services/Counts/CountSession.php:80
 #: Services/Counts/CountSession.php:436
-#: Services/Counts/CyclePlanner.php:124
+#: Services/Counts/CyclePlanner.php:143
 msgid "This person cannot count stock."
 msgstr ""
 
@@ -1447,27 +1447,27 @@ msgstr ""
 msgid "Count not found."
 msgstr ""
 
-#: Services/Counts/CyclePlanner.php:131
+#: Services/Counts/CyclePlanner.php:150
 msgid "Groups A and B together must leave some value for group C (at most 99%)."
 msgstr ""
 
-#: Services/Counts/CyclePlanner.php:134
+#: Services/Counts/CyclePlanner.php:153
 msgid "Group A should be counted at least as often as B, and B at least as often as C."
 msgstr ""
 
 #. translators: %s: group letter A, B or C
-#: Services/Counts/CyclePlanner.php:355
+#: Services/Counts/CyclePlanner.php:374
 #, php-format
 msgid "Group %s"
 msgstr ""
 
 #. translators: 1: date, 2: groups and products, e.g. "A: 10, B: 5"
-#: Services/Counts/CyclePlanner.php:362
+#: Services/Counts/CyclePlanner.php:381
 #, php-format
 msgid "Cycle count %1$s (%2$s)"
 msgstr ""
 
-#: Services/Counts/CyclePlanner.php:367
+#: Services/Counts/CyclePlanner.php:386
 msgid "Created by the ABC cycle count plan."
 msgstr ""
 
@@ -1494,7 +1494,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:324
 #: Services/Export/ExportBuilder.php:337
 #: Services/Privacy/PrivacyService.php:135
-#: Services/Reports/StockReportExport.php:394
+#: Services/Reports/StockReportExport.php:396
 #: Services/Reports/VarianceExport.php:153
 #: view/adminhtml/templates/admin/adjustments/form.php:93
 #: view/adminhtml/templates/admin/adjustments/list.php:132
@@ -1519,14 +1519,14 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:325
 #: Services/Export/ExportBuilder.php:338
 #: Services/Privacy/PrivacyService.php:281
-#: Services/Reports/StockReportExport.php:395
+#: Services/Reports/StockReportExport.php:397
 #: Services/Reports/VarianceExport.php:154
 msgid "Product ID"
 msgstr ""
 
 #: Services/Export/ExportBuilder.php:326
 #: Services/Export/ExportBuilder.php:339
-#: Services/Reports/StockReportExport.php:396
+#: Services/Reports/StockReportExport.php:398
 #: Services/Reports/VarianceExport.php:155
 #: view/adminhtml/templates/admin/ledger/page.php:69
 #: view/adminhtml/templates/pdf/count-sheet.php:94
@@ -1616,7 +1616,7 @@ msgid "After"
 msgstr ""
 
 #: Services/Export/ExportBuilder.php:348
-#: Services/Reports/StockReportExport.php:289
+#: Services/Reports/StockReportExport.php:291
 #: Services/Reports/VarianceExport.php:164
 #: view/adminhtml/templates/admin/ledger/table.php:30
 #: view/adminhtml/templates/admin/reports/valuation.php:190
@@ -1624,7 +1624,7 @@ msgid "Unit cost"
 msgstr ""
 
 #: Services/Export/ExportBuilder.php:349
-#: Services/Reports/StockReportExport.php:290
+#: Services/Reports/StockReportExport.php:292
 #: Services/Reports/VarianceExport.php:165
 #: view/adminhtml/templates/admin/reports/valuation.php:191
 msgid "Unit price"
@@ -1673,7 +1673,7 @@ msgid "This PDF lists the first %s lines; the totals cover all of them. Export a
 msgstr ""
 
 #: Services/Export/ExportBuilder.php:573
-#: Services/Reports/StockReportExport.php:417
+#: Services/Reports/StockReportExport.php:419
 #: Services/Reports/VarianceExport.php:198
 msgid "Yes"
 msgstr ""
@@ -1728,15 +1728,19 @@ msgstr ""
 msgid "The email could not be sent (is the email turned off under WooCommerce → Settings → Emails?)."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:185
+#: Services/History/HistoryRebuilder.php:198
 msgid "A rebuild is already running."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:188
+#: Services/History/HistoryRebuilder.php:201
 msgid "The rebuild needs WooCommerce's Action Scheduler, which is not running."
 msgstr ""
 
-#: Services/History/HistoryRebuilder.php:540
+#: Services/History/HistoryRebuilder.php:590
+msgid "Recorded later from the order notes: the stock changed while the plugin was not running."
+msgstr ""
+
+#: Services/History/HistoryRebuilder.php:665
 msgid "Stock at the start of the rebuilt history, worked back from later stock."
 msgstr ""
 
@@ -2161,82 +2165,82 @@ msgstr ""
 msgid "Unknown report."
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:192
-#: Services/Reports/StockReportExport.php:249
+#: Services/Reports/StockReportExport.php:194
+#: Services/Reports/StockReportExport.php:251
 #: view/adminhtml/templates/admin/reports/period.php:190
 #: view/adminhtml/templates/admin/reports/period.php:261
 msgid "Opening"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:197
-#: Services/Reports/StockReportExport.php:217
+#: Services/Reports/StockReportExport.php:199
+#: Services/Reports/StockReportExport.php:219
 #: view/adminhtml/templates/admin/reports/period.php:154
 #: view/adminhtml/templates/admin/reports/period.php:240
 #: view/adminhtml/templates/admin/reports/period.php:265
 msgid "Not explained"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:198
-#: Services/Reports/StockReportExport.php:249
+#: Services/Reports/StockReportExport.php:200
+#: Services/Reports/StockReportExport.php:251
 #: view/adminhtml/templates/admin/reports/period.php:191
 #: view/adminhtml/templates/admin/reports/period.php:266
 msgid "Closing"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:199
-#: Services/Reports/StockReportExport.php:249
+#: Services/Reports/StockReportExport.php:201
+#: Services/Reports/StockReportExport.php:251
 #: view/adminhtml/templates/admin/reports/period.php:241
 msgid "Opening value"
 msgstr ""
 
 #. translators: %s: movement, e.g. Sales
-#: Services/Reports/StockReportExport.php:202
+#: Services/Reports/StockReportExport.php:204
 #, php-format
 msgid "%s at cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:204
+#: Services/Reports/StockReportExport.php:206
 msgid "Not explained at cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:205
-#: Services/Reports/StockReportExport.php:220
+#: Services/Reports/StockReportExport.php:207
+#: Services/Reports/StockReportExport.php:222
 #: view/adminhtml/templates/admin/reports/period.php:161
 msgid "Cost changes"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:206
-#: Services/Reports/StockReportExport.php:249
+#: Services/Reports/StockReportExport.php:208
+#: Services/Reports/StockReportExport.php:251
 #: view/adminhtml/templates/admin/reports/period.php:192
 #: view/adminhtml/templates/admin/reports/period.php:238
 #: view/adminhtml/templates/admin/reports/period.php:267
 msgid "Closing value"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:210
+#: Services/Reports/StockReportExport.php:212
 #: view/adminhtml/templates/admin/reports/period.php:91
 #: view/adminhtml/templates/admin/reports/period.php:141
 msgid "Opening stock"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:222
+#: Services/Reports/StockReportExport.php:224
 #: view/adminhtml/templates/admin/reports/period.php:102
 #: view/adminhtml/templates/admin/reports/period.php:167
 msgid "Closing stock"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:226
-#: Services/Reports/StockReportExport.php:271
-#: Services/Reports/StockReportExport.php:337
+#: Services/Reports/StockReportExport.php:228
+#: Services/Reports/StockReportExport.php:273
+#: Services/Reports/StockReportExport.php:339
 #: Services/Reports/VarianceExport.php:358
 #: view/adminhtml/templates/admin/reports/group-select.php:29
 #: view/adminhtml/templates/admin/reports/variance.php:171
 msgid "By category"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:227
-#: Services/Reports/StockReportExport.php:272
-#: Services/Reports/StockReportExport.php:339
+#: Services/Reports/StockReportExport.php:229
+#: Services/Reports/StockReportExport.php:274
+#: Services/Reports/StockReportExport.php:341
 #: Services/Reports/VarianceExport.php:359
 #: view/adminhtml/templates/admin/reports/group-select.php:30
 #: view/adminhtml/templates/admin/reports/shrinkage.php:168
@@ -2244,8 +2248,8 @@ msgstr ""
 msgid "By location"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:245
-#: Services/Reports/StockReportExport.php:310
+#: Services/Reports/StockReportExport.php:247
+#: Services/Reports/StockReportExport.php:312
 #: Services/Reports/VarianceExport.php:251
 #: view/adminhtml/templates/admin/adjustments/list.php:60
 #: view/adminhtml/templates/admin/reports/period.php:135
@@ -2258,7 +2262,7 @@ msgstr ""
 msgid "Units"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:245
+#: Services/Reports/StockReportExport.php:247
 #: Services/Reports/VarianceExport.php:251
 #: view/adminhtml/templates/admin/reports/period.php:136
 #: view/adminhtml/templates/admin/reports/shrinkage.php:139
@@ -2270,25 +2274,25 @@ msgstr ""
 msgid "At cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:253
-#: Services/Reports/StockReportExport.php:314
+#: Services/Reports/StockReportExport.php:255
+#: Services/Reports/StockReportExport.php:316
 msgid "Products without a cost are valued at their selling price."
 msgstr ""
 
 #. translators: %s: date
-#: Services/Reports/StockReportExport.php:285
+#: Services/Reports/StockReportExport.php:287
 #: view/adminhtml/templates/admin/adjustments/form.php:94
 #: view/adminhtml/templates/admin/reports/valuation.php:79
 msgid "Stock now"
 msgstr ""
 
 #. translators: %s: date
-#: Services/Reports/StockReportExport.php:285
+#: Services/Reports/StockReportExport.php:287
 #, php-format
 msgid "Stock at the end of %s"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:288
+#: Services/Reports/StockReportExport.php:290
 #: view/adminhtml/templates/admin/adjustments/list.php:134
 #: view/adminhtml/templates/admin/ledger/table.php:25
 #: view/adminhtml/templates/admin/reports/valuation.php:168
@@ -2297,9 +2301,9 @@ msgstr ""
 msgid "Stock"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:291
-#: Services/Reports/StockReportExport.php:302
-#: Services/Reports/StockReportExport.php:310
+#: Services/Reports/StockReportExport.php:293
+#: Services/Reports/StockReportExport.php:304
+#: Services/Reports/StockReportExport.php:312
 #: view/adminhtml/templates/admin/adjustments/list.php:61
 #: view/adminhtml/templates/admin/reports/valuation.php:76
 #: view/adminhtml/templates/admin/reports/valuation.php:134
@@ -2308,9 +2312,9 @@ msgstr ""
 msgid "Value at cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:292
-#: Services/Reports/StockReportExport.php:303
-#: Services/Reports/StockReportExport.php:310
+#: Services/Reports/StockReportExport.php:294
+#: Services/Reports/StockReportExport.php:305
+#: Services/Reports/StockReportExport.php:312
 #: view/adminhtml/templates/admin/reports/valuation.php:82
 #: view/adminhtml/templates/admin/reports/valuation.php:135
 #: view/adminhtml/templates/admin/reports/valuation.php:167
@@ -2318,14 +2322,14 @@ msgstr ""
 msgid "Value at retail"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:293
+#: Services/Reports/StockReportExport.php:295
 #: Services/Reports/VarianceExport.php:168
 msgid "No cost (valued at price)"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:300
-#: Services/Reports/StockReportExport.php:310
-#: Services/Reports/StockReportExport.php:499
+#: Services/Reports/StockReportExport.php:302
+#: Services/Reports/StockReportExport.php:312
+#: Services/Reports/StockReportExport.php:501
 #: view/adminhtml/templates/admin/adjustments/list.php:59
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
@@ -2335,37 +2339,37 @@ msgstr ""
 msgid "Products"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:301
+#: Services/Reports/StockReportExport.php:303
 #: view/adminhtml/templates/admin/reports/valuation.php:88
 msgid "Units in stock"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:304
+#: Services/Reports/StockReportExport.php:306
 msgid "Products without a cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:305
+#: Services/Reports/StockReportExport.php:307
 msgid "Of the value, valued at price"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:306
+#: Services/Reports/StockReportExport.php:308
 msgid "Products with negative stock"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:336
+#: Services/Reports/StockReportExport.php:338
 #: Services/Reports/VarianceExport.php:361
 #: view/adminhtml/templates/admin/reports/shrinkage.php:162
 #: view/adminhtml/templates/admin/reports/variance.php:174
 msgid "By reason"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:338
+#: Services/Reports/StockReportExport.php:340
 #: view/adminhtml/templates/admin/reports/shrinkage.php:165
 msgid "By staff member"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:356
-#: Services/Reports/StockReportExport.php:378
+#: Services/Reports/StockReportExport.php:358
+#: Services/Reports/StockReportExport.php:380
 #: Services/Reports/VarianceExport.php:251
 #: Services/Reports/VarianceExport.php:273
 #: view/adminhtml/templates/admin/adjustments/list.php:109
@@ -2378,65 +2382,65 @@ msgstr ""
 msgid "Lines"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:357
-#: Services/Reports/StockReportExport.php:366
-#: Services/Reports/StockReportExport.php:378
+#: Services/Reports/StockReportExport.php:359
+#: Services/Reports/StockReportExport.php:368
+#: Services/Reports/StockReportExport.php:380
 msgid "Units lost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:358
-#: Services/Reports/StockReportExport.php:367
-#: Services/Reports/StockReportExport.php:378
+#: Services/Reports/StockReportExport.php:360
+#: Services/Reports/StockReportExport.php:369
+#: Services/Reports/StockReportExport.php:380
 #: view/adminhtml/templates/admin/reports/shrinkage.php:90
 msgid "Loss at cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:359
-#: Services/Reports/StockReportExport.php:368
-#: Services/Reports/StockReportExport.php:378
+#: Services/Reports/StockReportExport.php:361
+#: Services/Reports/StockReportExport.php:370
+#: Services/Reports/StockReportExport.php:380
 #: view/adminhtml/templates/admin/reports/shrinkage.php:96
 msgid "Loss at retail"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:369
+#: Services/Reports/StockReportExport.php:371
 msgid "Net sales at retail"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:370
+#: Services/Reports/StockReportExport.php:372
 msgid "Shrinkage rate (% of sales)"
 msgstr ""
 
 #. translators: 1: start date, 2: end date
-#: Services/Reports/StockReportExport.php:372
+#: Services/Reports/StockReportExport.php:374
 #, php-format
 msgid "Previous period (%1$s – %2$s) loss at cost"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:373
+#: Services/Reports/StockReportExport.php:375
 msgid "Previous period shrinkage rate"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:374
+#: Services/Reports/StockReportExport.php:376
 msgid "Lines without a cost (valued at price)"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:382
+#: Services/Reports/StockReportExport.php:384
 msgid "Lines without a cost are valued at the selling price."
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:397
+#: Services/Reports/StockReportExport.php:399
 #: Services/Reports/VarianceExport.php:156
 #: view/adminhtml/templates/admin/ledger/page.php:31
 msgid "Categories"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:431
+#: Services/Reports/StockReportExport.php:433
 #: Services/Reports/VarianceExport.php:290
 #: view/adminhtml/templates/pdf/stock-report.php:125
 msgid "Total"
 msgstr ""
 
-#: Services/Reports/StockReportExport.php:463
+#: Services/Reports/StockReportExport.php:465
 #: Services/Reports/VarianceExport.php:235
 msgid "Summary"
 msgstr ""

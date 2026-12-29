@@ -73,7 +73,39 @@ class CountScreenController {
 	 */
 	public static function init() {
 		add_filter( 'login_redirect', array( __CLASS__, 'loginRedirect' ), 10, 3 );
+		add_filter( 'woocommerce_login_redirect', array( __CLASS__, 'wooLoginRedirect' ), 10, 2 );
+		add_filter( 'woocommerce_prevent_admin_access', array( __CLASS__, 'allowAdminAccess' ) );
 		add_action( 'admin_init', array( __CLASS__, 'dashboardRedirect' ) );
+	}
+
+	/**
+	 * Lets count-only users into wp-admin. WooCommerce sends every user without
+	 * `edit_posts` or `manage_woocommerce` to My account, which would keep the
+	 * Stock Counter role away from the count screen.
+	 *
+	 * @param bool $prevent Whether WooCommerce keeps the user out of wp-admin.
+	 * @return bool
+	 */
+	public static function allowAdminAccess( $prevent ) {
+		if ( $prevent && self::countOnly( wp_get_current_user() ) ) {
+			return false;
+		}
+		return $prevent;
+	}
+
+	/**
+	 * Sends count-only users to the count screen after logging in on the
+	 * WooCommerce My account form.
+	 *
+	 * @param string             $redirect Destination.
+	 * @param \WP_User|\WP_Error $user    User.
+	 * @return string
+	 */
+	public static function wooLoginRedirect( $redirect, $user = null ) {
+		if ( $user instanceof \WP_User && self::countOnly( $user ) ) {
+			return admin_url( 'admin.php?page=' . self::SLUG );
+		}
+		return $redirect;
 	}
 
 	/**

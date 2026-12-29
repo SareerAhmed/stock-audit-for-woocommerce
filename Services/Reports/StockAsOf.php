@@ -70,6 +70,13 @@ class StockAsOf {
 				$rows[ $key ] = $row;
 			}
 		}
+		// After retention, a product whose first kept month is later than the
+		// moment starts where that month opened (not at today's stock).
+		foreach ( self::laterSummaries( $utc ) as $key => $row ) {
+			if ( ! isset( $rows[ $key ] ) ) {
+				$rows[ $key ] = $row;
+			}
+		}
 		foreach ( self::edgeLines( $utc, $inclusive, 'first' ) as $key => $line ) {
 			if ( ! isset( $rows[ $key ] ) ) {
 				$rows[ $key ] = self::row( $line, (float) $line->qty_before, 'later_line' );
@@ -165,6 +172,44 @@ class StockAsOf {
 	}
 
 	/**
+	 * Opening stock of each product's first summarised month after the month
+	 * of a moment: for products with no summary up to then (retention
+	 * trimmed their early history). Nothing moved before that month's
+	 * opening, so it is also the stock at the moment.
+	 *
+	 * @param string $utc Moment.
+	 * @return array<string, mixed> key => row.
+	 */
+	public static function laterSummaries( $utc ) {
+		global $wpdb;
+		$table = PeriodTotals::tableName();
+		if ( ! $wpdb->get_var( "SELECT 1 FROM {$table} LIMIT 1" ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; cheap check before the real query.
+			return array();
+		}
+		$month = ( new \DateTimeImmutable( $utc, new \DateTimeZone( 'UTC' ) ) )->setTimezone( wp_timezone() )->format( 'Y-m' );
+		$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin table; earliest later summary per product and location.
+			$wpdb->prepare(
+				"SELECT t.* FROM {$table} t INNER JOIN ( SELECT product_id, location_id, MIN( period ) AS period FROM {$table} WHERE period > %s GROUP BY product_id, location_id ) m ON m.product_id = t.product_id AND m.location_id = t.location_id AND m.period = t.period", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name.
+				$month
+			)
+		);
+		$out   = array();
+		foreach ( $rows as $row ) {
+			$qty   = (float) $row->opening;
+			$value = (float) $row->opening_value;
+			$out[ (int) $row->product_id . '|' . (int) $row->location_id ] = array(
+				'product_id'  => (int) $row->product_id,
+				'location_id' => $row->location_id ? (int) $row->location_id : null,
+				'qty'         => $qty,
+				'unit_cost'   => $qty && ! $row->cost_gaps ? round( $value / $qty, 6 ) : null,
+				'unit_price'  => null,
+				'source'      => 'summary',
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Each product's last line at or before (or first line after) a moment.
 	 *
 	 * @param string $utc       Moment.
@@ -220,7 +265,7 @@ class StockAsOf {
 			foreach ( $keys as $key ) {
 				$line_ids[] = (int) substr( (string) $key, strrpos( (string) $key, '|' ) + 1 );
 			}
-			$lines = $wpdb->get_results( "SELECT id, product_id, location_id, qty_after FROM {$table} WHERE id IN (" . implode( ',', $line_ids ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; ids are integers.
+			$lines = $wpdb->get_results( "SELECT id, product_id, location_id, qty_after, created_at FROM {$table} WHERE id IN (" . implode( ',', $line_ids ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Plugin table; ids are integers.
 			foreach ( $lines as $line ) {
 				$out[ (int) $line->product_id ] = $line;
 			}

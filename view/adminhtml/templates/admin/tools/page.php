@@ -152,7 +152,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 		</section>
 	<?php endif; ?>
 
-	<section class="ext-sia-panel-box" id="exports">
+	<section class="ext-sia-panel-box" id="ext-sia-exports">
 		<h2><?php esc_html_e( 'Your exports', 'stock-audit-for-woocommerce' ); ?></h2>
 		<p class="ext-sia-muted"><?php esc_html_e( 'Files from the Export menus on the ledger and report pages, kept for 7 days.', 'stock-audit-for-woocommerce' ); ?></p>
 		<?php if ( ! $data['exports'] ) : ?>

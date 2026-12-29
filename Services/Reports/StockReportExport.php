@@ -185,7 +185,9 @@ class StockReportExport {
 	public static function periodTable( array $input ) {
 		$range  = self::period( $input );
 		$report = PeriodReport::run( $range['from'], $range['to'], self::filters( $input ) );
-		$page   = PeriodReport::page( $report, 1, 0, isset( $input['orderby'] ) ? (string) $input['orderby'] : 'closing_value', empty( $input['all'] ) );
+		// Every product, moved or not: the exported lines must add up to the
+		// totals (opening and closing include products that did not move).
+		$page   = PeriodReport::page( $report, 1, 0, isset( $input['orderby'] ) ? (string) $input['orderby'] : 'closing_value', false );
 		$labels = PeriodReport::labels();
 
 		$columns = array(

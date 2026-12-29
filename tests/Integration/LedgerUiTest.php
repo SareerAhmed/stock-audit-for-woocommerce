@@ -640,6 +640,37 @@ class LedgerUiTest extends TestCase {
 		$this->assertArrayHasKey( 'symbol', $boot['currency'] );
 	}
 
+	/**
+	 * The yes/no filters (shrinkage, no_user, no_location) work from a link:
+	 * the shrinkage dashboard's drill-down opens the ledger with
+	 * `shrinkage=1`, which the page passes to REST as int 1. REST takes 1,
+	 * "1", true and "true"; "0" and false leave the filter off.
+	 *
+	 * @return void
+	 */
+	public function test_flag_filters_from_links_and_rest() {
+		foreach ( array( 'shrinkage', 'no_user', 'no_location' ) as $flag ) {
+			$_GET = array(
+				'page' => 'ext-sia-ledger',
+				$flag  => '1',
+			);
+			try {
+				ob_start();
+				BackendController::renderPage();
+				$html = ob_get_clean();
+			} finally {
+				$_GET = array();
+			}
+			$this->assertStringNotContainsString( 'Invalid parameter', $html, $flag );
+		}
+
+		foreach ( array( 1, '1', true, 'true', '0', false ) as $value ) {
+			$request = new \WP_REST_Request( 'GET', '/ext-sia/v1/ledger' );
+			$request->set_query_params( array( 'shrinkage' => $value ) );
+			$this->assertSame( 200, rest_do_request( $request )->get_status(), var_export( $value, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Assertion message.
+		}
+	}
+
 	/*
 	 * ------------------------------------------------------------------
 	 * Helpers.

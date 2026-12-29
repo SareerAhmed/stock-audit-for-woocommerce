@@ -65,7 +65,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 				'approval_qty_threshold'   => array(
 					'value'       => 0,
 					'label'       => __( 'Approval above quantity', 'stock-audit-for-woocommerce' ),
-					'description' => __( 'Adjustments that change more units than this wait for approval. 0 turns this off.', 'stock-audit-for-woocommerce' ),
+					'description' => __( 'Adjustments that change more units than this wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off.', 'stock-audit-for-woocommerce' ),
 					'type'        => 'number',
 					'min'         => 0,
 					'step'        => 'any',
@@ -73,7 +73,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 				'approval_value_threshold' => array(
 					'value'       => 0,
 					'label'       => __( 'Approval above value', 'stock-audit-for-woocommerce' ),
-					'description' => __( 'Adjustments worth more than this at cost wait for approval. 0 turns this off.', 'stock-audit-for-woocommerce' ),
+					'description' => __( 'Adjustments worth more than this at cost wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off.', 'stock-audit-for-woocommerce' ),
 					'type'        => 'number',
 					'min'         => 0,
 					'step'        => 'any',

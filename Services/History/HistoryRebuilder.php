@@ -41,6 +41,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Re-running removes the previous rebuilt lines first. Progress is kept in
  * an option and shown on the Tools page.
  *
+ * Stock that moved after the first live line while the plugin was off is
+ * found by the direct database check, which writes the orders' missed
+ * movements from their notes (missedLines(), source "order_gap",
+ * `is_rebuilt = 1`). A rebuild keeps those lines and runs the check when it
+ * ends.
+ *
  * @package EXT_SIA
  * @subpackage Services\History
  * @since 1.0.0
@@ -52,6 +58,13 @@ class HistoryRebuilder {
 	 */
 	const HOOK_BATCH   = 'ext_sia_rebuild_history_batch';
 	const HOOK_BALANCE = 'ext_sia_rebuild_history_balance';
+
+	/**
+	 * Source of lines recorded later from order notes, for stock that changed
+	 * while the plugin was off (see missedLines()). They are rebuilt lines
+	 * that sit between live lines, so a rebuild keeps them.
+	 */
+	const SOURCE_GAP = 'order_gap';
 
 	/**
 	 * Progress option.
@@ -191,7 +204,7 @@ class HistoryRebuilder {
 		$table = Ledger::tableName();
 		Scheduler::cancel( self::HOOK_BATCH );
 		Scheduler::cancel( self::HOOK_BALANCE );
-		$wpdb->query( "DELETE FROM {$table} WHERE is_rebuilt = 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only the plugin's own rebuilt lines, replaced by this run.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE is_rebuilt = 1 AND source <> %s", self::SOURCE_GAP ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only the plugin's own rebuilt lines, replaced by this run.
 
 		$months = max( 1, min( 120, (int) $months ) );
 		$first  = $wpdb->get_var( "SELECT MIN( created_at ) FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table.
@@ -279,13 +292,13 @@ class HistoryRebuilder {
 			return false;
 		}
 		$table    = Ledger::tableName();
-		$products = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT product_id FROM {$table} WHERE is_rebuilt = 1 AND type <> 'rebuilt' ORDER BY product_id LIMIT %d OFFSET %d", self::PRODUCTS, (int) $offset ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table.
+		$products = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT product_id FROM {$table} WHERE is_rebuilt = 1 AND type <> 'rebuilt' AND source <> %s ORDER BY product_id LIMIT %d OFFSET %d", self::SOURCE_GAP, self::PRODUCTS, (int) $offset ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table.
 		$stock    = StockAsOf::currentStock( $products );
 
 		foreach ( $products as $id ) {
 			$live   = $wpdb->get_var( $wpdb->prepare( "SELECT qty_before FROM {$table} WHERE product_id = %d AND is_rebuilt = 0 AND type <> 'setting' ORDER BY created_at ASC, id ASC LIMIT 1", $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; product index.
 			$anchor = null !== $live ? (float) $live : ( isset( $stock[ $id ] ) ? (float) $stock[ $id ] : 0.0 );
-			$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT id, qty_change FROM {$table} WHERE product_id = %d AND is_rebuilt = 1 ORDER BY created_at DESC, id DESC", $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; product index.
+			$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT id, qty_change FROM {$table} WHERE product_id = %d AND is_rebuilt = 1 AND source <> %s ORDER BY created_at DESC, id DESC", $id, self::SOURCE_GAP ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; product index.
 			foreach ( $rows as $row ) {
 				$before = $anchor - (float) $row->qty_change;
 				$wpdb->update( $table, array( 'qty_after' => $anchor, 'qty_before' => $before ), array( 'id' => (int) $row->id ), array( '%f', '%f' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- Rebuilt lines are filled in by the rebuild itself, never edited afterwards.
@@ -301,6 +314,12 @@ class HistoryRebuilder {
 		}
 		self::save( $progress );
 		wp_cache_flush_runtime();
+		if ( ! $more ) {
+			// Orders whose stock moved while the plugin was off (after the
+			// first live line) are not part of the window: the database check
+			// writes them from their notes now, as rebuilt lines.
+			\EXT_SIA\Services\Anomalies\DirectDbCheck::run();
+		}
 
 		if ( $more && ! $now ) {
 			Scheduler::enqueue( self::HOOK_BALANCE, array( (int) $offset + self::PRODUCTS ), false );
@@ -473,6 +492,112 @@ class HistoryRebuilder {
 				);
 			}
 		}
+		return $out;
+	}
+
+	/**
+	 * Order movements of one stock owner that the ledger has not recorded,
+	 * from WooCommerce's order notes dated after a moment: stock that changed
+	 * while the plugin was off (deactivated, or a request that did not load
+	 * it). The direct database check uses them to explain a difference
+	 * before it calls the rest unknown.
+	 *
+	 * Per movement type, the order's notes are compared with the order's
+	 * ledger lines (live and rebuilt); the newest notes beyond what the
+	 * ledger has are the missing ones.
+	 *
+	 * @param \WC_Order $order Order.
+	 * @param int       $owner Stock owner (product or variation id).
+	 * @param int       $after Only notes after this time (timestamp).
+	 * @return array<int, array<string, mixed>> Ledger line fields without balances, plus "at" (timestamp), oldest first.
+	 */
+	public static function missedLines( $order, $owner, $after ) {
+		global $wpdb;
+		$info = null;
+		foreach ( $order->get_items() as $item ) {
+			$product = $item instanceof \WC_Order_Item_Product ? $item->get_product() : null;
+			if ( ! $product || ! $product->managing_stock() || (int) $product->get_stock_managed_by_id() !== (int) $owner ) {
+				continue;
+			}
+			if ( null === $info ) {
+				$info = array(
+					'names'      => array(),
+					'items'      => array(),
+					'product_id' => (int) $product->get_id(),
+					'parent_id'  => (int) $product->get_parent_id(),
+				);
+			}
+			$info['names'][] = $product->get_name();
+			$info['names'][] = $item->get_name();
+			$info['items'][] = $item;
+		}
+		if ( null === $info ) {
+			return array();
+		}
+
+		$notes  = wc_get_order_notes(
+			array(
+				'order_id' => $order->get_id(),
+				'type'     => 'internal',
+				'orderby'  => 'date_created_gmt',
+				'order'    => 'ASC',
+			)
+		);
+		$prefix = self::prefixes();
+		$moves  = array();
+		foreach ( $notes as $note ) {
+			$at = $note->date_created instanceof \WC_DateTime ? $note->date_created->getTimestamp() : 0;
+			foreach ( self::noteMoves( $note->content, $info, $prefix ) as $move ) {
+				$moves[ $move['type'] ][] = array_merge( $move, array( 'at' => $at ) );
+			}
+		}
+		if ( ! $moves ) {
+			return array();
+		}
+
+		$table = Ledger::tableName();
+		$have  = array();
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT type, COUNT(*) AS n FROM {$table} WHERE order_id = %d AND product_id = %d GROUP BY type", $order->get_id(), (int) $owner ) ) as $row ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; order index.
+			$have[ $row->type ] = (int) $row->n;
+		}
+
+		$out = array();
+		foreach ( $moves as $type => $list ) {
+			$missing = count( $list ) - ( isset( $have[ $type ] ) ? $have[ $type ] : 0 );
+			if ( $missing <= 0 ) {
+				continue;
+			}
+			foreach ( array_slice( $list, -$missing ) as $move ) {
+				if ( $move['at'] <= (int) $after || $move['at'] > time() ) {
+					continue;
+				}
+				$item  = $info['items'][0];
+				$qty   = (float) $item->get_quantity();
+				$price = $qty ? (float) $item->get_subtotal() / $qty : null;
+				$out[] = array(
+					'product_id'    => (int) $owner,
+					'parent_id'     => $info['parent_id'],
+					'type'          => $move['type'],
+					'source'        => self::SOURCE_GAP,
+					'qty_change'    => (float) $move['change'],
+					'unit_cost'     => CostResolver::unitCost( wc_get_product( $owner ) ),
+					'unit_price'    => null === $price ? null : round( $price, 6 ),
+					'user_id'       => 0,
+					'order_id'      => $order->get_id(),
+					'order_item_id' => $item->get_id(),
+					'event_id'      => null,
+					'is_rebuilt'    => 1,
+					'note'          => __( 'Recorded later from the order notes: the stock changed while the plugin was not running.', 'stock-audit-for-woocommerce' ),
+					'at'            => (int) $move['at'],
+				);
+			}
+		}
+		usort(
+			$out,
+			function ( $a, $b ) {
+				return $a['at'] <=> $b['at'];
+			}
+		);
 		return $out;
 	}
 

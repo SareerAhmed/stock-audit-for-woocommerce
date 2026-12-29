@@ -1027,8 +1027,15 @@ class CountsTest extends TestCase {
 		$enabled = CyclePlanner::save( array_merge( CyclePlanner::get(), array( 'enabled' => true ) ) );
 		$this->assertNotWPError( $enabled );
 		$this->assertNotEmpty( Scheduler::next( CyclePlanner::HOOK ), 'Enabled: a daily run is scheduled.' );
+		// Deactivating the plugin removes waiting actions; the next admin page
+		// (or Action Scheduler start) puts the daily run back.
+		Scheduler::cancel( CyclePlanner::HOOK );
+		CyclePlanner::maybeSchedule();
+		$this->assertNotEmpty( Scheduler::next( CyclePlanner::HOOK ), 'The daily run comes back after deactivation.' );
 		CyclePlanner::save( array_merge( CyclePlanner::get(), array( 'enabled' => false ) ) );
 		$this->assertEmpty( Scheduler::next( CyclePlanner::HOOK ) );
+		CyclePlanner::maybeSchedule();
+		$this->assertEmpty( Scheduler::next( CyclePlanner::HOOK ), 'A plan that is off stays off.' );
 
 		// REST.
 		$get = rest_do_request( new \WP_REST_Request( 'GET', '/ext-sia/v1/cycle-plan' ) );
