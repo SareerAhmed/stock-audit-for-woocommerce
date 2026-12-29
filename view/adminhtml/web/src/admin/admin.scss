@@ -8,6 +8,11 @@ $ext-sia-border-light: #dcdcde;
 $ext-sia-text: #1d2327;
 $ext-sia-muted: #646970;
 
+/* WordPress 7.2 selects keep 24px for their arrow; long texts ran into it. */
+.ext-sia-page select:not([multiple]) {
+	padding-right: 32px;
+}
+
 .ext-sia-page {
 	> .description {
 		max-width: 60em;
@@ -217,6 +222,27 @@ $ext-sia-muted: #646970;
 /* ---------------------------------------------------------------------
  * Export menu: one "Export" button opening CSV / Excel / PDF buttons.
  * ------------------------------------------------------------------- */
+// "All counts", "All flags": back to the list, a normal button with an arrow.
+.ext-sia-back {
+	margin: 12px 0 16px;
+
+	.wp-core-ui & .button {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding-left: 10px;
+
+		// ".wp-core-ui .button .dashicons" sets line-height 1.9, which
+		// drew the arrow low.
+		.dashicons {
+			width: 16px;
+			height: 16px;
+			font-size: 16px;
+			line-height: 1;
+		}
+	}
+}
+
 .ext-sia-export {
 	position: relative;
 	display: inline-flex;
@@ -405,10 +431,13 @@ $ext-sia-muted: #646970;
 
 .ext-sia-badge {
 	display: inline-block;
-	padding: 0 6px;
-	border-radius: 2px;
+	padding: 1px 8px;
+	border-radius: 3px;
 	background: #f0f0f1;
-	font-size: 11px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 18px;
+	vertical-align: middle;
 }
 
 .ext-sia-more {
@@ -438,6 +467,12 @@ $ext-sia-muted: #646970;
 	padding: 16px 20px;
 	margin-bottom: 16px;
 
+	> h3 {
+		margin-bottom: 0;
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
 	> h2:first-child,
 	> h3:first-child {
 		margin-top: 0;
@@ -445,6 +480,10 @@ $ext-sia-muted: #646970;
 
 	> * + * {
 		margin-top: 16px;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
 	}
 }
 
@@ -605,11 +644,14 @@ $ext-sia-muted: #646970;
 /* Stock counts (M7) */
 .ext-sia-count-head {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
+	gap: 8px 12px;
 
 	h2 {
 		margin: 0;
+		font-size: 18px;
+		line-height: 1.4;
 	}
 }
 
@@ -640,17 +682,105 @@ $ext-sia-muted: #646970;
 	}
 }
 
+.ext-sia-review-bar.ext-sia-panel-box > * + * {
+	margin-top: 0;
+}
+
 .ext-sia-count-tools {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 	gap: 16px;
+	margin-bottom: 16px;
+
+	> .ext-sia-panel-box {
+		margin-bottom: 0;
+		// The fields below follow the panel's width, not the screen's.
+		container-type: inline-size;
+	}
 
 	h3 {
 		margin-top: 0;
 	}
+
+	// Label in the first column, its field in the second; checkboxes and
+	// buttons line up under the fields. Same column width in every group,
+	// so fields line up across groups and panels.
+	.ext-sia-inline-fields {
+		display: grid;
+		grid-template-columns: 11em minmax(0, 1fr);
+		align-items: center;
+		gap: 12px 16px;
+		margin: 0;
+
+		> label {
+			grid-column: 1;
+		}
+
+		> label:has(input),
+		> select,
+		> input:not([type="checkbox"]):not([type="radio"]),
+		> .button {
+			grid-column: 2;
+			justify-self: start;
+			max-width: 100%;
+		}
+
+		> select {
+			width: 100%;
+			max-width: 320px;
+		}
+
+		// A count of labels: a few digits, at every screen size.
+		> input[type="number"] {
+			width: 6em;
+		}
+
+		> label:has(input) {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		// Two groups in one panel (count sheet, labels): a line between them.
+		+ .ext-sia-inline-fields {
+			padding-top: 16px;
+			border-top: 1px solid #f0f0f1;
+		}
+
+		// Narrow panel (tablet, phone): each label above its field.
+		@container (max-width: 520px) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 6px;
+
+			> label,
+			> label:has(input),
+			> select,
+			> input:not([type="checkbox"]):not([type="radio"]),
+			> .button {
+				grid-column: 1;
+			}
+
+			> select {
+				max-width: none;
+			}
+
+			> label:has(input),
+			> .button {
+				margin-top: 6px;
+			}
+		}
+
+	}
 }
 
 .ext-sia-count-lines {
+	// Phones: the table scrolls on its own instead of widening the page.
+	@media (max-width: 782px) {
+		display: block;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
 	.check-column {
 		width: 2.2em;
 	}
@@ -978,14 +1108,14 @@ $ext-sia-muted: #646970;
 .ext-sia-progress {
 	height: 8px;
 	margin: 8px 0 12px;
-	background: #f0f0f1;
+	background: $ext-sia-border-light;
 	border-radius: 4px;
 	overflow: hidden;
 
 	span {
 		display: block;
 		height: 100%;
-		background: #2271b1;
+		background: var(--wp-admin-theme-color, #2271b1);
 		transition: width 0.3s;
 	}
 }
@@ -1034,23 +1164,55 @@ $ext-sia-muted: #646970;
 	margin: 8px 0;
 }
 
-.ext-sia-link-danger,
-.ext-sia-link-danger:hover,
-.ext-sia-link-danger:focus {
+// Destructive links (Remove, Delete). ".wp-core-ui .button-link" in
+// WordPress 7.2 outranks a single class and turned them blue.
+.wp-core-ui .button-link.ext-sia-link-danger,
+.ext-sia-link-danger {
 	color: #b32d2e;
+	text-decoration: none;
+
+	&:hover,
+	&:focus {
+		color: #8a2424;
+		text-decoration: underline;
+	}
 }
 
-.button.ext-sia-button-danger {
+// "Cancel count" is a button-link in the markup; on the count page it gets
+// the same button shape as the other count actions.
+.wp-core-ui .ext-sia-count-actions .button-link.ext-sia-link-danger {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 16px;
+	border-width: 1px;
+	border-style: solid;
+	border-radius: 2px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+// Destructive buttons (Undo, Cancel count): red outline, red fill on hover.
+.wp-core-ui .button.ext-sia-button-danger,
+.wp-core-ui .ext-sia-count-actions .button-link.ext-sia-link-danger {
 	color: #b32d2e;
 	border-color: #b32d2e;
+	background: #fff;
 
 	&:hover,
 	&:focus {
 		color: #fff;
 		background: #b32d2e;
 		border-color: #b32d2e;
+		text-decoration: none;
+	}
+
+	&:focus {
+		box-shadow: 0 0 0 1px #fff, 0 0 0 3px #b32d2e;
+		outline: 2px solid transparent;
 	}
 }
+
 
 .ext-sia-chip-remove {
 	display: inline-block;

@@ -22,7 +22,7 @@ $ext_sia_back  = CountsPage::link();
 <div class="wrap ext-sia-page ext-sia-counts-page">
 	<h1 class="wp-heading-inline"><?php esc_html_e( 'Stock Counts', 'stock-audit-for-woocommerce' ); ?></h1>
 	<hr class="wp-header-end">
-	<p><a href="<?php echo esc_url( $ext_sia_back ); ?>"><?php esc_html_e( '← All counts', 'stock-audit-for-woocommerce' ); ?></a></p>
+	<p class="ext-sia-back"><a class="button" href="<?php echo esc_url( $ext_sia_back ); ?>"><span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span><?php esc_html_e( 'All counts', 'stock-audit-for-woocommerce' ); ?></a></p>
 	<?php
 	if ( ! $ext_sia_count ) {
 		echo '<div class="notice notice-error inline"><p>' . esc_html( $data['error'] ? $data['error'] : __( 'Count not found.', 'stock-audit-for-woocommerce' ) ) . '</p></div></div>';

@@ -33,7 +33,7 @@ $ext_sia_views      = array(
 	<?php endif; ?>
 
 	<?php if ( $data['flag'] ) : ?>
-		<p><a href="<?php echo esc_url( AnomaliesPage::link() ); ?>"><?php esc_html_e( '← All flags', 'stock-audit-for-woocommerce' ); ?></a></p>
+		<p class="ext-sia-back"><a class="button" href="<?php echo esc_url( AnomaliesPage::link() ); ?>"><span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span><?php esc_html_e( 'All flags', 'stock-audit-for-woocommerce' ); ?></a></p>
 	<?php else : ?>
 		<ul class="subsubsub">
 			<?php

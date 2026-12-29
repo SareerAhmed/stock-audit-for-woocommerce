@@ -1,21 +1,21 @@
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: fr_FR\n"
-"Language-Team: \n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-16T09:03:36+00:00\n"
-"POT-Creation-Date: 2026-12-15T11:14:29+01:00\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Stock Audit for WooCommerce 1.0.0\n"
 "Report-Msgid-Bugs-To: https://woocommerce.com/my-account/create-a-ticket/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T11:14:29+01:00\n"
+"PO-Revision-Date: 2026-12-16T09:03:36+00:00\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: stock-audit-for-woocommerce\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: stock-audit-for-woocommerce.php:3
+#: stock-audit-for-woocommerce.php
 #: Services/Privacy/PrivacyService.php:71
 #: Services/Privacy/PrivacyService.php:85
 #: Services/Privacy/PrivacyService.php:99
@@ -25,17 +25,17 @@ msgid "Stock Audit for WooCommerce"
 msgstr ""
 
 #. Description of the plugin
-#: stock-audit-for-woocommerce.php:4
+#: stock-audit-for-woocommerce.php
 msgid "The stock audit trail for WooCommerce: every unit in and out with its source and reason, physical counts that find the difference, and the cost of what went missing."
 msgstr ""
 
 #. Author of the plugin
-#: stock-audit-for-woocommerce.php:5
+#: stock-audit-for-woocommerce.php
 msgid "FME Addons"
 msgstr ""
 
 #. Author URI of the plugin
-#: stock-audit-for-woocommerce.php:6
+#: stock-audit-for-woocommerce.php
 msgid "https://woocommerce.com/vendor/fmeaddons"
 msgstr ""
 
@@ -126,46 +126,57 @@ msgstr[1] ""
 msgid "The ledger adds up: %1$d products, %2$d lines, %3$d order items, %4$d counts and adjustments checked."
 msgstr ""
 
+#: Controllers/BackendController.php:37
 #: Controllers/BackendController.php:38
-#: Controllers/BackendController.php:39
+#: view/adminhtml/templates/admin/ledger/page.php:44
 msgid "Stock Ledger"
 msgstr "Registre des stocks"
 
+#: Controllers/BackendController.php:43
 #: Controllers/BackendController.php:44
-#: Controllers/BackendController.php:45
+#: view/adminhtml/templates/admin/adjustments/page.php:18
+#: view/adminhtml/templates/admin/adjustments/page.php:21
 msgid "Stock Adjustments"
 msgstr "Ajustements de stock"
 
+#: Controllers/BackendController.php:49
 #: Controllers/BackendController.php:50
-#: Controllers/BackendController.php:51
+#: view/adminhtml/templates/admin/counts/detail.php:23
+#: view/adminhtml/templates/admin/counts/page.php:18
+#: view/adminhtml/templates/admin/counts/page.php:21
 msgid "Stock Counts"
 msgstr "Inventaires"
 
+#: Controllers/BackendController.php:55
 #: Controllers/BackendController.php:56
-#: Controllers/BackendController.php:57
+#: view/adminhtml/templates/admin/reports/page.php:19
+#: view/adminhtml/templates/admin/reports/page.php:21
 msgid "Stock Reports"
 msgstr "Rapports de stock"
 
+#: Controllers/BackendController.php:61
 #: Controllers/BackendController.php:62
-#: Controllers/BackendController.php:63
+#: view/adminhtml/templates/admin/anomalies/page.php:27
 msgid "Stock Anomalies"
 msgstr "Anomalies de stock"
 
+#: Controllers/BackendController.php:67
 #: Controllers/BackendController.php:68
-#: Controllers/BackendController.php:69
+#: view/adminhtml/templates/admin/tools/page.php:21
 msgid "Stock Audit Tools"
 msgstr "Outils d'audit de stock"
 
-#: Controllers/BackendController.php:126
-#: Controllers/CountScreenController.php:143
+#: Controllers/BackendController.php:125
+#: Controllers/BackendController.php:129
+#: Controllers/CountScreenController.php:219
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Désolé, vous n'avez pas accès à cette page."
 
-#: Controllers/CountScreenController.php:59
-#: Controllers/CountScreenController.php:60
+#: Controllers/Admin/AdminUi.php:260
+#: Controllers/CountScreenController.php:86
+#: Controllers/CountScreenController.php:87
 #: Services/Ledger/Labels.php:49
-#: view/adminhtml/web/build/admin-app.js:1
-#: view/adminhtml/web/build/count.js:1
+#: view/adminhtml/templates/count/list.php:15
 msgid "Stock count"
 msgstr "Inventaire"
 
@@ -205,9 +216,9 @@ msgstr ""
 
 #: Controllers/ProductController.php:703
 #: Controllers/Rest/AdjustmentsController.php:426
-#: Controllers/Rest/CountsController.php:938
+#: Controllers/Rest/CountsController.php:929
+#: view/adminhtml/templates/admin/ledger/table.php:90
 #: view/adminhtml/templates/product/ledger-rows.php:62
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "System"
 msgstr "Système"
 
@@ -228,7 +239,7 @@ msgstr ""
 #: Controllers/Rest/AdjustmentsController.php:129
 #: Core/BaseRestController.php:73
 #: Services/Counts/CountSheetPdf.php:82
-#: Services/Export/ExportBuilder.php:729
+#: Services/Export/ExportBuilder.php:731
 #: Services/Labels/LabelSheet.php:344
 #: Services/Reports/StockReportExport.php:141
 #: Services/Reports/VarianceExport.php:103
@@ -241,17 +252,17 @@ msgstr ""
 msgid "Adjustment not found."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:643
+#: Controllers/Rest/CountsController.php:650
 #: Services/Counts/CountScheduler.php:75
 #: Services/Counts/CountSession.php:75
 msgid "Choose a date and time in the future."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:720
+#: Controllers/Rest/CountsController.php:727
 msgid "No products are due for counting."
 msgstr ""
 
-#: Controllers/Rest/CountsController.php:813
+#: Controllers/Rest/CountsController.php:820
 msgid "This product was deleted or no longer tracks stock, so its change cannot be restored."
 msgstr ""
 
@@ -287,6 +298,7 @@ msgid "Product not found."
 msgstr ""
 
 #. translators: %s: scanned code
+#. translators: %s: SKU or barcode
 #: Controllers/Rest/ProductsController.php:100
 #: Services/Adjustments/AdjustmentService.php:154
 #: Services/Counts/CountSession.php:388
@@ -332,10 +344,10 @@ msgstr ""
 msgid "Reasons and approvals"
 msgstr ""
 
+#: Controllers/Admin/CountsPage.php:67
 #: Etc/Configs.php:40
 #: Services/Reports/VarianceExport.php:251
 #: Services/Reports/VarianceExport.php:337
-#: view/adminhtml/web/build/admin-app.js:71
 msgid "Counts"
 msgstr "Inventaires"
 
@@ -494,7 +506,7 @@ msgstr ""
 
 #: Etc/Configs.php:193
 #: Services/Status/StatusReport.php:93
-#: view/adminhtml/web/build/admin-app.js:77
+#: view/adminhtml/templates/admin/tools/page.php:55
 msgid "Direct database check"
 msgstr "Contrôle direct de la base de données"
 
@@ -519,7 +531,7 @@ msgid "Daily"
 msgstr ""
 
 #: Etc/Configs.php:208
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/tools/page.php:30
 msgid "Rebuild past history"
 msgstr "Reconstruire l'historique"
 
@@ -535,6 +547,7 @@ msgstr ""
 msgid "Keep history"
 msgstr ""
 
+#. translators: %d: months
 #: Etc/Configs.php:227
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
@@ -695,6 +708,7 @@ msgstr ""
 msgid "Stock changes to look at"
 msgstr ""
 
+#. translators: 1: number of alerts, 2: site name
 #: Services/Alerts/SlackChannel.php:38
 #, php-format
 msgid "%1$d stock alert on %2$s"
@@ -702,6 +716,7 @@ msgid_plural "%1$d stock alerts on %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: site name
 #: Services/Alerts/SlackChannel.php:40
 #, php-format
 msgid "Stock alert on %s"
@@ -776,6 +791,8 @@ msgstr ""
 msgid "%1$s changed stock at %2$s, outside business hours."
 msgstr ""
 
+#. translators: 1: user name, 2: store date and time
+#. translators: 1: user name, 2: times, 3: hours
 #: Services/Anomalies/Rules/OutOfHours.php:93
 #: Services/Anomalies/Rules/RepeatedAdjustment.php:81
 msgid "A user"
@@ -791,12 +808,12 @@ msgstr ""
 msgid "%1$s adjusted this product %2$d times within %3$d hours."
 msgstr ""
 
-#: Services/Anomalies/Rules/SyncOverwrite.php:42
+#: Services/Anomalies/Rules/SyncOverwrite.php:43
 msgid "Sync overwrote a sale"
 msgstr ""
 
 #. translators: 1: source, 2: stock, 3: order number
-#: Services/Anomalies/Rules/SyncOverwrite.php:90
+#: Services/Anomalies/Rules/SyncOverwrite.php:91
 #, php-format
 msgid "A change from \"%1$s\" set stock back to %2$s right after order #%3$d took stock."
 msgstr ""
@@ -817,8 +834,8 @@ msgstr ""
 msgid "Stock changed by %s and the source could not be identified."
 msgstr ""
 
+#: Controllers/Admin/ReportsPage.php:281
 #: Services/Cost/PriceChart.php:134
-#: view/adminhtml/web/build/admin-app.js:45
 msgid "Today"
 msgstr "Aujourd'hui"
 
@@ -971,9 +988,10 @@ msgstr ""
 msgid "No counted lines to approve."
 msgstr ""
 
-#: Services/Counts/CountSession.php:799
+#: Services/Counts/CountSession.php:825
 #: Services/Counts/CountSheetPdf.php:87
 #: Services/Labels/LabelSheet.php:396
+#: view/adminhtml/templates/admin/counts/detail.php:28
 msgid "Count not found."
 msgstr ""
 
@@ -1009,11 +1027,11 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:335
 #: Services/Privacy/PrivacyService.php:131
 #: Services/Privacy/PrivacyService.php:277
+#: view/adminhtml/templates/admin/adjustments/list.php:57
+#: view/adminhtml/templates/admin/ledger/table.php:22
 #: view/adminhtml/templates/pdf/count-sheet.php:78
 #: view/adminhtml/templates/product/history-panel.php:65
 #: view/adminhtml/templates/product/ledger-rows.php:26
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:12
 msgid "Date"
 msgstr "Date"
 
@@ -1026,20 +1044,23 @@ msgstr ""
 #: Services/Privacy/PrivacyService.php:135
 #: Services/Reports/StockReportExport.php:394
 #: Services/Reports/VarianceExport.php:153
+#: view/adminhtml/templates/admin/adjustments/form.php:93
+#: view/adminhtml/templates/admin/adjustments/list.php:132
+#: view/adminhtml/templates/admin/adjustments/transfer.php:26
+#: view/adminhtml/templates/admin/counts/lines.php:27
+#: view/adminhtml/templates/admin/ledger/table.php:23
+#: view/adminhtml/templates/admin/reports/period.php:260
+#: view/adminhtml/templates/admin/reports/valuation.php:169
+#: view/adminhtml/templates/admin/reports/valuation.php:188
+#: view/adminhtml/templates/admin/reports/variance-lines.php:23
+#: view/adminhtml/templates/admin/reports/variance.php:255
+#: view/adminhtml/templates/admin/reports/variance.php:316
+#: view/adminhtml/templates/count/counting.php:128
 #: view/adminhtml/templates/pdf/count-sheet.php:93
 #: view/adminhtml/templates/pdf/stock-report.php:104
 #: view/adminhtml/templates/pdf/variance.php:89
 #: view/adminhtml/templates/product/history-panel.php:67
 #: view/adminhtml/templates/product/ledger-rows.php:28
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:13
-#: view/adminhtml/web/build/admin-app.js:26
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:42
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/admin-app.js:47
-#: view/adminhtml/web/build/admin-app.js:53
 msgid "Product"
 msgstr "Produit"
 
@@ -1055,8 +1076,8 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:339
 #: Services/Reports/StockReportExport.php:396
 #: Services/Reports/VarianceExport.php:155
+#: view/adminhtml/templates/admin/ledger/page.php:69
 #: view/adminhtml/templates/pdf/count-sheet.php:94
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "SKU"
 msgstr "UGS"
 
@@ -1075,17 +1096,17 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:330
 #: Services/Export/ExportBuilder.php:344
+#: view/adminhtml/templates/admin/ledger/table.php:28
 #: view/adminhtml/templates/product/history-panel.php:72
 #: view/adminhtml/templates/product/ledger-rows.php:34
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "User"
 msgstr "Utilisateur"
 
 #: Services/Export/ExportBuilder.php:331
 #: Services/Export/ExportBuilder.php:341
+#: view/adminhtml/templates/admin/ledger/table.php:26
 #: view/adminhtml/templates/product/history-panel.php:71
 #: view/adminhtml/templates/product/ledger-rows.php:32
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "Source"
 msgstr "Source"
 
@@ -1100,26 +1121,26 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:342
 #: Services/Reports/VarianceExport.php:160
+#: view/adminhtml/templates/admin/adjustments/form.php:37
+#: view/adminhtml/templates/admin/counts/lines.php:34
+#: view/adminhtml/templates/admin/counts/lines.php:113
+#: view/adminhtml/templates/admin/ledger/page.php:247
+#: view/adminhtml/templates/admin/reports/shrinkage.php:34
+#: view/adminhtml/templates/admin/reports/variance-lines.php:26
+#: view/adminhtml/templates/admin/reports/variance.php:82
 #: view/adminhtml/templates/pdf/variance.php:92
 #: view/adminhtml/templates/product/reason-fields-inline.php:19
-#: view/adminhtml/web/build/admin-app.js:7
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:26
-#: view/adminhtml/web/build/admin-app.js:28
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/admin-app.js:58
 msgid "Reason"
 msgstr "Motif"
 
 #: Services/Export/ExportBuilder.php:343
 #: Services/Privacy/PrivacyService.php:147
 #: Services/Privacy/PrivacyService.php:303
+#: view/adminhtml/templates/admin/adjustments/form.php:66
+#: view/adminhtml/templates/admin/adjustments/transfer.php:52
+#: view/adminhtml/templates/admin/ledger/page.php:258
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
-#: view/adminhtml/web/build/admin-app.js:7
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:15
 msgid "Note"
 msgstr "Note"
 
@@ -1129,30 +1150,31 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:346
 #: Services/Privacy/PrivacyService.php:139
+#: view/adminhtml/templates/admin/adjustments/form.php:28
+#: view/adminhtml/templates/admin/adjustments/form.php:96
+#: view/adminhtml/templates/admin/ledger/table.php:24
 #: view/adminhtml/templates/product/history-panel.php:70
 #: view/adminhtml/templates/product/ledger-rows.php:30
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:8
 msgid "Change"
 msgstr "Variation"
 
 #: Services/Export/ExportBuilder.php:347
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:99
 msgid "After"
 msgstr "Après"
 
 #: Services/Export/ExportBuilder.php:348
 #: Services/Reports/StockReportExport.php:289
 #: Services/Reports/VarianceExport.php:164
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/ledger/table.php:30
+#: view/adminhtml/templates/admin/reports/valuation.php:190
 msgid "Unit cost"
 msgstr "Coût unitaire"
 
 #: Services/Export/ExportBuilder.php:349
 #: Services/Reports/StockReportExport.php:290
 #: Services/Reports/VarianceExport.php:165
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/valuation.php:191
 msgid "Unit price"
 msgstr "Prix unitaire"
 
@@ -1166,19 +1188,19 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:352
 #: Services/Reports/VarianceExport.php:157
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/counts/form.php:68
+#: view/adminhtml/templates/admin/parts/location-select.php:19
+#: view/adminhtml/templates/admin/reports/location-field.php:21
 msgid "Location"
 msgstr "Emplacement"
 
 #: Services/Export/ExportBuilder.php:353
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/table.php:69
 msgid "Rebuilt"
 msgstr "Reconstruit"
 
 #: Services/Export/ExportBuilder.php:463
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:111
 msgid "Ledger"
 msgstr "Registre"
 
@@ -1192,15 +1214,15 @@ msgstr ""
 msgid "%1$s lines, net change %2$s, %3$s at cost."
 msgstr ""
 
+#: Controllers/Admin/ToolsPage.php:81
 #: Services/Export/ExportBuilder.php:536
 #: Services/Export/ScheduledReportEmail.php:104
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "Stock ledger"
 msgstr "Registre des stocks"
 
+#: Controllers/Admin/ToolsPage.php:82
 #: Services/Export/ExportBuilder.php:536
 #: Services/Export/ScheduledReportEmail.php:109
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "Price and cost history"
 msgstr "Historique des prix et coûts"
 
@@ -1210,17 +1232,17 @@ msgstr "Historique des prix et coûts"
 msgid "This PDF lists the first %s lines; the totals cover all of them. Export as CSV or Excel for every line."
 msgstr ""
 
-#: Services/Export/ExportBuilder.php:571
+#: Services/Export/ExportBuilder.php:573
 #: Services/Reports/StockReportExport.php:417
 #: Services/Reports/VarianceExport.php:198
 msgid "Yes"
 msgstr ""
 
-#: Services/Export/ExportBuilder.php:716
+#: Services/Export/ExportBuilder.php:718
 msgid "All dates"
 msgstr ""
 
-#: Services/Export/ExportBuilder.php:733
+#: Services/Export/ExportBuilder.php:735
 msgid "This export is not ready or has expired."
 msgstr ""
 
@@ -1250,29 +1272,29 @@ msgstr ""
 msgid "{report}"
 msgstr ""
 
+#: Controllers/Admin/ToolsPage.php:77
 #: Services/Export/ScheduledReportEmail.php:105
 #: Services/Reports/StockReportExport.php:238
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "Stock period report"
 msgstr "Rapport de stock par période"
 
+#: Controllers/Admin/ReportsPage.php:59
+#: Controllers/Admin/ToolsPage.php:80
 #: Services/Export/ScheduledReportEmail.php:106
-#: view/adminhtml/web/build/admin-app.js:62
-#: view/adminhtml/web/build/admin-app.js:71
 msgid "Count variance"
 msgstr "Écarts d'inventaire"
 
+#: Controllers/Admin/ReportsPage.php:58
+#: Controllers/Admin/ToolsPage.php:79
 #: Services/Export/ScheduledReportEmail.php:107
 #: Services/Reports/StockReportExport.php:352
-#: view/adminhtml/web/build/admin-app.js:62
-#: view/adminhtml/web/build/admin-app.js:71
 msgid "Shrinkage"
 msgstr "Démarque"
 
+#: Controllers/Admin/ReportsPage.php:61
+#: Controllers/Admin/ToolsPage.php:78
 #: Services/Export/ScheduledReportEmail.php:108
 #: Services/Reports/StockReportExport.php:283
-#: view/adminhtml/web/build/admin-app.js:62
-#: view/adminhtml/web/build/admin-app.js:71
 msgid "Stock valuation"
 msgstr "Valorisation du stock"
 
@@ -1369,18 +1391,19 @@ msgstr ""
 msgid "Order #%1$d item #%2$d has %3$d sale lines and took %4$s units for %5$s ordered."
 msgstr ""
 
+#: Controllers/Admin/AdminUi.php:259
 #: Services/Ledger/IntegrityCheck.php:280
 #: Services/Ledger/Labels.php:48
-#: view/adminhtml/web/build/admin-app.js:1
-#: view/adminhtml/web/build/admin-app.js:12
+#: view/adminhtml/templates/admin/adjustments/list.php:81
 msgid "Adjustment"
 msgstr "Ajustement"
 
 #: Services/Ledger/IntegrityCheck.php:291
 #: Services/Reports/VarianceExport.php:150
+#: view/adminhtml/templates/admin/counts/list.php:44
+#: view/adminhtml/templates/admin/reports/variance-lines.php:24
+#: view/adminhtml/templates/count/list.php:37
 #: view/adminhtml/templates/pdf/variance.php:90
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:44
 msgid "Count"
 msgstr "Inventaire"
 
@@ -1510,128 +1533,129 @@ msgstr ""
 msgid "Adjustment #%d has a reason that does not exist."
 msgstr ""
 
+#: Controllers/Admin/AdminUi.php:245
 #: Services/Ledger/Labels.php:34
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Sale"
 msgstr "Vente"
 
+#: Controllers/Admin/AdminUi.php:246
 #: Services/Ledger/Labels.php:35
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Cancelled order"
 msgstr "Commande annulée"
 
+#: Controllers/Admin/AdminUi.php:247
 #: Services/Ledger/Labels.php:36
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Refund"
 msgstr "Remboursement"
 
+#: Controllers/Admin/AdminUi.php:248
 #: Services/Ledger/Labels.php:37
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Order edit"
 msgstr "Modification de commande"
 
+#: Controllers/Admin/AdminUi.php:249
 #: Services/Ledger/Labels.php:38
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Manual edit"
 msgstr "Modification manuelle"
 
+#: Controllers/Admin/AdminUi.php:250
 #: Services/Ledger/Labels.php:39
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "API"
 msgstr "API"
 
+#: Controllers/Admin/AdminUi.php:251
 #: Services/Ledger/Labels.php:40
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "CSV import"
 msgstr "Import CSV"
 
+#: Controllers/Admin/AdminUi.php:252
 #: Services/Ledger/Labels.php:41
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
+#: Controllers/Admin/AdminUi.php:253
 #: Services/Ledger/Labels.php:42
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Scheduled task"
 msgstr "Tâche planifiée"
 
+#: Controllers/Admin/AdminUi.php:254
 #: Services/Ledger/Labels.php:43
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Plugin"
 msgstr "Extension"
 
+#: Controllers/Admin/AdminUi.php:255
 #: Services/Ledger/Labels.php:44
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Direct meta write"
 msgstr "Écriture directe de méta"
 
+#: Controllers/Admin/AdminUi.php:256
 #: Services/Ledger/Labels.php:45
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Direct database change"
 msgstr "Modification directe de la base de données"
 
+#: Controllers/Admin/AdminUi.php:257
 #: Services/Ledger/Labels.php:46
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Setting change"
 msgstr "Changement de réglage"
 
+#: Controllers/Admin/AdminUi.php:258
 #: Services/Ledger/Labels.php:47
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Correction"
 msgstr "Correction"
 
+#: Controllers/Admin/AdminUi.php:265
 #: Services/Ledger/Labels.php:50
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Count undone"
 msgstr "Inventaire annulé"
 
+#: Controllers/Admin/AdminUi.php:266
 #: Services/Ledger/Labels.php:51
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Adjustment undone"
 msgstr "Ajustement annulé"
 
+#: Controllers/Admin/AdjustmentsPage.php:49
+#: Controllers/Admin/AdminUi.php:261
 #: Services/Ledger/Labels.php:52
 #: Services/Reports/PeriodReport.php:192
-#: view/adminhtml/web/build/admin-app.js:1
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/templates/admin/adjustments/list.php:81
 msgid "Goods received"
 msgstr "Marchandise reçue"
 
+#: Controllers/Admin/AdminUi.php:262
 #: Services/Ledger/Labels.php:53
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Transfer in"
 msgstr "Transfert entrant"
 
+#: Controllers/Admin/AdminUi.php:263
 #: Services/Ledger/Labels.php:54
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Transfer out"
 msgstr "Transfert sortant"
 
+#: Controllers/Admin/AdminUi.php:264
 #: Services/Ledger/Labels.php:55
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Rebuilt opening balance"
 msgstr "Solde d'ouverture reconstruit"
 
+#: Controllers/Admin/AdminUi.php:278
 #: Services/Ledger/Labels.php:69
-#: view/adminhtml/web/build/admin-app.js:1
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:101
+#: view/adminhtml/templates/admin/counts/form.php:104
 msgid "Stock status"
 msgstr "État du stock"
 
+#: Controllers/Admin/AdminUi.php:279
 #: Services/Ledger/Labels.php:70
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Manage stock"
 msgstr "Gérer le stock"
 
+#: Controllers/Admin/AdminUi.php:280
 #: Services/Ledger/Labels.php:71
-#: view/adminhtml/web/build/admin-app.js:1
 msgid "Backorders"
 msgstr "Commandes en réapprovisionnement"
 
 #. translators: 1: setting name, 2: old value, 3: new value
+#: Controllers/Admin/AdminUi.php:287
 #: Services/Ledger/Labels.php:76
-#: view/adminhtml/web/build/admin-app.js:2
 #, js-format,php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr "%1$s : %2$s → %3$s"
@@ -1645,7 +1669,7 @@ msgid "Sale ends"
 msgstr ""
 
 #. translators: %d: product id
-#: Services/Ledger/LedgerQuery.php:554
+#: Services/Ledger/LedgerQuery.php:560
 #: Services/Reports/ProductInfo.php:82
 #: Services/Reports/VarianceReport.php:488
 #, php-format
@@ -1682,7 +1706,7 @@ msgid "Stock alert reviews"
 msgstr ""
 
 #: Services/Privacy/PrivacyService.php:299
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:22
 msgid "Reviewed"
 msgstr "Vérifié"
 
@@ -1691,8 +1715,8 @@ msgid "Scheduled stock reports"
 msgstr ""
 
 #: Services/Privacy/PrivacyService.php:329
-#: view/adminhtml/web/build/admin-app.js:62
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:67
+#: view/adminhtml/templates/admin/tools/page.php:123
 msgid "Report"
 msgstr "Rapport"
 
@@ -1819,6 +1843,7 @@ msgid "Refunds"
 msgstr ""
 
 #: Services/Reports/PeriodReport.php:193
+#: view/adminhtml/templates/admin/adjustments/list.php:42
 msgid "Adjustments"
 msgstr ""
 
@@ -1836,12 +1861,12 @@ msgstr ""
 
 #: Services/Reports/ShrinkageReport.php:563
 #: Services/Reports/VarianceReport.php:523
-#: view/adminhtml/web/build/admin-app.js:7
+#: view/adminhtml/templates/admin/ledger/page.php:249
 msgid "No reason"
 msgstr "Sans motif"
 
 #: Services/Reports/ShrinkageReport.php:570
-#: view/adminhtml/web/build/admin-app.js:66
+#: view/adminhtml/templates/admin/ledger/page.php:23
 msgid "No user (system)"
 msgstr "Aucun utilisateur (système)"
 
@@ -1858,26 +1883,29 @@ msgstr ""
 
 #: Services/Reports/StockReportExport.php:192
 #: Services/Reports/StockReportExport.php:249
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:190
+#: view/adminhtml/templates/admin/reports/period.php:261
 msgid "Opening"
 msgstr "Ouverture"
 
 #: Services/Reports/StockReportExport.php:197
 #: Services/Reports/StockReportExport.php:217
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:154
+#: view/adminhtml/templates/admin/reports/period.php:240
+#: view/adminhtml/templates/admin/reports/period.php:265
 msgid "Not explained"
 msgstr "Non expliqué"
 
 #: Services/Reports/StockReportExport.php:198
 #: Services/Reports/StockReportExport.php:249
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:191
+#: view/adminhtml/templates/admin/reports/period.php:266
 msgid "Closing"
 msgstr "Clôture"
 
 #: Services/Reports/StockReportExport.php:199
 #: Services/Reports/StockReportExport.php:249
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:241
 msgid "Opening value"
 msgstr "Valeur d'ouverture"
 
@@ -1893,24 +1921,27 @@ msgstr ""
 
 #: Services/Reports/StockReportExport.php:205
 #: Services/Reports/StockReportExport.php:220
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:161
 msgid "Cost changes"
 msgstr "Variations de coût"
 
 #: Services/Reports/StockReportExport.php:206
 #: Services/Reports/StockReportExport.php:249
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:192
+#: view/adminhtml/templates/admin/reports/period.php:238
+#: view/adminhtml/templates/admin/reports/period.php:267
 msgid "Closing value"
 msgstr "Valeur de clôture"
 
 #: Services/Reports/StockReportExport.php:210
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:91
+#: view/adminhtml/templates/admin/reports/period.php:141
 msgid "Opening stock"
 msgstr "Stock d'ouverture"
 
 #: Services/Reports/StockReportExport.php:222
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:102
+#: view/adminhtml/templates/admin/reports/period.php:167
 msgid "Closing stock"
 msgstr "Stock de clôture"
 
@@ -1918,9 +1949,8 @@ msgstr "Stock de clôture"
 #: Services/Reports/StockReportExport.php:271
 #: Services/Reports/StockReportExport.php:337
 #: Services/Reports/VarianceExport.php:358
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
+#: view/adminhtml/templates/admin/reports/group-select.php:29
+#: view/adminhtml/templates/admin/reports/variance.php:171
 msgid "By category"
 msgstr "Par catégorie"
 
@@ -1928,36 +1958,35 @@ msgstr "Par catégorie"
 #: Services/Reports/StockReportExport.php:272
 #: Services/Reports/StockReportExport.php:339
 #: Services/Reports/VarianceExport.php:359
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/group-select.php:30
+#: view/adminhtml/templates/admin/reports/shrinkage.php:168
+#: view/adminhtml/templates/admin/reports/variance.php:173
 msgid "By location"
 msgstr "Par emplacement"
 
 #: Services/Reports/StockReportExport.php:245
 #: Services/Reports/StockReportExport.php:310
 #: Services/Reports/VarianceExport.php:251
+#: view/adminhtml/templates/admin/adjustments/list.php:60
+#: view/adminhtml/templates/admin/reports/period.php:135
+#: view/adminhtml/templates/admin/reports/shrinkage.php:138
+#: view/adminhtml/templates/admin/reports/shrinkage.php:178
+#: view/adminhtml/templates/admin/reports/valuation.php:133
+#: view/adminhtml/templates/admin/reports/variance.php:145
+#: view/adminhtml/templates/admin/reports/variance.php:214
 #: view/adminhtml/templates/pdf/variance.php:69
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:38
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
-#: view/adminhtml/web/build/admin-app.js:58
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "Units"
 msgstr "Unités"
 
 #: Services/Reports/StockReportExport.php:245
 #: Services/Reports/VarianceExport.php:251
+#: view/adminhtml/templates/admin/reports/period.php:136
+#: view/adminhtml/templates/admin/reports/shrinkage.php:139
+#: view/adminhtml/templates/admin/reports/shrinkage.php:179
+#: view/adminhtml/templates/admin/reports/variance-lines.php:30
+#: view/adminhtml/templates/admin/reports/variance.php:215
 #: view/adminhtml/templates/pdf/variance.php:70
 #: view/adminhtml/templates/pdf/variance.php:96
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:58
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "At cost"
 msgstr "Au coût"
 
@@ -1968,40 +1997,44 @@ msgstr ""
 
 #. translators: %s: date
 #: Services/Reports/StockReportExport.php:285
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/adjustments/form.php:94
+#: view/adminhtml/templates/admin/reports/valuation.php:79
 msgid "Stock now"
 msgstr "Stock actuel"
 
+#. translators: %s: date
 #: Services/Reports/StockReportExport.php:285
 #, php-format
 msgid "Stock at the end of %s"
 msgstr ""
 
 #: Services/Reports/StockReportExport.php:288
+#: view/adminhtml/templates/admin/adjustments/list.php:134
+#: view/adminhtml/templates/admin/ledger/table.php:25
+#: view/adminhtml/templates/admin/reports/valuation.php:168
+#: view/adminhtml/templates/admin/reports/valuation.php:189
 #: view/adminhtml/templates/product/ledger-rows.php:31
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:13
-#: view/adminhtml/web/build/admin-app.js:53
 msgid "Stock"
 msgstr "Stock"
 
 #: Services/Reports/StockReportExport.php:291
 #: Services/Reports/StockReportExport.php:302
 #: Services/Reports/StockReportExport.php:310
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:47
-#: view/adminhtml/web/build/admin-app.js:52
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/adjustments/list.php:61
+#: view/adminhtml/templates/admin/reports/valuation.php:76
+#: view/adminhtml/templates/admin/reports/valuation.php:134
+#: view/adminhtml/templates/admin/reports/valuation.php:166
+#: view/adminhtml/templates/admin/reports/valuation.php:192
 msgid "Value at cost"
 msgstr "Valeur au coût"
 
 #: Services/Reports/StockReportExport.php:292
 #: Services/Reports/StockReportExport.php:303
 #: Services/Reports/StockReportExport.php:310
-#: view/adminhtml/web/build/admin-app.js:48
-#: view/adminhtml/web/build/admin-app.js:52
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/valuation.php:82
+#: view/adminhtml/templates/admin/reports/valuation.php:135
+#: view/adminhtml/templates/admin/reports/valuation.php:167
+#: view/adminhtml/templates/admin/reports/valuation.php:193
 msgid "Value at retail"
 msgstr "Valeur au prix de vente"
 
@@ -2013,17 +2046,17 @@ msgstr ""
 #: Services/Reports/StockReportExport.php:300
 #: Services/Reports/StockReportExport.php:310
 #: Services/Reports/StockReportExport.php:499
+#: view/adminhtml/templates/admin/adjustments/list.php:59
+#: view/adminhtml/templates/admin/counts/form.php:120
+#: view/adminhtml/templates/admin/counts/plan.php:36
+#: view/adminhtml/templates/admin/ledger/page.php:61
+#: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:29
-#: view/adminhtml/web/build/admin-app.js:52
 msgid "Products"
 msgstr "Produits"
 
 #: Services/Reports/StockReportExport.php:301
-#: view/adminhtml/web/build/admin-app.js:49
+#: view/adminhtml/templates/admin/reports/valuation.php:88
 msgid "Units in stock"
 msgstr "Unités en stock"
 
@@ -2041,13 +2074,13 @@ msgstr ""
 
 #: Services/Reports/StockReportExport.php:336
 #: Services/Reports/VarianceExport.php:361
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:162
+#: view/adminhtml/templates/admin/reports/variance.php:174
 msgid "By reason"
 msgstr "Par motif"
 
 #: Services/Reports/StockReportExport.php:338
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:165
 msgid "By staff member"
 msgstr "Par membre du personnel"
 
@@ -2055,12 +2088,13 @@ msgstr "Par membre du personnel"
 #: Services/Reports/StockReportExport.php:378
 #: Services/Reports/VarianceExport.php:251
 #: Services/Reports/VarianceExport.php:273
+#: view/adminhtml/templates/admin/adjustments/list.php:109
+#: view/adminhtml/templates/admin/counts/detail.php:189
+#: view/adminhtml/templates/admin/counts/detail.php:224
+#: view/adminhtml/templates/admin/reports/variance.php:212
+#: view/adminhtml/templates/count/counting.php:109
 #: view/adminhtml/templates/pdf/variance.php:67
 #: view/adminhtml/templates/pdf/variance.php:86
-#: view/adminhtml/web/build/admin-app.js:13
-#: view/adminhtml/web/build/admin-app.js:23
-#: view/adminhtml/web/build/admin-app.js:25
-#: view/adminhtml/web/build/admin-app.js:40
 msgid "Lines"
 msgstr "Lignes"
 
@@ -2073,14 +2107,14 @@ msgstr ""
 #: Services/Reports/StockReportExport.php:358
 #: Services/Reports/StockReportExport.php:367
 #: Services/Reports/StockReportExport.php:378
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:90
 msgid "Loss at cost"
 msgstr "Perte au coût"
 
 #: Services/Reports/StockReportExport.php:359
 #: Services/Reports/StockReportExport.php:368
 #: Services/Reports/StockReportExport.php:378
-#: view/adminhtml/web/build/admin-app.js:59
+#: view/adminhtml/templates/admin/reports/shrinkage.php:96
 msgid "Loss at retail"
 msgstr "Perte au prix de vente"
 
@@ -2112,7 +2146,7 @@ msgstr ""
 
 #: Services/Reports/StockReportExport.php:397
 #: Services/Reports/VarianceExport.php:156
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:31
 msgid "Categories"
 msgstr "Catégories"
 
@@ -2131,50 +2165,54 @@ msgstr ""
 msgid "Count ID"
 msgstr ""
 
+#: Controllers/Admin/AdjustmentsPage.php:131
+#: Controllers/Admin/AdjustmentsPage.php:147
+#: Controllers/Admin/CountsPage.php:200
+#: Controllers/CountScreenController.php:204
 #: Services/Reports/VarianceExport.php:152
-#: view/adminhtml/web/build/admin-app.js:11
-#: view/adminhtml/web/build/admin-app.js:13
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: view/adminhtml/web/build/admin-app.js:6
 msgid "Applied"
 msgstr "Appliqué"
 
 #: Services/Reports/VarianceExport.php:158
-#: view/adminhtml/web/build/admin-app.js:23
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/templates/admin/counts/detail.php:137
+#: view/adminhtml/templates/admin/counts/detail.php:150
+#: view/adminhtml/templates/admin/counts/lines.php:28
 msgid "Section"
 msgstr "Section"
 
 #: Services/Reports/VarianceExport.php:159
+#: view/adminhtml/templates/admin/counts/form.php:160
+#: view/adminhtml/templates/admin/counts/plan.php:86
+#: view/adminhtml/templates/admin/reports/variance-lines.php:25
+#: view/adminhtml/templates/admin/reports/variance.php:59
 #: view/adminhtml/templates/pdf/count-sheet.php:76
 #: view/adminhtml/templates/pdf/variance.php:91
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:32
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
 msgid "Counted by"
 msgstr "Compté par"
 
 #: Services/Reports/VarianceExport.php:161
+#: view/adminhtml/templates/admin/counts/lines.php:29
+#: view/adminhtml/templates/admin/reports/variance-lines.php:27
 #: view/adminhtml/templates/pdf/variance.php:93
-#: view/adminhtml/web/build/admin-app.js:26
-#: view/adminhtml/web/build/admin-app.js:44
 msgid "Expected"
 msgstr "Attendu"
 
+#: Controllers/Admin/CountsPage.php:217
 #: Services/Reports/VarianceExport.php:162
+#: view/adminhtml/templates/admin/counts/lines.php:30
+#: view/adminhtml/templates/admin/reports/variance-lines.php:28
+#: view/adminhtml/templates/count/counting.php:116
+#: view/adminhtml/templates/count/counting.php:129
 #: view/adminhtml/templates/pdf/count-sheet.php:98
 #: view/adminhtml/templates/pdf/variance.php:94
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:26
-#: view/adminhtml/web/build/admin-app.js:44
 msgid "Counted"
 msgstr "Compté"
 
 #: Services/Reports/VarianceExport.php:163
+#: view/adminhtml/templates/admin/counts/lines.php:31
+#: view/adminhtml/templates/admin/reports/variance-lines.php:29
 #: view/adminhtml/templates/pdf/variance.php:95
-#: view/adminhtml/web/build/admin-app.js:26
-#: view/adminhtml/web/build/admin-app.js:44
 msgid "Difference"
 msgstr "Écart"
 
@@ -2197,12 +2235,12 @@ msgid "Accuracy %"
 msgstr ""
 
 #: Services/Reports/VarianceExport.php:251
+#: view/adminhtml/templates/admin/reports/shrinkage.php:140
+#: view/adminhtml/templates/admin/reports/shrinkage.php:180
+#: view/adminhtml/templates/admin/reports/variance-lines.php:31
+#: view/adminhtml/templates/admin/reports/variance.php:216
 #: view/adminhtml/templates/pdf/variance.php:71
 #: view/adminhtml/templates/pdf/variance.php:97
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/admin-app.js:58
-#: view/adminhtml/web/build/admin-app.js:62
 msgid "At retail"
 msgstr "Au prix de vente"
 
@@ -2235,7 +2273,7 @@ msgid "Units found extra"
 msgstr ""
 
 #: Services/Reports/VarianceExport.php:345
-#: view/adminhtml/web/build/admin-app.js:37
+#: view/adminhtml/templates/admin/reports/variance.php:139
 msgid "Net difference at cost"
 msgstr "Écart net au coût"
 
@@ -2248,12 +2286,12 @@ msgid "Lines with no cost (valued at price)"
 msgstr ""
 
 #: Services/Reports/VarianceExport.php:360
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:172
 msgid "By counter"
 msgstr "Par compteur"
 
 #: Services/Reports/VarianceReport.php:314
-#: view/adminhtml/web/build/admin-app.js:66
+#: view/adminhtml/templates/admin/ledger/page.php:24
 msgid "No location"
 msgstr "Sans emplacement"
 
@@ -2296,6 +2334,7 @@ msgstr ""
 msgid "History kept"
 msgstr ""
 
+#. translators: %d: months
 #: Services/Status/StatusReport.php:91
 #, php-format
 msgid "%d months of lines, older months as totals"
@@ -2357,6 +2396,7 @@ msgid_plural "%d Stock Audit background jobs are overdue"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: number of jobs
 #: Services/Status/StatusReport.php:180
 msgid "Stock Audit background jobs are running"
 msgstr ""
@@ -2405,27 +2445,7 @@ msgstr ""
 msgid "Stock Audit for WooCommerce was deactivated because WooCommerce is not active."
 msgstr ""
 
-#: view/adminhtml/templates/app/root.php:19
-msgid "The Stock Audit screens are missing their script files. Reinstall the plugin, or run \"npm run build\" in a development copy."
-msgstr ""
-
-#: view/adminhtml/templates/app/root.php:23
-#: view/adminhtml/templates/count/screen.php:21
-msgid "Loading…"
-msgstr ""
-
-#: view/adminhtml/templates/app/root.php:25
-msgid "This screen needs JavaScript."
-msgstr ""
-
-#: view/adminhtml/templates/count/screen.php:17
-msgid "The count screen is missing its script files. Reinstall the plugin, or run \"npm run build\" in a development copy."
-msgstr ""
-
-#: view/adminhtml/templates/count/screen.php:23
-msgid "The count screen needs JavaScript."
-msgstr ""
-
+#. translators: %d: number of alerts
 #: view/adminhtml/templates/emails/alert.php:26
 #, php-format
 msgid "%d stock change was flagged since the last digest."
@@ -2433,6 +2453,7 @@ msgid_plural "%d stock changes were flagged since the last digest."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: number of alerts
 #: view/adminhtml/templates/emails/alert.php:28
 #, php-format
 msgid "%d stock change was flagged."
@@ -2464,6 +2485,7 @@ msgid_plural "%d products are assigned to you."
 msgstr[0] ""
 msgstr[1] ""
 
+#: view/adminhtml/templates/count/list.php:69
 #: view/adminhtml/templates/emails/count-opened.php:35
 msgid "Start counting"
 msgstr ""
@@ -2495,8 +2517,8 @@ msgid_plural "The %1$s file is attached (%2$d rows)."
 msgstr[0] ""
 msgstr[1] ""
 
+#: view/adminhtml/templates/admin/tools/page.php:156
 #: view/adminhtml/templates/emails/scheduled-report.php:35
-#: view/adminhtml/web/build/admin-app.js:63
 msgid "Your exports"
 msgstr "Vos exports"
 
@@ -2520,10 +2542,10 @@ msgstr ""
 msgid "Printed %s"
 msgstr ""
 
-#. translators: %s: section name
 #. translators: %s: section
+#. translators: %s: section name
+#: view/adminhtml/templates/admin/counts/detail.php:194
 #: view/adminhtml/templates/pdf/count-sheet.php:63
-#: view/adminhtml/web/build/admin-app.js:24
 #, js-format,php-format
 msgid "Section: %s"
 msgstr "Section : %s"
@@ -2548,19 +2570,20 @@ msgstr ""
 msgid "Added during the count"
 msgstr ""
 
+#: view/adminhtml/templates/admin/counts/lines.php:26
 #: view/adminhtml/templates/pdf/count-sheet.php:92
-#: view/adminhtml/web/build/admin-app.js:26
 msgid "Line"
 msgstr "Ligne"
 
+#: view/adminhtml/templates/admin/counts/form.php:23
 #: view/adminhtml/templates/pdf/count-sheet.php:96
-#: view/adminhtml/web/build/admin-app.js:18
 msgid "In stock"
 msgstr "En stock"
 
+#: view/adminhtml/templates/admin/reports/variance-lines.php:62
+#: view/adminhtml/templates/count/line-row.php:27
 #: view/adminhtml/templates/pdf/count-sheet.php:108
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/count.js:10
+#: view/adminhtml/web/build/count.js:1
 msgid "Recount"
 msgstr "Recompter"
 
@@ -2572,8 +2595,8 @@ msgstr ""
 msgid "No products to print labels for."
 msgstr ""
 
+#: view/adminhtml/templates/admin/reports/valuation.php:214
 #: view/adminhtml/templates/pdf/stock-report.php:122
-#: view/adminhtml/web/build/admin-app.js:53
 msgid "No products match these filters."
 msgstr "Aucun produit ne correspond à ces filtres."
 
@@ -2610,8 +2633,8 @@ msgstr ""
 msgid "No price or cost changes recorded yet."
 msgstr ""
 
+#: view/adminhtml/templates/admin/ledger/table.php:27
 #: view/adminhtml/templates/product/ledger-rows.php:33
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "Reason and note"
 msgstr "Motif et note"
 
@@ -2624,8 +2647,8 @@ msgstr ""
 msgid "Reason for stock change"
 msgstr ""
 
+#: view/adminhtml/templates/admin/ledger/table.php:80
 #: view/adminhtml/templates/product/reason-fields.php:41
-#: view/adminhtml/web/build/admin-app.js:2
 msgid "Photo"
 msgstr "Photo"
 
@@ -2633,10 +2656,10 @@ msgstr "Photo"
 msgid "Add photo"
 msgstr ""
 
+#: view/adminhtml/templates/admin/adjustments/form.php:122
+#: view/adminhtml/templates/admin/tools/page.php:109
 #: view/adminhtml/templates/product/reason-fields.php:45
-#: view/adminhtml/web/build/admin-app.js:9
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/web/build/admin-app.js:7
 msgid "Remove"
 msgstr "Retirer"
 
@@ -2648,266 +2671,266 @@ msgstr ""
 msgid "No stock changes recorded for this variation yet."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/web/build/admin-app.js:1
 msgid "Name or SKU"
 msgstr "Nom ou UGS"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:32
 msgid "Types"
 msgstr "Types"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:33
 msgid "Sources"
 msgstr "Sources"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:34
 msgid "Reasons"
 msgstr "Motifs"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:35
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:36
 msgid "Locations"
 msgstr "Emplacements"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:88
 msgid "Order number"
 msgstr "Numéro de commande"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:92
 msgid "Event"
 msgstr "Événement"
 
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/adjustments/transfer.php:32
+#: view/adminhtml/templates/admin/ledger/page.php:96
+#: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr "Du"
 
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/adjustments/transfer.php:33
+#: view/adminhtml/templates/admin/ledger/page.php:100
+#: view/adminhtml/templates/admin/reports/period-fields.php:56
+#: view/adminhtml/templates/admin/reports/variance.php:54
+#: view/adminhtml/templates/admin/tools/page.php:68
 msgid "To"
 msgstr "Au"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:104
+#: view/adminhtml/templates/admin/reports/form-end.php:17
 msgid "Apply filters"
 msgstr "Appliquer les filtres"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/reports/form-end.php:18
 msgid "Clear"
 msgstr "Effacer"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:129
 msgid "Saved views"
 msgstr "Vues enregistrées"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:131
 msgid "Saved views…"
 msgstr "Vues enregistrées…"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:136
 msgid "Save view"
 msgstr "Enregistrer la vue"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:138
 msgid "Delete view"
 msgstr "Supprimer la vue"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:140
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:220
 msgid "Save this view"
 msgstr "Enregistrer cette vue"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:223
 msgid "Name"
 msgstr "Nom"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/page.php:225
 msgid "A view with the same name is replaced."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/count.js:7
+#: view/adminhtml/templates/admin/ledger/page.php:230
+#: view/adminhtml/templates/count/counting.php:189
 msgid "Save"
 msgstr "Enregistrer"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/table.php:29
 msgid "Reference"
 msgstr "Référence"
 
-#: view/adminhtml/web/build/admin-app.js:2
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:12
+#: view/adminhtml/templates/admin/adjustments/form.php:100
+#: view/adminhtml/templates/admin/adjustments/list.php:64
+#: view/adminhtml/templates/admin/ledger/table.php:32
+#: view/adminhtml/templates/count/list.php:40
 msgid "Actions"
 msgstr "Actions"
 
-#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/templates/admin/ledger/table.php:55
 msgid "Only this product"
 msgstr "Seulement ce produit"
 
 #. translators: %d: order number
-#: view/adminhtml/web/build/admin-app.js:3
-#: view/adminhtml/web/build/admin-app.js:4
-#, js-format
+#: view/adminhtml/templates/admin/ledger/table.php:96
+#, js-format,php-format
 msgid "Order #%d"
 msgstr "Commande n° %d"
 
 #. translators: %d: number of lines
-#: view/adminhtml/web/build/admin-app.js:4
-#, js-format
+#: view/adminhtml/templates/admin/ledger/table.php:109
+#, js-format,php-format
 msgid "Group of %d lines"
 msgstr "Groupe de %d lignes"
 
 #. translators: %d: ledger line id
-#: view/adminhtml/web/build/admin-app.js:5
-#, js-format
+#: view/adminhtml/templates/admin/ledger/table.php:117
+#, js-format,php-format
 msgid "Corrects #%d"
 msgstr "Corrige n° %d"
 
-#: view/adminhtml/web/build/admin-app.js:5
+#: view/adminhtml/templates/admin/ledger/table.php:122
 msgid "API key"
 msgstr "Clé API"
 
-#: view/adminhtml/web/build/admin-app.js:5
+#: view/adminhtml/templates/admin/ledger/table.php:143
 msgid "Correct"
 msgstr "Corriger"
 
 #. translators: %d: ledger line id
-#: view/adminhtml/web/build/admin-app.js:6
-#, js-format
+#: view/adminhtml/templates/admin/ledger/table.php:138
+#, js-format,php-format
 msgid "Correct line #%d"
 msgstr "Corriger la ligne n° %d"
 
 #. translators: 1: product, 2: quantity change
-#: view/adminhtml/web/build/admin-app.js:7
-#, js-format
+#: view/adminhtml/templates/admin/ledger/table.php:131
+#, js-format,php-format
 msgid "%1$s, change %2$s. The original line stays as it is; the correction is added as a new line that points to it."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:7
+#: view/adminhtml/templates/admin/ledger/page.php:242
 msgid "Quantity to add or remove"
 msgstr "Quantité à ajouter ou retirer"
 
-#: view/adminhtml/web/build/admin-app.js:7
+#: view/adminhtml/templates/admin/ledger/page.php:244
 msgid "For example -2 removes two from stock now. Leave empty to correct only the reason or note."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:7
-#: view/adminhtml/web/build/admin-app.js:76
-#: view/adminhtml/web/build/count.js:7
+#: view/adminhtml/templates/admin/anomalies/page.php:199
+#: view/adminhtml/templates/admin/ledger/page.php:229
+#: view/adminhtml/templates/admin/ledger/page.php:262
+#: view/adminhtml/templates/count/counting.php:190
 msgid "Cancel"
 msgstr "Annuler"
 
-#: view/adminhtml/web/build/admin-app.js:7
+#: view/adminhtml/templates/admin/ledger/page.php:263
 msgid "Add correction"
 msgstr "Ajouter une correction"
 
-#: view/adminhtml/web/build/admin-app.js:7
+#: view/adminhtml/web/build/admin-app.js:1
 msgid "The export failed."
 msgstr "L'export a échoué."
 
-#: view/adminhtml/web/build/admin-app.js:7
-msgid "Download:"
-msgstr "Télécharger :"
-
 #. translators: %s: rows written so far
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/web/build/admin-app.js:2
 #, js-format
 msgid "Preparing… %s rows"
 msgstr "Préparation… %s lignes"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/web/build/admin-app.js:1
 msgid "Preparing…"
 msgstr "Préparation…"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/parts/location-select.php:21
 msgid "Each product's default location"
 msgstr "Emplacement par défaut de chaque produit"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/parts/product-adder.php:19
 msgid "Scan a barcode, or type a SKU and press Enter. Typing a name shows matches."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/web/build/admin-app.js:1
 msgid "Stock not tracked"
 msgstr "Stock non suivi"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:19
 msgid "Add to stock"
 msgstr "Ajouter au stock"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:20
 msgid "Remove from stock"
 msgstr "Retirer du stock"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:21
 msgid "Set stock to"
 msgstr "Fixer le stock à"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:39
 msgid "Received (default)"
 msgstr "Reçu (par défaut)"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:39
 msgid "Choose a reason"
 msgstr "Choisir un motif"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:56
 msgid "Supplier"
 msgstr "Fournisseur"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:60
 msgid "Reference (delivery note, PO)"
 msgstr "Référence (bon de livraison, commande)"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:76
 msgid "Scan or add a product"
 msgstr "Scanner ou ajouter un produit"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:76
+#: view/adminhtml/templates/admin/counts/form.php:145
 msgid "Add a product"
 msgstr "Ajouter un produit"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:81
 msgid "Paste a list"
 msgstr "Coller une liste"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:83
 msgid "One product per line: SKU or barcode, then the quantity"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:86
 msgid "Add lines"
 msgstr "Ajouter les lignes"
 
-#: view/adminhtml/web/build/admin-app.js:8
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/adjustments/form.php:98
+#: view/adminhtml/templates/admin/adjustments/transfer.php:47
 msgid "Quantity"
 msgstr "Quantité"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:111
 msgid "Change for this product"
 msgstr "Variation pour ce produit"
 
-#: view/adminhtml/web/build/admin-app.js:8
+#: view/adminhtml/templates/admin/adjustments/form.php:113
 msgid "As above"
 msgstr "Comme ci-dessus"
 
 #. translators: %s: product name
-#: view/adminhtml/web/build/admin-app.js:9
+#: view/adminhtml/web/build/admin-app.js:5
 #, js-format
 msgid "Quantity for %s"
 msgstr "Quantité pour %s"
 
 #. translators: 1: number of products, 2: units moved, 3: value at cost
-#: view/adminhtml/web/build/admin-app.js:10
+#: view/adminhtml/web/build/admin-app.js:3
 #, js-format
 msgid "%1$d product, %2$s units moved, %3$s at cost."
 msgid_plural "%1$d products, %2$s units moved, %3$s at cost."
@@ -2915,1720 +2938,1608 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of lines with a problem
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/web/build/admin-app.js:4
 #, js-format
 msgid "%d line has a problem. Fix or remove it to continue."
 msgid_plural "%d lines have a problem. Fix or remove them to continue."
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/web/build/admin-app.js:4
 msgid "This is above the approval threshold. It will be saved as \"Pending approval\" and no stock changes until someone approves it."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/templates/admin/adjustments/form.php:129
 msgid "Preview changes"
 msgstr "Aperçu des modifications"
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/templates/admin/adjustments/form.php:131
 msgid "Send for approval"
 msgstr "Envoyer pour validation"
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/templates/admin/adjustments/form.php:132
 msgid "Receive goods"
 msgstr "Réceptionner"
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: view/adminhtml/templates/admin/adjustments/form.php:132
 msgid "Apply adjustment"
 msgstr "Appliquer l'ajustement"
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: Controllers/Admin/AdjustmentsPage.php:128
 msgid "Pending approval"
 msgstr "En attente de validation"
 
-#: view/adminhtml/web/build/admin-app.js:11
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/AdjustmentsPage.php:129
+#: Controllers/Admin/CountsPage.php:198
+#: Controllers/CountScreenController.php:202
+#: view/adminhtml/web/build/admin-app.js:6
 msgid "Approved"
 msgstr "Validé"
 
-#: view/adminhtml/web/build/admin-app.js:11
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/AdjustmentsPage.php:130
+#: Controllers/Admin/CountsPage.php:199
+#: Controllers/CountScreenController.php:203
 msgid "Applying…"
 msgstr "Application…"
 
-#: view/adminhtml/web/build/admin-app.js:11
+#: Controllers/Admin/AdjustmentsPage.php:132
 msgid "Rejected"
 msgstr "Refusé"
 
-#: view/adminhtml/web/build/admin-app.js:11
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/AdjustmentsPage.php:133
+#: Controllers/Admin/CountsPage.php:201
+#: Controllers/CountScreenController.php:205
 msgid "Undoing…"
 msgstr "Annulation…"
 
-#: view/adminhtml/web/build/admin-app.js:11
-#: view/adminhtml/web/build/admin-app.js:13
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:44
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/AdjustmentsPage.php:134
+#: Controllers/Admin/AdjustmentsPage.php:150
+#: Controllers/Admin/CountsPage.php:202
+#: Controllers/CountScreenController.php:206
+#: view/adminhtml/templates/admin/reports/variance-lines.php:54
 msgid "Undone"
 msgstr "Annulé"
 
 #. translators: 1: adjustment id, 2: new status
 #. translators: 1: adjustment id, 2: status
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:71
-#, js-format
+#: view/adminhtml/templates/admin/adjustments/list.php:116
+#: view/adminhtml/web/build/admin-app.js:6
+#, js-format,php-format
 msgid "Adjustment #%1$d: %2$s."
 msgstr "Ajustement n° %1$d : %2$s."
 
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/adjustments/list.php:45
+#: view/adminhtml/templates/admin/counts/list.php:26
 msgid "Show"
 msgstr "Afficher"
 
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/adjustments/list.php:18
+#: view/adminhtml/templates/admin/anomalies/page.php:23
 msgid "All"
 msgstr "Tous"
 
-#: view/adminhtml/web/build/admin-app.js:12
+#: view/adminhtml/templates/admin/adjustments/list.php:58
 msgid "What"
 msgstr "Quoi"
 
-#: view/adminhtml/web/build/admin-app.js:12
+#: view/adminhtml/templates/admin/adjustments/list.php:62
 msgid "By"
 msgstr "Par"
 
-#: view/adminhtml/web/build/admin-app.js:12
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/templates/admin/adjustments/list.php:63
+#: view/adminhtml/templates/admin/counts/lines.php:32
+#: view/adminhtml/templates/admin/counts/list.php:45
+#: view/adminhtml/templates/count/list.php:38
 msgid "Status"
 msgstr "État"
 
-#: view/adminhtml/web/build/admin-app.js:12
+#: view/adminhtml/templates/admin/adjustments/list.php:69
 msgid "Nothing here yet."
 msgstr "Rien ici pour l'instant."
 
 #. translators: %s: user name
-#: view/adminhtml/web/build/admin-app.js:13
-#, js-format
+#: view/adminhtml/templates/admin/adjustments/list.php:104
+#, js-format,php-format
 msgid "Approved by %s"
 msgstr "Validé par %s"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:109
 msgid "Hide lines"
 msgstr "Masquer les lignes"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:114
 msgid "Labels"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:118
 msgid "Approve"
 msgstr "Valider"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:119
 msgid "Reject this adjustment? No stock will change."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:119
 msgid "Reject"
 msgstr "Refuser"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:122
 msgid "Undo this adjustment? Each product gets back the change this adjustment made; sales and receipts since then stay counted."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:122
 msgid "Undo"
 msgstr "Annuler l'opération"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:133
 msgid "Asked"
 msgstr "Demandé"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: view/adminhtml/templates/admin/adjustments/list.php:135
 msgid "Result"
 msgstr "Résultat"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: Controllers/Admin/AdjustmentsPage.php:148
 msgid "No change needed"
 msgstr "Aucune modification nécessaire"
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: Controllers/Admin/AdjustmentsPage.php:149
 msgid "Skipped: product gone or stock not tracked"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:13
+#: Controllers/Admin/AdjustmentsPage.php:151
 msgid "Not undone: product gone or stock not tracked"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:13
-msgid "Newer"
-msgstr "Plus récent"
-
-#. translators: 1: page, 2: number of pages
-#. translators: 1: page, 2: pages
-#: view/adminhtml/web/build/admin-app.js:14
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:29
-#: view/adminhtml/web/build/admin-app.js:43
-#: view/adminhtml/web/build/admin-app.js:45
-#, js-format
-msgid "Page %1$d of %2$d"
-msgstr "Page %1$d sur %2$d"
-
-#: view/adminhtml/web/build/admin-app.js:14
-msgid "Older"
-msgstr "Plus ancien"
-
-#: view/adminhtml/web/build/admin-app.js:14
+#: view/adminhtml/templates/admin/adjustments/transfer.php:17
 msgid "Transfers need Multi Locations Inventory Management with at least one location."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:14
+#: view/adminhtml/templates/admin/adjustments/transfer.php:39
 msgid "Choose…"
 msgstr "Choisir…"
 
 #. translators: 1: location, 2: stock there
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/web/build/admin-app.js:7
 #, js-format
 msgid "%1$s (%2$s in stock)"
 msgstr "%1$s (%2$s en stock)"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/adjustments/transfer.php:23
 msgid "Move stock from one location to another. The store's total does not change; the ledger shows the stock going out of one location and into the other."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/web/build/admin-app.js:7
 msgid "Transferred."
 msgstr "Transféré."
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/web/build/admin-app.js:2
+#: view/adminhtml/web/build/admin-app.js:7
 msgid "See it in the ledger"
 msgstr "Voir dans le registre"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/adjustments/transfer.php:55
 msgid "Transfer stock"
 msgstr "Transférer le stock"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:191
+#: Controllers/CountScreenController.php:195
 msgid "Draft"
 msgstr "Brouillon"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:76
-#: view/adminhtml/web/build/count.js:1
+#. translators: %d: open flags
+#: Controllers/Admin/CountsPage.php:192
+#: Controllers/CountScreenController.php:196
+#: view/adminhtml/templates/admin/anomalies/page.php:21
 msgid "Open"
 msgstr "Ouvert"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:193
+#: Controllers/CountScreenController.php:197
 msgid "Counting"
 msgstr "Comptage en cours"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:194
+#: Controllers/CountScreenController.php:198
 msgid "Paused"
 msgstr "En pause"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:195
+#: Controllers/CountScreenController.php:199
 msgid "Finishing…"
 msgstr "Finalisation…"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:196
+#: Controllers/CountScreenController.php:200
 msgid "Recounts"
 msgstr "Recomptages"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:197
+#: Controllers/CountScreenController.php:201
 msgid "Awaiting approval"
 msgstr "En attente de validation"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:1
+#: Controllers/Admin/CountsPage.php:203
+#: Controllers/CountScreenController.php:207
 msgid "Cancelled"
 msgstr "Annulé"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:216
+#: view/adminhtml/templates/count/counting.php:113
 msgid "To count"
 msgstr "À compter"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:218
 msgid "Recount asked"
 msgstr "Recomptage demandé"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:219
 msgid "Recounted"
 msgstr "Recompté"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:220
 msgid "Accepted"
 msgstr "Accepté"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:221
 msgid "Not counted"
 msgstr "Non compté"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:234
 msgid "Full"
 msgstr "Complet"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:235
 msgid "Partial"
 msgstr "Partiel"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: Controllers/Admin/CountsPage.php:236
 msgid "Cycle"
 msgstr "Tournant"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/templates/admin/counts/detail.php:25
+#: view/adminhtml/templates/admin/counts/list.php:17
+#: view/adminhtml/templates/count/counting.php:23
 msgid "All counts"
 msgstr "Tous les inventaires"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:18
 msgid "Being prepared or counted"
 msgstr "En préparation ou en comptage"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:19
 msgid "Recounts and approval"
 msgstr "Recomptages et validation"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:20
 msgid "Applied, undone or cancelled"
 msgstr "Appliqués, annulés ou abandonnés"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:38
 msgid "No counts yet."
 msgstr "Aucun inventaire pour l'instant."
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:46
+#: view/adminhtml/templates/count/list.php:39
 msgid "Progress"
 msgstr "Avancement"
 
-#: view/adminhtml/web/build/admin-app.js:15
+#: view/adminhtml/templates/admin/counts/list.php:47
 msgid "Created"
 msgstr "Créé"
 
-#: view/adminhtml/web/build/admin-app.js:15
-#: view/adminhtml/web/build/admin-app.js:19
+#: view/adminhtml/templates/admin/counts/detail.php:53
+#: view/adminhtml/templates/admin/counts/list.php:56
 msgid "Blind"
 msgstr "À l'aveugle"
 
 #. translators: %s: date
-#: view/adminhtml/web/build/admin-app.js:16
-#: view/adminhtml/web/build/admin-app.js:21
-#, js-format
+#: view/adminhtml/templates/admin/counts/detail.php:59
+#: view/adminhtml/templates/admin/counts/list.php:60
+#, js-format,php-format
 msgid "Opens %s"
 msgstr "Ouvre le %s"
 
 #. translators: 1: lines counted, 2: all lines
 #. translators: 1: wrong counts, 2: counts
-#: view/adminhtml/web/build/admin-app.js:17
-#: view/adminhtml/web/build/admin-app.js:41
-#, js-format
+#: view/adminhtml/templates/admin/counts/list.php:73
+#: view/adminhtml/templates/admin/reports/variance.php:270
+#, js-format,php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d sur %2$d"
 
-#: view/adminhtml/web/build/admin-app.js:17
-#: view/adminhtml/web/build/admin-app.js:28
-#: view/adminhtml/web/build/admin-app.js:42
-#: view/adminhtml/web/build/admin-app.js:44
-msgid "Previous"
-msgstr "Précédent"
-
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:29
-#: view/adminhtml/web/build/admin-app.js:43
-#: view/adminhtml/web/build/admin-app.js:45
-msgid "Next"
-msgstr "Suivant"
-
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:38
 msgid "Title"
 msgstr "Titre"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:41
 msgid "Leave empty for \"Stock count\" and today's date."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:45
+#: view/adminhtml/templates/admin/counts/form.php:48
 msgid "What to count"
 msgstr "Quoi compter"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:18
 msgid "Full: every product that tracks stock"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:19
 msgid "Partial: products matching filters"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:20
 msgid "Cycle: a list of products"
 msgstr "Tournant : une liste de produits"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:71
 msgid "All locations (store total)"
 msgstr "Tous les emplacements (total du magasin)"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:76
 msgid "Count one location: only products stocked there, compared with the stock there."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:81
 msgid "Categories (with subcategories)"
 msgstr "Catégories (avec sous-catégories)"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:91
 msgid "Tags"
 msgstr "Étiquettes"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:24
 msgid "Out of stock"
 msgstr "En rupture"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:25
 msgid "On backorder"
 msgstr "En réapprovisionnement"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:112
 msgid "By sales"
 msgstr "Par ventes"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:115
 msgid "Any"
 msgstr "Tous"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:116
 msgid "Best sellers"
 msgstr "Meilleures ventes"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:117
 msgid "Slow movers"
 msgstr "Rotations lentes"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:122
 msgid "Sales in the last … days"
 msgstr "Ventes des … derniers jours"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:128
 msgid "Random sample size"
 msgstr "Taille de l'échantillon aléatoire"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:131
 msgid "Empty: every matching product."
 msgstr "Vide : tous les produits correspondants."
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:137
 msgid "Products to count"
 msgstr "Produits à compter"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:136
 msgid "Only these products (optional)"
 msgstr "Seulement ces produits (facultatif)"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:153
+#: view/adminhtml/templates/admin/counts/form.php:155
 msgid "Blind count"
 msgstr "Inventaire à l'aveugle"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:156
 msgid "Counters do not see the expected quantity, on screen or on paper."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:168
 msgid "Sections can be assigned to different people after the count is created."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/form.php:163
+#: view/adminhtml/templates/admin/counts/plan.php:89
 msgid "Anyone who can count"
 msgstr "Toute personne pouvant compter"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:172
+#: view/adminhtml/templates/admin/counts/form.php:175
 msgid "Open for counting"
 msgstr "Ouvert au comptage"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:28
 msgid "Now"
 msgstr "Maintenant"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:29
 msgid "Later, by hand (keep as draft)"
 msgstr "Plus tard, à la main (garder en brouillon)"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:30
 msgid "On a set date"
 msgstr "À une date fixée"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:181
 msgid "Opens on (store time)"
 msgstr "S'ouvre le (heure du magasin)"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:183
 msgid "The assigned staff get an email when it opens."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:190
 msgid "Create and open"
 msgstr "Créer et ouvrir"
 
-#: view/adminhtml/web/build/admin-app.js:18
+#: view/adminhtml/templates/admin/counts/form.php:190
 msgid "Create"
 msgstr "Créer"
 
 #. translators: %s: example
-#: view/adminhtml/web/build/admin-app.js:19
-#, js-format
+#: view/adminhtml/templates/admin/counts/form.php:58
+#, js-format,php-format
 msgid "Every product and variation that tracks stock gets a line. %s"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:19
+#: view/adminhtml/templates/admin/counts/form.php:59
 msgid "Variations that use the parent's stock are counted on the parent."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:19
+#: view/adminhtml/templates/admin/counts/detail.php:214
 msgid "Approved and applied. Stock now includes the counted differences."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:19
+#. translators: %d: number of lines
+#: view/adminhtml/templates/admin/counts/detail.php:212
 msgid "Lines approved."
 msgstr "Lignes validées."
 
-#: view/adminhtml/web/build/admin-app.js:19
-msgid "← All counts"
-msgstr "← Tous les inventaires"
-
 #. translators: 1: person, 2: date
-#: view/adminhtml/web/build/admin-app.js:20
-#, js-format
+#: view/adminhtml/templates/admin/counts/detail.php:56
+#, js-format,php-format
 msgid "Created by %1$s, %2$s"
 msgstr "Créé par %1$s, %2$s"
 
 #. translators: %s: date
-#: view/adminhtml/web/build/admin-app.js:22
-#, js-format
+#: view/adminhtml/templates/admin/counts/detail.php:63
+#, js-format,php-format
 msgid "Applied %s"
 msgstr "Appliqué le %s"
 
 #. translators: 1: counted lines, 2: all lines
-#: view/adminhtml/web/build/admin-app.js:23
-#, js-format
+#: view/adminhtml/templates/admin/counts/detail.php:67
+#, js-format,php-format
 msgid "%1$d of %2$d lines counted"
 msgstr "%1$d lignes sur %2$d comptées"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:89
 msgid "Open for counting. Assigned staff were emailed."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:89
 msgid "Open now"
 msgstr "Ouvrir maintenant"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:91
 msgid "Open on (store time)"
 msgstr "Ouvrir le (heure du magasin)"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:90
 msgid "Scheduled."
 msgstr "Planifié."
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:93
 msgid "Schedule"
 msgstr "Planifier"
 
-#: view/adminhtml/web/build/admin-app.js:23
-#: view/adminhtml/web/build/count.js:11
+#: view/adminhtml/templates/admin/counts/detail.php:97
+#: view/adminhtml/templates/count/counting.php:172
 msgid "Pause"
 msgstr "Mettre en pause"
 
-#: view/adminhtml/web/build/admin-app.js:23
-#: view/adminhtml/web/build/count.js:11
+#: view/adminhtml/templates/admin/counts/detail.php:100
+#: view/adminhtml/templates/count/counting.php:170
 msgid "Resume"
 msgstr "Reprendre"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:103
 msgid "Finish counting? Lines nobody counted are left out, and lines that differ too much are sent for recount."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
-#: view/adminhtml/web/build/count.js:11
+#: view/adminhtml/templates/admin/counts/detail.php:103
+#: view/adminhtml/templates/count/counting.php:174
 msgid "Finish counting"
 msgstr "Terminer le comptage"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:106
 msgid "Applied."
 msgstr "Appliqué."
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:106
 msgid "Apply to stock"
 msgstr "Appliquer au stock"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:109
 msgid "Undo this count? Each product gets back the change this count made. Sales and receipts since then stay."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:109
 msgid "Count undone."
 msgstr "Inventaire annulé."
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:109
 msgid "Undo count"
 msgstr "Annuler l'inventaire"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:112
 msgid "Cancel this count? No stock changes."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:112
 msgid "Cancel count"
 msgstr "Abandonner l'inventaire"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:124
 msgid "Variance report"
 msgstr "Rapport d'écarts"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:127
 msgid "See in the stock ledger"
 msgstr "Voir dans le registre des stocks"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:134
 msgid "Count on a phone or on paper"
 msgstr "Compter sur téléphone ou sur papier"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:135
 msgid "Open the count screen"
 msgstr "Ouvrir l'écran de comptage"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:139
+#: view/adminhtml/templates/admin/counts/detail.php:152
 msgid "All sections"
 msgstr "Toutes les sections"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:144
 msgid "Include lines already counted"
 msgstr "Inclure les lignes déjà comptées"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:145
 msgid "Print count sheet (PDF)"
 msgstr "Imprimer la feuille de comptage (PDF)"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:159
 msgid "Label sheet"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:166
 msgid "Labels already used on the sheet"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:168
 msgid "Print barcode labels (PDF)"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:174
 msgid "Stop entering results"
 msgstr "Arrêter la saisie"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:174
 msgid "Enter sheet results"
 msgstr "Saisir les résultats de la feuille"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:180
 msgid "Assign staff"
 msgstr "Affecter du personnel"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:182
 msgid "Counter"
 msgstr "Compteur"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:184
 msgid "Nobody (anyone can count)"
 msgstr "Personne (tout le monde peut compter)"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:191
 msgid "Selected lines"
 msgstr "Lignes sélectionnées"
 
-#: view/adminhtml/web/build/admin-app.js:23
+#: view/adminhtml/templates/admin/counts/detail.php:191
 msgid "Every line"
 msgstr "Toutes les lignes"
 
-#: view/adminhtml/web/build/admin-app.js:24
+#: view/adminhtml/templates/admin/counts/detail.php:197
 msgid "Assigned."
 msgstr "Affecté."
 
-#: view/adminhtml/web/build/admin-app.js:24
+#: view/adminhtml/templates/admin/counts/detail.php:197
 msgid "Assign"
 msgstr "Affecter"
 
-#: view/adminhtml/web/build/admin-app.js:24
+#: view/adminhtml/templates/admin/counts/detail.php:205
 msgid "Reason for differences"
 msgstr "Motif des écarts"
 
 #. translators: %d: number of lines
-#: view/adminhtml/web/build/admin-app.js:25
-#, js-format
+#: view/adminhtml/templates/admin/counts/detail.php:212
+#, js-format,php-format
 msgid "Accept selected (%d)"
 msgstr "Accepter la sélection (%d)"
 
-#: view/adminhtml/web/build/admin-app.js:25
+#: view/adminhtml/templates/admin/counts/detail.php:213
 msgid "Sent back for recount."
 msgstr "Renvoyé pour recomptage."
 
-#: view/adminhtml/web/build/admin-app.js:25
+#: view/adminhtml/templates/admin/counts/detail.php:213
 msgid "Send selected back for recount"
 msgstr "Renvoyer la sélection en recomptage"
 
-#: view/adminhtml/web/build/admin-app.js:25
+#: view/adminhtml/templates/admin/counts/detail.php:214
 msgid "Accept all and apply"
 msgstr "Tout accepter et appliquer"
 
-#: view/adminhtml/web/build/admin-app.js:25
+#: view/adminhtml/templates/admin/counts/detail.php:226
 msgid "All lines"
 msgstr "Toutes les lignes"
 
 #. translators: 1: saved lines, 2: lines with a problem
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/web/build/admin-app.js:8
 #, js-format
 msgid "%1$d saved, %2$d with a problem (shown in the list)."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/templates/admin/counts/detail.php:233
 msgid "Save entered quantities"
 msgstr "Enregistrer les quantités saisies"
 
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/templates/admin/counts/lines.php:22
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: view/adminhtml/web/build/admin-app.js:26
+#: view/adminhtml/templates/admin/counts/lines.php:40
 msgid "No lines."
 msgstr "Aucune ligne."
 
 #. translators: %s: product
-#: view/adminhtml/web/build/admin-app.js:27
-#, js-format
+#: view/adminhtml/templates/admin/counts/lines.php:86
+#, js-format,php-format
 msgid "Counted quantity of %s"
 msgstr "Quantité comptée de %s"
 
 #. translators: 1: first count, 2: person
-#: view/adminhtml/web/build/admin-app.js:28
-#, js-format
+#: view/adminhtml/templates/admin/counts/lines.php:95
+#, js-format,php-format
 msgid "First count %1$s; recount by %2$s"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:28
+#: view/adminhtml/templates/admin/counts/lines.php:115
 msgid "Same as above"
 msgstr "Comme ci-dessus"
 
-#: view/adminhtml/web/build/admin-app.js:29
+#: view/adminhtml/templates/admin/counts/plan.php:27
 msgid "Products are split by sales value over the look-back period. Group A is the few products that make most of your sales, so they are counted most often. Each day the plan opens one cycle count with the products that are due."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:29
+#: view/adminhtml/templates/admin/counts/plan.php:33
 msgid "Group"
 msgstr "Groupe"
 
-#: view/adminhtml/web/build/admin-app.js:29
+#: view/adminhtml/templates/admin/counts/plan.php:34
 msgid "Share of sales value"
 msgstr "Part de la valeur des ventes"
 
-#: view/adminhtml/web/build/admin-app.js:29
+#: view/adminhtml/templates/admin/counts/plan.php:35
 msgid "Count every … days"
 msgstr "Compter tous les … jours"
 
-#: view/adminhtml/web/build/admin-app.js:29
+#: view/adminhtml/templates/admin/counts/plan.php:37
 msgid "Due now"
 msgstr "À faire maintenant"
 
-#. translators: %d: percent
-#: view/adminhtml/web/build/admin-app.js:30
-#, js-format
+#. translators: %d: share of sales value left for group C
+#: view/adminhtml/templates/admin/counts/plan.php:49
+#, js-format,php-format
 msgid "The rest (%d%%) and products with no sales"
 msgstr ""
 
 #. translators: %s: group letter
-#: view/adminhtml/web/build/admin-app.js:31
-#, js-format
+#: view/adminhtml/templates/admin/counts/plan.php:53
+#, js-format,php-format
 msgid "Group %s share (%%)"
 msgstr "Part du groupe %s (%%)"
 
 #. translators: %s: group letter
-#: view/adminhtml/web/build/admin-app.js:32
-#, js-format
+#: view/adminhtml/templates/admin/counts/plan.php:59
+#, js-format,php-format
 msgid "Group %s: days between counts"
 msgstr "Groupe %s : jours entre deux comptages"
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:71
 msgid "Sales look-back (days)"
 msgstr "Historique des ventes (jours)"
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:75
 msgid "Products per daily count"
 msgstr "Produits par comptage quotidien"
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:78
 msgid "Products due beyond this wait for the next day."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:82
 msgid "Open the count at (store time)"
 msgstr "Ouvrir le comptage à (heure du magasin)"
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:97
+#: view/adminhtml/templates/admin/counts/plan.php:98
 msgid "Blind counts"
 msgstr "Inventaires à l'aveugle"
 
-#: view/adminhtml/web/build/admin-app.js:32
+#: view/adminhtml/templates/admin/counts/plan.php:101
+#: view/adminhtml/templates/admin/counts/plan.php:103
 msgid "Run the plan every day"
 msgstr "Exécuter le plan chaque jour"
 
-#. translators: %s: date
-#: view/adminhtml/web/build/admin-app.js:33
-#, js-format
+#. translators: %s: date and time
+#: view/adminhtml/templates/admin/counts/plan.php:106
+#, js-format,php-format
 msgid "Next run: %s"
 msgstr "Prochaine exécution : %s"
 
-#: view/adminhtml/web/build/admin-app.js:33
+#: view/adminhtml/templates/admin/counts/plan.php:28
 msgid "Plan saved."
 msgstr "Plan enregistré."
 
-#: view/adminhtml/web/build/admin-app.js:33
+#: view/adminhtml/templates/admin/counts/plan.php:113
 msgid "Save plan"
 msgstr "Enregistrer le plan"
 
 #. translators: %d: products due
-#: view/adminhtml/web/build/admin-app.js:34
-#, js-format
+#: view/adminhtml/templates/admin/counts/plan.php:118
+#, js-format,php-format
 msgid "Create a count now (%d due)"
 msgstr "Créer un inventaire maintenant (%d à faire)"
 
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
-msgid "The report could not be loaded."
-msgstr "Le rapport n'a pas pu être chargé."
-
-#: view/adminhtml/web/build/admin-app.js:34
+#: view/adminhtml/templates/admin/reports/variance.php:50
 msgid "Applied from"
 msgstr "Appliqué du"
 
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
-msgid "to"
-msgstr "au"
-
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/reports/category-field.php:15
 msgid "Category"
 msgstr "Catégorie"
 
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/reports/category-field.php:17
 msgid "All categories"
 msgstr "Toutes les catégories"
 
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:45
+#: view/adminhtml/templates/admin/reports/variance.php:61
 msgid "Everyone"
 msgstr "Tout le monde"
 
-#: view/adminhtml/web/build/admin-app.js:34
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/reports/location-field.php:23
 msgid "All locations"
 msgstr "Tous les emplacements"
 
-#: view/adminhtml/web/build/admin-app.js:34
+#: view/adminhtml/templates/admin/reports/variance.php:84
 msgid "All reasons"
 msgstr "Tous les motifs"
 
-#: view/adminhtml/web/build/admin-app.js:34
+#: view/adminhtml/templates/admin/reports/variance.php:91
 msgid "Only lines with a difference"
 msgstr "Seulement les lignes avec un écart"
 
-#. translators: %s: count title
-#: view/adminhtml/web/build/admin-app.js:35
-#, js-format
+#. translators: %s: count
+#: view/adminhtml/templates/admin/reports/variance.php:108
+#, js-format,php-format
 msgid "Count: %s"
 msgstr "Inventaire : %s"
 
-#: view/adminhtml/web/build/admin-app.js:35
+#: view/adminhtml/templates/admin/reports/variance.php:109
 msgid "Show all counts"
 msgstr "Afficher tous les inventaires"
 
-#: view/adminhtml/web/build/admin-app.js:35
+#: view/adminhtml/templates/admin/reports/variance.php:127
 msgid "Accuracy (lines)"
 msgstr "Exactitude (lignes)"
 
-#. translators: 1: exact lines, 2: lines counted
-#: view/adminhtml/web/build/admin-app.js:36
-#, js-format
+#. translators: 1: exact lines, 2: lines
+#: view/adminhtml/templates/admin/reports/variance.php:130
+#, js-format,php-format
 msgid "%1$d of %2$d lines had no difference"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:36
+#: view/adminhtml/templates/admin/reports/variance.php:133
 msgid "Accuracy (value)"
 msgstr "Exactitude (valeur)"
 
 #. translators: %s: amount
-#: view/adminhtml/web/build/admin-app.js:37
-#, js-format
+#: view/adminhtml/templates/admin/reports/variance.php:136
+#, js-format,php-format
 msgid "%s off, in either direction"
 msgstr "%s d'écart, dans un sens ou dans l'autre"
 
 #. translators: %s: amount
-#: view/adminhtml/web/build/admin-app.js:38
-#: view/adminhtml/web/build/admin-app.js:56
-#, js-format
+#: view/adminhtml/templates/admin/reports/variance.php:142
+#, js-format,php-format
 msgid "At retail: %s"
 msgstr "Au prix de vente : %s"
 
-#. translators: 1: units missing, 2: units found extra
-#: view/adminhtml/web/build/admin-app.js:39
-#, js-format
+#. translators: 1: units missing, 2: units found
+#: view/adminhtml/templates/admin/reports/variance.php:148
+#, js-format,php-format
 msgid "%1$s missing, %2$s found extra"
 msgstr "%1$s manquants, %2$s en trop"
 
 #. translators: %d: lines
-#: view/adminhtml/web/build/admin-app.js:40
-#, js-format
+#: view/adminhtml/templates/admin/reports/variance.php:157
+#, js-format,php-format
 msgid "%d line is for a product with no cost; it is valued at its selling price."
 msgid_plural "%d lines are for products with no cost; they are valued at their selling price."
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
+#: view/adminhtml/templates/admin/reports/group-select.php:19
+#: view/adminhtml/templates/admin/reports/variance.php:191
 msgid "Totals"
 msgstr "Totaux"
 
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
+#: view/adminhtml/templates/admin/reports/group-select.php:25
+#: view/adminhtml/templates/admin/reports/variance.php:197
 msgid "Group by"
 msgstr "Regrouper par"
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:175
 msgid "By count"
 msgstr "Par inventaire"
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:206
 msgid "A product in two categories is in both rows, so rows can add up to more than the total."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:213
 msgid "Accuracy"
 msgstr "Exactitude"
 
-#: view/adminhtml/web/build/admin-app.js:40
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:206
+#: view/adminhtml/templates/admin/reports/valuation.php:150
+#: view/adminhtml/templates/admin/reports/variance.php:243
+#: view/adminhtml/templates/admin/reports/variance.php:275
 msgid "Nothing to show."
 msgstr "Rien à afficher."
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:250
 msgid "Often wrong"
 msgstr "Souvent faux"
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:251
 msgid "Products whose count differed most often. Click one for its count history."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:256
 msgid "Wrong"
 msgstr "Faux"
 
-#: view/adminhtml/web/build/admin-app.js:40
+#: view/adminhtml/templates/admin/reports/variance.php:257
 msgid "Off by (cost)"
 msgstr "Écart (coût)"
 
 #. translators: %d: lines
-#: view/adminhtml/web/build/admin-app.js:42
-#, js-format
+#: view/adminhtml/templates/admin/reports/variance.php:310
+#, js-format,php-format
 msgid "Lines (%d)"
 msgstr "Lignes (%d)"
 
-#: view/adminhtml/web/build/admin-app.js:42
-#: view/adminhtml/web/build/admin-app.js:47
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/period.php:250
+#: view/adminhtml/templates/admin/reports/valuation.php:178
+#: view/adminhtml/templates/admin/reports/variance.php:334
 msgid "Sort"
 msgstr "Trier"
 
-#: view/adminhtml/web/build/admin-app.js:42
+#: view/adminhtml/templates/admin/reports/variance.php:313
 msgid "Largest value difference"
 msgstr "Plus grand écart en valeur"
 
-#: view/adminhtml/web/build/admin-app.js:42
+#: view/adminhtml/templates/admin/reports/variance.php:314
 msgid "Largest unit difference"
 msgstr "Plus grand écart en unités"
 
-#: view/adminhtml/web/build/admin-app.js:42
+#: view/adminhtml/templates/admin/reports/variance.php:315
 msgid "Newest count"
 msgstr "Inventaire le plus récent"
 
 #. translators: %s: product
-#: view/adminhtml/web/build/admin-app.js:44
-#, js-format
+#: view/adminhtml/templates/admin/reports/variance.php:293
+#, js-format,php-format
 msgid "Count history: %s"
 msgstr "Historique d'inventaire : %s"
 
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/reports/variance-lines.php:79
 msgid "No counted lines match these filters. Lines appear here once a count is applied."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:44
+#: view/adminhtml/templates/admin/reports/variance-lines.php:72
 msgid "No cost: valued at the selling price"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:273
 msgid "This month"
 msgstr "Ce mois-ci"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:274
 msgid "Last month"
 msgstr "Le mois dernier"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:275
 msgid "This quarter"
 msgstr "Ce trimestre"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:276
 msgid "Last quarter"
 msgstr "Le trimestre dernier"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:277
 msgid "This year"
 msgstr "Cette année"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: Controllers/Admin/ReportsPage.php:278
 msgid "Last year"
 msgstr "L'année dernière"
 
-#: view/adminhtml/web/build/admin-app.js:45
+#: Controllers/Admin/ReportsPage.php:279
 msgid "This week"
 msgstr "Cette semaine"
 
-#: view/adminhtml/web/build/admin-app.js:45
+#: Controllers/Admin/ReportsPage.php:280
 msgid "Last week"
 msgstr "La semaine dernière"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/period-fields.php:28
 msgid "Period"
 msgstr "Période"
 
-#: view/adminhtml/web/build/admin-app.js:45
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/period-fields.php:48
 msgid "Custom dates"
 msgstr "Dates personnalisées"
 
-#: view/adminhtml/web/build/admin-app.js:45
+#: view/adminhtml/templates/admin/reports/period.php:96
 msgid "Movements"
 msgstr "Mouvements"
 
 #. translators: 1: units in, 2: units out
-#: view/adminhtml/web/build/admin-app.js:46
-#, js-format
+#: view/adminhtml/templates/admin/reports/period.php:99
+#, js-format,php-format
 msgid "%1$s in, %2$s out"
 msgstr "%1$s entrés, %2$s sortis"
 
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:107
 msgid "Not explained by the ledger"
 msgstr "Non expliqué par le registre"
 
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:109
 msgid "Every change is in the ledger"
 msgstr "Chaque variation est dans le registre"
 
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:113
 msgid "Some products have no cost; they are valued at their selling price."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:46
+#: view/adminhtml/templates/admin/reports/period.php:130
 msgid "Opening + movements = closing"
 msgstr "Ouverture + mouvements = clôture"
 
-#: view/adminhtml/web/build/admin-app.js:46
-#: view/adminhtml/web/build/admin-app.js:52
+#: view/adminhtml/templates/admin/reports/period.php:211
+#: view/adminhtml/templates/admin/reports/valuation.php:155
 msgid "A product in several categories is counted in each."
 msgstr ""
 
 #. translators: %d: products
-#: view/adminhtml/web/build/admin-app.js:47
-#: view/adminhtml/web/build/admin-app.js:53
-#, js-format
+#: view/adminhtml/templates/admin/reports/period.php:232
+#: view/adminhtml/templates/admin/reports/valuation.php:161
+#, js-format,php-format
 msgid "Products (%d)"
 msgstr "Produits (%d)"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:233
 msgid "Include products that did not move"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:239
 msgid "Most movement"
 msgstr "Plus de mouvements"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/period.php:284
 msgid "No product moved in this period."
 msgstr "Aucun produit n'a bougé sur cette période."
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/valuation.php:38
 msgid "Stock at the end of"
 msgstr "Stock à la fin du"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/valuation.php:41
 msgid "Empty: now"
 msgstr "Vide : maintenant"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/valuation.php:43
 msgid "Show now"
 msgstr "Afficher maintenant"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/valuation.php:57
 msgid "Only products without a cost"
 msgstr "Seulement les produits sans coût"
 
-#: view/adminhtml/web/build/admin-app.js:47
+#: view/adminhtml/templates/admin/reports/valuation.php:58
 msgid "Include products with no stock"
 msgstr "Inclure les produits sans stock"
 
 #. translators: %s: date
-#: view/adminhtml/web/build/admin-app.js:48
-#, js-format
+#: view/adminhtml/templates/admin/reports/valuation.php:79
+#, js-format,php-format
 msgid "At the end of %s"
 msgstr "À la fin du %s"
 
 #. translators: %s: amount
-#: view/adminhtml/web/build/admin-app.js:49
-#, js-format
+#: view/adminhtml/templates/admin/reports/valuation.php:85
+#, js-format,php-format
 msgid "Margin in stock: %s"
 msgstr "Marge en stock : %s"
 
 #. translators: %d: products
-#: view/adminhtml/web/build/admin-app.js:50
-#, js-format
+#: view/adminhtml/templates/admin/reports/valuation.php:91
+#, js-format,php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] "%d produit"
 msgstr[1] "%d produits"
 
-#: view/adminhtml/web/build/admin-app.js:50
+#: view/adminhtml/templates/admin/reports/valuation.php:94
 msgid "Without a cost"
 msgstr "Sans coût"
 
 #. translators: %s: amount
-#: view/adminhtml/web/build/admin-app.js:51
-#, js-format
+#: view/adminhtml/templates/admin/reports/valuation.php:97
+#, js-format,php-format
 msgid "%s of the value is at selling price"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:51
+#. translators: %s: amount
+#: view/adminhtml/templates/admin/reports/valuation.php:97
 msgid "Every product has a cost"
 msgstr "Chaque produit a un coût"
 
 #. translators: %d: products
-#: view/adminhtml/web/build/admin-app.js:52
-#, js-format
+#: view/adminhtml/templates/admin/reports/valuation.php:107
+#, js-format,php-format
 msgid "%d product has negative stock; it lowers the totals."
 msgid_plural "%d products have negative stock; they lower the totals."
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/valuation.php:203
 msgid "No cost"
 msgstr "Pas de coût"
 
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/valuation.php:219
 msgid "* No cost: valued at the selling price."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:53
+#: view/adminhtml/templates/admin/reports/trend.php:51
 msgid "Shrinkage at cost by month"
 msgstr "Démarque au coût par mois"
 
-#. translators: 1: month, 2: amount
-#: view/adminhtml/web/build/admin-app.js:54
-#, js-format
+#. translators: 1: month, 2: amount at cost
+#: view/adminhtml/templates/admin/reports/trend.php:63
+#, js-format,php-format
 msgid "%1$s: %2$s at cost. Open the ledger lines."
 msgstr ""
 
-#. translators: %s: amount
-#: view/adminhtml/web/build/admin-app.js:55
-#, js-format
-msgid "At cost: %s"
-msgstr "Au coût : %s"
-
-#. translators: %s: units
-#: view/adminhtml/web/build/admin-app.js:57
-#, js-format
-msgid "Units: %s"
-msgstr "Unités : %s"
-
-#: view/adminhtml/web/build/admin-app.js:57
-msgid "No sales"
-msgstr "Aucune vente"
-
-#. translators: %s: percent
-#: view/adminhtml/web/build/admin-app.js:58
-#, js-format
-msgid "%s of sales"
-msgstr "%s des ventes"
-
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:23
 msgid "Open these ledger lines"
 msgstr "Ouvrir ces lignes du registre"
 
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:75
 msgid "No shrinkage in this period."
 msgstr "Aucune démarque sur cette période."
 
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:36
 msgid "All shrinkage reasons"
 msgstr "Tous les motifs de démarque"
 
-#: view/adminhtml/web/build/admin-app.js:58
+#: view/adminhtml/templates/admin/reports/shrinkage.php:43
 msgid "Staff member"
 msgstr "Membre du personnel"
 
 #. translators: %s: units
-#: view/adminhtml/web/build/admin-app.js:59
-#, js-format
+#: view/adminhtml/templates/admin/reports/shrinkage.php:93
+#, js-format,php-format
 msgid "%s units"
 msgstr "%s unités"
 
 #. translators: %d: ledger lines
-#: view/adminhtml/web/build/admin-app.js:60
-#, js-format
+#: view/adminhtml/templates/admin/reports/shrinkage.php:99
+#, js-format,php-format
 msgid "%d ledger lines"
 msgstr "%d lignes du registre"
 
-#: view/adminhtml/web/build/admin-app.js:60
+#: view/adminhtml/templates/admin/reports/shrinkage.php:102
 msgid "Shrinkage rate"
 msgstr "Taux de démarque"
 
-#: view/adminhtml/web/build/admin-app.js:60
+#: view/adminhtml/templates/admin/reports/shrinkage.php:104
 msgid "of net sales"
 msgstr "des ventes nettes"
 
-#: view/adminhtml/web/build/admin-app.js:60
+#: view/adminhtml/templates/admin/reports/shrinkage.php:107
 msgid "Previous period"
 msgstr "Période précédente"
 
 #. translators: 1: start date, 2: end date
-#: view/adminhtml/web/build/admin-app.js:61
-#, js-format
+#: view/adminhtml/templates/admin/reports/shrinkage.php:78
+#, js-format,php-format
 msgid "%1$s to %2$s"
 msgstr "du %1$s au %2$s"
 
 #. translators: 1: change in percent, 2: rate
-#: view/adminhtml/web/build/admin-app.js:62
-#, js-format
+#: view/adminhtml/templates/admin/reports/shrinkage.php:82
+#, js-format,php-format
 msgid "This period: %1$s · rate then %2$s"
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:113
 msgid "* Some lines have no cost; they are valued at the selling price."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:115
 msgid "Click any figure to see the ledger lines behind it. Shrinkage is stock taken away with a reason marked as shrinkage, count corrections included, less anything undone."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:130
 msgid "Loss at cost by month"
 msgstr "Perte au coût par mois"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:133
 msgid "Show as a table"
 msgstr "Afficher en tableau"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:137
 msgid "Month"
 msgstr "Mois"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:141
 msgid "Rate of sales"
 msgstr "Taux des ventes"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:163
 msgid "Top products"
 msgstr "Principaux produits"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:164
 msgid "Top categories"
 msgstr "Principales catégories"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/reports/shrinkage.php:209
 msgid "A category includes its sub-categories; a product in several categories is counted in each. Variations are shown under their product."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: Controllers/Admin/ToolsPage.php:63
 msgid "Monthly (last month)"
 msgstr "Mensuel (mois dernier)"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: Controllers/Admin/ToolsPage.php:64
 msgid "Weekly (last week)"
 msgstr "Hebdomadaire (semaine dernière)"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: Controllers/Admin/ToolsPage.php:65
 msgid "Daily (yesterday)"
 msgstr "Quotidien (hier)"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/tools/page.php:61
 msgid "Scheduled reports"
 msgstr "Rapports planifiés"
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/tools/page.php:62
 msgid "Reports emailed as attachments at 07:00 store time, each covering the period that just ended (a valuation is the stock at its end). For example a monthly period report for your accountant."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:62
+#: view/adminhtml/templates/admin/tools/page.php:69
 msgid "Next / last"
 msgstr "Prochain / dernier"
 
 #. translators: 1: date, 2: sent or failed
-#: view/adminhtml/web/build/admin-app.js:63
-#, js-format
+#: view/adminhtml/templates/admin/tools/page.php:98
+#, js-format,php-format
 msgid "Last: %1$s (%2$s)"
 msgstr "Dernier : %1$s (%2$s)"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:100
 msgid "failed"
 msgstr "échec"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:100
 msgid "sent"
 msgstr "envoyé"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:108
 msgid "Sent."
 msgstr "Envoyé."
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:108
 msgid "Send now"
 msgstr "Envoyer maintenant"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:117
 msgid "Add a report"
 msgstr "Ajouter un rapport"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:124
 msgid "Format"
 msgstr "Format"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:125
 msgid "How often"
 msgstr "Fréquence"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:140
 msgid "Email addresses"
 msgstr "Adresses e-mail"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:142
 msgid "One per line or separated by commas."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:145
 msgid "And everyone with these roles"
 msgstr "Et toutes les personnes ayant ces rôles"
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:118
 msgid "Scheduled report added."
 msgstr "Rapport planifié ajouté."
 
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:150
 msgid "Add scheduled report"
 msgstr "Ajouter un rapport planifié"
 
-#: view/adminhtml/web/build/admin-app.js:63
-msgid "Files from the Download buttons on the ledger and report pages, kept for 7 days."
-msgstr ""
-
-#: view/adminhtml/web/build/admin-app.js:63
+#: view/adminhtml/templates/admin/tools/page.php:159
 msgid "No exports yet."
 msgstr "Aucun export pour l'instant."
 
 #. translators: %s: rows
-#: view/adminhtml/web/build/admin-app.js:64
-#, js-format
+#: view/adminhtml/templates/admin/tools/page.php:174
+#, js-format,php-format
 msgid "%s rows"
 msgstr "%s lignes"
 
-#: view/adminhtml/web/build/admin-app.js:64
+#: Controllers/Admin/ToolsPage.php:105
 msgid "Waiting to start in the background."
 msgstr ""
 
 #. translators: 1: orders read, 2: orders in all
-#: view/adminhtml/web/build/admin-app.js:65
-#, js-format
+#: Controllers/Admin/ToolsPage.php:108
+#, js-format,php-format
 msgid "Reading orders: %1$d of %2$d."
 msgstr "Lecture des commandes : %1$d sur %2$d."
 
-#: view/adminhtml/web/build/admin-app.js:65
+#: Controllers/Admin/ToolsPage.php:110
 msgid "Working out the stock balances…"
 msgstr "Calcul des soldes de stock…"
 
 #. translators: 1: orders, 2: ledger lines, 3: products, 4: date
-#: view/adminhtml/web/build/admin-app.js:66
-#, js-format
+#: Controllers/Admin/ToolsPage.php:114
+#, js-format,php-format
 msgid "Done: %1$d orders read, %2$d lines rebuilt for %3$d products (%4$s)."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:66
+#: Controllers/Admin/ToolsPage.php:121
 msgid "Turned off in the settings when the plugin was activated."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:66
+#: Controllers/Admin/ToolsPage.php:123
 msgid "Not run yet."
 msgstr "Pas encore exécuté."
 
-#: view/adminhtml/web/build/admin-app.js:66
+#: view/adminhtml/templates/admin/ledger/page.php:46
 msgid "Every stock change, newest first. Lines cannot be edited or deleted; use Correct to add a linked correction."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:66
+#: view/adminhtml/templates/admin/ledger/page.php:22
 msgid "Shrinkage lines only"
 msgstr "Seulement les lignes de démarque"
 
-#. translators: %d: number of ledger lines
-#: view/adminhtml/web/build/admin-app.js:67
-#, js-format
-msgid "%d selected line"
-msgid_plural "%d selected lines"
-msgstr[0] "%d ligne sélectionnée"
-msgstr[1] "%d lignes sélectionnées"
-
-#: view/adminhtml/web/build/admin-app.js:67
+#: view/adminhtml/templates/admin/ledger/page.php:122
 msgid "Remove this filter"
 msgstr "Retirer ce filtre"
 
-#: view/adminhtml/web/build/admin-app.js:67
+#: view/adminhtml/web/build/admin-app.js:2
 msgid "Link copied."
 msgstr "Lien copié."
 
 #. translators: 1: number of lines, 2: net quantity change
-#: view/adminhtml/web/build/admin-app.js:68
-#, js-format
+#: view/adminhtml/templates/admin/ledger/page.php:149
+#, js-format,php-format
 msgid "%1$s line, net change %2$s"
 msgid_plural "%1$s lines, net change %2$s"
 msgstr[0] "%1$s ligne, variation nette %2$s"
 msgstr[1] "%1$s lignes, variation nette %2$s"
 
 #. translators: 1: value at cost, 2: value at retail
-#: view/adminhtml/web/build/admin-app.js:69
-#, js-format
+#: view/adminhtml/templates/admin/ledger/page.php:158
+#, js-format,php-format
 msgid "%1$s at cost, %2$s at retail"
 msgstr "%1$s au coût, %2$s au prix de vente"
 
-#: view/adminhtml/web/build/admin-app.js:69
-msgid "Export these lines:"
-msgstr "Exporter ces lignes :"
-
-#: view/adminhtml/web/build/admin-app.js:69
-msgid "Price and cost history (same products and dates):"
-msgstr ""
-
-#: view/adminhtml/web/build/admin-app.js:69
+#: view/adminhtml/templates/admin/ledger/page.php:190
 msgid "No stock changes match these filters."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:69
+#: view/adminhtml/templates/admin/ledger/page.php:192
 msgid "No stock changes recorded yet. They appear here as soon as stock changes."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:69
-msgid "Load more"
-msgstr "Charger plus"
-
-#. translators: %d: new ledger line id
-#: view/adminhtml/web/build/admin-app.js:70
-#, js-format
+#. translators: %d: ledger line id
+#: view/adminhtml/templates/admin/ledger/page.php:237
+#, js-format,php-format
 msgid "Correction added as line #%d."
 msgstr "Correction ajoutée en ligne n° %d."
 
-#: view/adminhtml/web/build/admin-app.js:70
+#: view/adminhtml/web/build/admin-app.js:5
 msgid "Saved as \"Pending approval\". No stock has changed yet."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:70
+#: view/adminhtml/web/build/admin-app.js:5
 msgid "Saved. The products are being updated in the background; the list shows when it is done."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/templates/admin/adjustments/page.php:20
 msgid "Change stock for any number of products with one reason, receive goods, approve held adjustments and undo applied ones. Every change is written to the stock ledger."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AdjustmentsPage.php:48
 msgid "New adjustment"
 msgstr "Nouvel ajustement"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AdjustmentsPage.php:50
 msgid "Transfer"
 msgstr "Transfert"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AdjustmentsPage.php:51
 msgid "Adjustments and approvals"
 msgstr "Ajustements et validations"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/templates/admin/counts/page.php:20
 msgid "Build full, partial and cycle counts, assign them to staff, count on a phone or on paper, review recounts and apply the result. An applied count can be undone at any time."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/CountsPage.php:68
 msgid "New count"
 msgstr "Nouvel inventaire"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/CountsPage.php:69
 msgid "Cycle count plan"
 msgstr "Plan d'inventaire tournant"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/ReportsPage.php:73
 msgid "The value of missing stock: everything taken away for a reason marked as shrinkage, with its share of sales. Every figure opens the ledger lines behind it."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/ReportsPage.php:74
 msgid "What counts found against what the system expected, for every applied count: in units, at cost and at retail, with accuracy and the products that are often wrong."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/ReportsPage.php:75
 msgid "Opening stock, everything that moved it and closing stock for a period, in units and at cost. Anything the ledger cannot explain is shown, not hidden."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/ReportsPage.php:76
 msgid "Stock and its value at cost and at retail, now or at the end of any past day, worked out from the ledger."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/ReportsPage.php:60
 msgid "Period report"
 msgstr "Rapport par période"
 
-#: view/adminhtml/web/build/admin-app.js:71
-msgid "The flags could not be loaded."
-msgstr "Les alertes n'ont pas pu être chargées."
-
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AnomaliesPage.php:104
 msgid "Critical"
 msgstr "Critique"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AnomaliesPage.php:105
 msgid "Warning"
 msgstr "Avertissement"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: Controllers/Admin/AnomaliesPage.php:106
 msgid "Info"
 msgstr "Info"
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/templates/admin/anomalies/page.php:103
 msgid "No open flags. Nothing looks wrong."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:71
+#: view/adminhtml/templates/admin/anomalies/page.php:103
 msgid "No flags here."
 msgstr "Aucune alerte ici."
 
 #. translators: %d: ledger lines
-#: view/adminhtml/web/build/admin-app.js:72
-#, js-format
+#: view/adminhtml/templates/admin/anomalies/page.php:128
+#, js-format,php-format
 msgid "See %d ledger line"
 msgid_plural "See %d ledger lines"
 msgstr[0] "Voir %d ligne du registre"
 msgstr[1] "Voir %d lignes du registre"
 
-#: view/adminhtml/web/build/admin-app.js:72
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:140
+#: view/adminhtml/templates/admin/anomalies/page.php:200
 msgid "Mark reviewed"
 msgstr "Marquer comme vérifié"
 
 #. translators: 1: user, 2: date
-#: view/adminhtml/web/build/admin-app.js:73
-#, js-format
+#: view/adminhtml/templates/admin/anomalies/page.php:149
+#, js-format,php-format
 msgid "Reviewed by %1$s on %2$s:"
 msgstr "Vérifié par %1$s le %2$s :"
 
-#: view/adminhtml/web/build/admin-app.js:73
+#: view/adminhtml/templates/admin/anomalies/page.php:29
 msgid "Stock changes that look wrong. Each flag links to the ledger lines behind it; mark it reviewed with a note once you have looked."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:73
+#: view/adminhtml/templates/admin/anomalies/page.php:67
 msgid "Rule"
 msgstr "Règle"
 
-#: view/adminhtml/web/build/admin-app.js:73
+#: view/adminhtml/templates/admin/anomalies/page.php:69
 msgid "All rules"
 msgstr "Toutes les règles"
 
 #. translators: %d: changes found
-#: view/adminhtml/web/build/admin-app.js:74
+#: view/adminhtml/web/build/admin-app.js:10
 #, js-format
 msgid "The check found %d change made outside WordPress. It is now in the ledger and flagged below."
 msgid_plural "The check found %d changes made outside WordPress. They are now in the ledger and flagged below."
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/adminhtml/web/build/admin-app.js:74
+#: view/adminhtml/web/build/admin-app.js:10
 msgid "The check found no changes made outside WordPress."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:74
+#: view/adminhtml/templates/admin/anomalies/page.php:79
 msgid "Run the database check now"
 msgstr "Lancer le contrôle de la base maintenant"
 
 #. translators: %s: date
-#: view/adminhtml/web/build/admin-app.js:75
-#, js-format
+#: view/adminhtml/templates/admin/anomalies/page.php:82
+#, js-format,php-format
 msgid "Last run %s"
 msgstr "Dernière exécution %s"
 
-#: view/adminhtml/web/build/admin-app.js:75
-msgid "← All flags"
-msgstr "← Toutes les alertes"
-
 #. translators: %d: open flags
-#: view/adminhtml/web/build/admin-app.js:76
-#, js-format
+#: view/adminhtml/templates/admin/anomalies/page.php:21
+#, js-format,php-format
 msgid "Open (%d)"
 msgstr "Ouvertes (%d)"
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:180
 msgid "Webhook signing key"
 msgstr "Clé de signature du webhook"
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:181
 msgid "Webhook alerts carry an X-EXT-SIA-Signature header: sha256= followed by the HMAC-SHA256 of the request body with this key. Check it on your server to know the alert came from this store."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:189
 msgid "Mark as reviewed"
 msgstr "Marquer comme vérifié"
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:194
 msgid "What did you find?"
 msgstr "Qu'avez-vous constaté ?"
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:196
 msgid "Required. Kept with the flag."
 msgstr "Obligatoire. Conservé avec l'alerte."
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/anomalies/page.php:188
 msgid "Marked as reviewed."
 msgstr "Marqué comme vérifié."
 
-#: view/adminhtml/web/build/admin-app.js:76
+#: view/adminhtml/templates/admin/tools/page.php:31
 msgid "Adds the sales, cancellations, order edits and refunds from before the plugin was installed, read from your orders, so reports have history from day one. Each product starts with a \"Rebuilt opening balance\" worked back from later stock. Running it again replaces the rebuilt lines; lines recorded live are never touched."
 msgstr ""
 
 #. translators: 1: start date, 2: end date
-#: view/adminhtml/web/build/admin-app.js:77
-#, js-format
+#: view/adminhtml/templates/admin/tools/page.php:40
+#, js-format,php-format
 msgid "Rebuilt from %1$s to %2$s (when the live ledger starts)."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:77
+#: view/adminhtml/templates/admin/tools/page.php:45
 msgid "Months back"
 msgstr "Mois en arrière"
 
-#: view/adminhtml/web/build/admin-app.js:77
+#: view/adminhtml/templates/admin/tools/page.php:49
 msgid "Rebuild again"
 msgstr "Reconstruire à nouveau"
 
-#: view/adminhtml/web/build/admin-app.js:77
+#: view/adminhtml/templates/admin/tools/page.php:49
 msgid "Rebuild history"
 msgstr "Reconstruire l'historique"
 
-#: view/adminhtml/web/build/admin-app.js:77
+#: view/adminhtml/templates/admin/tools/page.php:56
 msgid "Compares every product's stock with the ledger to find changes made outside WordPress, such as a direct SQL update. It also runs in the background on the interval in the settings."
 msgstr ""
 
 #. translators: %d: changes found
-#: view/adminhtml/web/build/admin-app.js:78
+#: view/adminhtml/web/build/admin-app.js:9
 #, js-format
 msgid "Database check done: %d changes made outside WordPress found. See Stock Anomalies."
 msgstr ""
 
-#: view/adminhtml/web/build/admin-app.js:78
+#: view/adminhtml/templates/admin/tools/page.php:57
 msgid "Run the check now"
 msgstr "Lancer le contrôle maintenant"
 
-#. translators: %s: person
-#: view/adminhtml/web/build/count.js:2
-#, js-format
-msgid "Signed in as %s"
-msgstr "Connecté en tant que %s"
-
-#: view/adminhtml/web/build/count.js:2
+#: view/adminhtml/templates/count/list.php:30
 msgid "No count is open for you right now."
 msgstr "Aucun inventaire n'est ouvert pour vous pour l'instant."
 
 #. translators: 1: counted, 2: all
-#: view/adminhtml/web/build/count.js:3
-#, js-format
+#: view/adminhtml/templates/count/list.php:59
+#, js-format,php-format
 msgid "%1$d of %2$d counted"
 msgstr "%1$d sur %2$d comptés"
 
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/templates/count/list.php:17
 msgid "Manage counts"
 msgstr "Gérer les inventaires"
 
-#: view/adminhtml/web/build/count.js:3
-msgid "Log out"
-msgstr "Se déconnecter"
-
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/templates/count/list.php:19
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/web/build/count.js:1
 msgid "The camera only works when the site uses HTTPS. You can still type codes or use a scanner."
 msgstr "La caméra ne fonctionne que si le site utilise HTTPS. Vous pouvez toujours saisir les codes ou utiliser un scanner."
 
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/web/build/count.js:1
 msgid "Camera access was refused. Allow the camera for this site in the browser settings, or type codes instead."
 msgstr "L'accès à la caméra a été refusé. Autorisez la caméra pour ce site dans les réglages du navigateur, ou saisissez les codes."
 
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/web/build/count.js:1
 msgid "The camera could not be started on this device."
 msgstr "La caméra n'a pas pu être démarrée sur cet appareil."
 
-#: view/adminhtml/web/build/count.js:3
+#: view/adminhtml/web/build/count.js:7
 msgid "Close camera"
 msgstr "Fermer la caméra"
 
-#: view/adminhtml/web/build/count.js:3
-msgid "Back"
-msgstr "Retour"
-
 #. translators: 1: lines left, 2: all lines
-#: view/adminhtml/web/build/count.js:4
-#, js-format
+#: view/adminhtml/templates/count/counting.php:36
+#: view/adminhtml/web/build/count.js:3
+#, js-format,php-format
 msgid "%1$d of %2$d left"
 msgstr "%1$d sur %2$d restants"
 
 #. translators: %d: scans not yet saved
-#: view/adminhtml/web/build/count.js:5
+#: view/adminhtml/web/build/count.js:4
 #, js-format
 msgid "%d waiting"
 msgid_plural "%d waiting"
 msgstr[0] "%d en attente"
 msgstr[1] "%d en attente"
 
-#: view/adminhtml/web/build/count.js:5
+#: view/adminhtml/templates/count/counting.php:43
+#: view/adminhtml/web/build/count.js:4
 msgid "Saved"
 msgstr "Enregistré"
 
-#: view/adminhtml/web/build/count.js:5
+#: view/adminhtml/templates/count/counting.php:56
 msgid "No connection. Keep counting: scans are kept on this device and sent when the connection is back."
 msgstr "Pas de connexion. Continuez à compter : les scans sont gardés sur cet appareil et envoyés au retour de la connexion."
 
@@ -4640,7 +4551,7 @@ msgid_plural "%d scans are not saved."
 msgstr[0] "%d scan n'est pas enregistré."
 msgstr[1] "%d scans ne sont pas enregistrés."
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:61
 msgid "Try again"
 msgstr "Réessayer"
 
@@ -4648,55 +4559,53 @@ msgstr "Réessayer"
 msgid "Throw away the scans that are not saved?"
 msgstr "Supprimer les scans non enregistrés ?"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:62
 msgid "Discard"
 msgstr "Supprimer"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:68
 msgid "This count is paused. Scans wait on this device until it is resumed."
 msgstr "Cet inventaire est en pause. Les scans attendent sur cet appareil jusqu'à la reprise."
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:72
 msgid "Recounts: count only the lines on the list below."
 msgstr "Recomptages : comptez seulement les lignes de la liste ci-dessous."
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:76
 msgid "Counting has finished for this count."
 msgstr "Le comptage est terminé pour cet inventaire."
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:85
 msgid "Counting mode"
 msgstr "Mode de comptage"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:86
 msgid "Tally: +1 per scan"
 msgstr "Pointage : +1 par scan"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:87
 msgid "Quantity: type how many"
 msgstr "Quantité : saisir combien"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:90
 msgid "Barcode or SKU"
 msgstr "Code-barres ou UGS"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:82
+#: view/adminhtml/templates/count/counting.php:91
 msgid "Scan or type a code"
 msgstr "Scannez ou saisissez un code"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:92
 msgid "Add"
 msgstr "Ajouter"
 
-#: view/adminhtml/web/build/count.js:6
-msgid "Hide camera"
-msgstr "Masquer la caméra"
-
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:93
+#: view/adminhtml/web/build/count.js:7
 msgid "Camera"
 msgstr "Caméra"
 
-#: view/adminhtml/web/build/count.js:6
+#: view/adminhtml/templates/count/counting.php:178
 msgid "How many?"
 msgstr "Combien ?"
 
@@ -4706,46 +4615,183 @@ msgstr "Combien ?"
 msgid "In stock: %s"
 msgstr "En stock : %s"
 
-#: view/adminhtml/web/build/count.js:7
+#: view/adminhtml/templates/count/counting.php:185
 msgid "How many are on the shelf?"
 msgstr "Combien y en a-t-il en rayon ?"
 
-#: view/adminhtml/web/build/count.js:7
+#: view/adminhtml/web/build/count.js:4
 msgid "Sent, waiting for the server…"
 msgstr "Envoyé, en attente du serveur…"
 
 #. translators: %s: quantity
-#: view/adminhtml/web/build/count.js:8
+#: view/adminhtml/web/build/count.js:5
 #, js-format
 msgid "Counted: %s"
 msgstr "Compté : %s"
 
-#. translators: %d: lines
-#: view/adminhtml/web/build/count.js:9
-#, js-format
-msgid "To count (%d)"
-msgstr "À compter (%d)"
-
-#. translators: %d: lines
-#: view/adminhtml/web/build/count.js:10
-#, js-format
-msgid "Counted (%d)"
-msgstr "Comptés (%d)"
-
-#: view/adminhtml/web/build/count.js:10
+#: view/adminhtml/templates/count/counting.php:120
+#: view/adminhtml/templates/count/counting.php:121
 msgid "Find a product"
 msgstr "Trouver un produit"
 
-#. translators: %s: quantity
-#: view/adminhtml/web/build/count.js:11
-#, js-format
+#. translators: %s: quantity in stock
+#: view/adminhtml/templates/count/line-row.php:58
+#: view/adminhtml/web/build/count.js:2
+#, js-format,php-format
 msgid "of %s"
 msgstr "sur %s"
 
-#: view/adminhtml/web/build/count.js:11
+#: view/adminhtml/templates/count/counting.php:152
 msgid "Search to see more lines."
 msgstr "Recherchez pour voir plus de lignes."
 
-#: view/adminhtml/web/build/count.js:11
+#: view/adminhtml/templates/count/counting.php:174
 msgid "Finish counting for everyone? Lines nobody counted are left out."
 msgstr "Terminer le comptage pour tout le monde ? Les lignes que personne n'a comptées sont laissées de côté."
+
+#: Controllers/Admin/AdminUi.php:54
+msgid "Something went wrong."
+msgstr ""
+
+#. translators: %s: percentage
+#: Controllers/Admin/AdminUi.php:183
+#, php-format
+msgid "%s%%"
+msgstr ""
+
+#: Controllers/Admin/AdminUi.php:333
+msgid "This report"
+msgstr ""
+
+#: view/adminhtml/templates/admin/adjustments/list.php:51
+#: view/adminhtml/templates/admin/anomalies/page.php:75
+#: view/adminhtml/templates/admin/counts/detail.php:231
+#: view/adminhtml/templates/admin/counts/list.php:32
+msgid "Filter"
+msgstr ""
+
+#: view/adminhtml/templates/admin/anomalies/page.php:36
+msgid "All flags"
+msgstr "Toutes les alertes"
+
+#: view/adminhtml/templates/admin/counts/form.php:83
+msgid "Any category"
+msgstr ""
+
+#: view/adminhtml/templates/admin/counts/form.php:93
+msgid "Any tag"
+msgstr ""
+
+#: view/adminhtml/templates/admin/counts/plan.php:17
+msgid "The cycle count plan could not be loaded."
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:52
+msgid "Filter lines"
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:106
+msgid "Clear filters"
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:173
+msgid "These lines"
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:178
+msgid "Price and cost history (same products and dates)"
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:211
+msgid "« Newest lines"
+msgstr ""
+
+#: view/adminhtml/templates/admin/ledger/page.php:214
+msgid "Older lines ›"
+msgstr ""
+
+#: view/adminhtml/templates/admin/parts/export-buttons.php:21
+msgid "Export"
+msgstr ""
+
+#. translators: %s: number of items
+#: view/adminhtml/templates/admin/parts/pager.php:21
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: view/adminhtml/templates/admin/parts/pager.php:27
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages
+#: view/adminhtml/templates/admin/parts/pager.php:34
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: view/adminhtml/templates/admin/parts/pager.php:38
+msgid "Next page"
+msgstr ""
+
+#: view/adminhtml/templates/admin/reports/variance.php:294
+msgid "Close"
+msgstr ""
+
+#: view/adminhtml/templates/admin/tools/page.php:109
+msgid "Remove this scheduled report?"
+msgstr ""
+
+#: view/adminhtml/templates/admin/tools/page.php:157
+msgid "Files from the Export menus on the ledger and report pages, kept for 7 days."
+msgstr ""
+
+#: view/adminhtml/templates/count/counting.php:25
+msgid "Manage this count"
+msgstr ""
+
+#: view/adminhtml/templates/count/counting.php:48
+msgid "The count page is missing its script file, so scans cannot be saved. Reinstall the plugin, or run \"npm run build\" in a development copy."
+msgstr ""
+
+#: view/adminhtml/templates/count/counting.php:52
+msgid "Counting needs JavaScript. Turn it on in this browser to scan and save counts."
+msgstr ""
+
+#: view/adminhtml/templates/count/counting.php:127
+msgid "Image"
+msgstr ""
+
+#: view/adminhtml/templates/count/counting.php:151
+msgid "No lines here."
+msgstr ""
+
+#: view/adminhtml/templates/count/list.php:24
+msgid "This count was not found, or it is not open to you. Pick one of the counts below."
+msgstr ""
+
+#: view/adminhtml/templates/count/list.php:33
+msgid "Pick a count to start counting."
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:1
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:1
+msgid "Dismiss this notice."
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:7
+msgid "Pick the date and time the count opens."
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:7
+msgid "Add at least one product to count."
+msgstr ""
+
+#: view/adminhtml/web/build/admin-app.js:7
+msgid "Type at least one counted quantity."
+msgstr ""
