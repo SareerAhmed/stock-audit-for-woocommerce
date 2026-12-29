@@ -149,3 +149,10 @@ Checked against the plugins' own code on this machine (read only).
 |---|---|---|---|
 | Enhanced selects on our admin pages | WooCommerce registers the script handle `selectWoo` (also a dependency of `wc-enhanced-select`) and the style handle `woocommerce_admin_styles` (`assets/css/admin.css`, which styles `.select2`) for its admin screens. | `includes/admin/class-wc-admin-assets.php` lines 102, 336 (WooCommerce 11.3.2) | `Plugin::onAdminEnqueueScripts()` enqueues both on the plugin's pages; `behaviors.js` turns `select.ext-sia-select` and the product search into selectWoo boxes when it is loaded. |
 
+
+## 5.22 — QA findings B14 and B17 (2026-12-29)
+
+| Item | Finding | Source | Decision |
+|---|---|---|---|
+| `_stock` stored as `777.000000` after `wp ext-sia adjust --mode=set` (B14) | WooCommerce's own `wc_update_product_stock( $product, $qty, 'set' )` writes `number_format( $new_stock, WC_ROUNDING_PRECISION, '.', '' )` into `_stock`; `WC_ROUNDING_PRECISION` is 6. The product edit screen writes through `set_stock_quantity()` + `save()`, which stores `777`. WooCommerce reads both with `wc_stock_amount()`, so they are the same stock. | `includes/data-stores/class-wc-product-data-store-cpt.php` `update_product_stock()` ~1932; `includes/class-woocommerce.php` line 598 (WooCommerce 11.4.1) | No change. Stock is changed only through WooCommerce's function (SPEC rule); writing the meta ourselves would bypass it. |
+| Product save refused on the server shows "no message" (B17) | `WC_Admin_Meta_Boxes::add_error()` keeps the message and `append_to_error_store()` saves it on `shutdown`, which runs after our redirect's `exit`. The edit screen prints it in `#wp__notice-list`, which WooCommerce's admin script moves above the form after the page loads. The QA script read the notices before that move. | `includes/admin/class-wc-admin-meta-boxes.php` lines 64–65, 95–117 | Message works; it now starts "The product was not saved." The real B17 layout fault was `css/admin.css` still using the old `sia-` class prefix, so none of its rules applied (quick edit "Reason *" beside "Backorders"). |

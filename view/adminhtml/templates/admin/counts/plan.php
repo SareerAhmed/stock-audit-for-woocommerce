@@ -115,6 +115,6 @@ $ext_sia_c_share = max( 0, 100 - (int) $ext_sia_plan['a_share'] - (int) $ext_sia
 	</form>
 	<p>
 		<?php /* translators: %d: products due */ ?>
-		<button type="button" class="button" data-rest="POST /ext-sia/v1/cycle-plan/run" data-body="{}" data-then="<?php echo esc_attr( 'url:' . CountsPage::link( array( 'count' => '%id%' ) ) ); ?>" <?php disabled( ! $ext_sia_due ); ?>><?php echo esc_html( sprintf( __( 'Create a count now (%d due)', 'stock-audit-for-woocommerce' ), $ext_sia_due ) ); ?></button>
+		<button type="button" class="button" data-rest="POST /ext-sia/v1/cycle-plan/run" data-body="{}" data-then="<?php echo esc_attr( 'url:' . CountsPage::link( array( 'count' => '%id%' ) ) ); ?>" data-success="<?php /* translators: %id%: count number, kept as it is */ esc_attr_e( 'Count #%id% was created with the products that are due.', 'stock-audit-for-woocommerce' ); ?>" <?php disabled( ! $ext_sia_due ); ?>><?php echo esc_html( sprintf( __( 'Create a count now (%d due)', 'stock-audit-for-woocommerce' ), $ext_sia_due ) ); ?></button>
 	</p>
 </div>

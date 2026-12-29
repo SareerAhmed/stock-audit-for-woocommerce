@@ -319,10 +319,13 @@ class CyclePlanner {
 			if ( $when && $now - $when < $days[ $class ] * DAY_IN_SECONDS ) {
 				continue;
 			}
-			++$summary[ $class ]['due'];
-			if ( ! isset( $busy[ $id ] ) ) {
-				$due[] = array( $id, $class, $when );
+			// A product already in an open count is being counted: not due again,
+			// so the table and the "Create a count now" button agree.
+			if ( isset( $busy[ $id ] ) ) {
+				continue;
 			}
+			++$summary[ $class ]['due'];
+			$due[] = array( $id, $class, $when );
 		}
 		usort(
 			$due,

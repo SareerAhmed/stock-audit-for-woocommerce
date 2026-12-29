@@ -128,7 +128,7 @@ msgstr ""
 
 #: Controllers/BackendController.php:37
 #: Controllers/BackendController.php:38
-#: view/adminhtml/templates/admin/ledger/page.php:44
+#: view/adminhtml/templates/admin/ledger/page.php:54
 msgid "Stock Ledger"
 msgstr "Registre des stocks"
 
@@ -185,36 +185,36 @@ msgid "Stock movements"
 msgstr ""
 
 #. translators: 1: variation id, 2: error message
-#: Controllers/ProductController.php:339
+#: Controllers/ProductController.php:340
 #, php-format
 msgid "Stock of variation #%1$d was not changed: %2$s"
 msgstr ""
 
-#: Controllers/ProductController.php:523
+#: Controllers/ProductController.php:524
 msgid "Bulk edit was not saved."
 msgstr ""
 
-#: Controllers/ProductController.php:544
+#: Controllers/ProductController.php:545
 msgid "Stock Audit: reason id or slug for this stock change."
 msgstr ""
 
-#: Controllers/ProductController.php:549
+#: Controllers/ProductController.php:550
 msgid "Stock Audit: note for this stock change."
 msgstr ""
 
-#: Controllers/ProductController.php:554
+#: Controllers/ProductController.php:555
 msgid "Stock Audit: media library image id as evidence for this stock change."
 msgstr ""
 
-#: Controllers/ProductController.php:567
+#: Controllers/ProductController.php:568
 msgid "Stock Audit: unit cost (used only when WooCommerce Cost of Goods is off). Empty string clears it."
 msgstr ""
 
-#: Controllers/ProductController.php:603
+#: Controllers/ProductController.php:604
 msgid "Stock history"
 msgstr ""
 
-#: Controllers/ProductController.php:703
+#: Controllers/ProductController.php:704
 #: Controllers/Rest/AdjustmentsController.php:426
 #: Controllers/Rest/CountsController.php:929
 #: view/adminhtml/templates/admin/ledger/table.php:90
@@ -222,24 +222,24 @@ msgstr ""
 msgid "System"
 msgstr "Système"
 
-#: Controllers/ProductController.php:729
-#: Controllers/ProductController.php:754
-#: Services/Ledger/Labels.php:95
+#: Controllers/ProductController.php:730
+#: Controllers/ProductController.php:755
+#: Services/Ledger/Labels.php:144
 msgid "Cost"
 msgstr ""
 
-#: Controllers/ProductController.php:732
+#: Controllers/ProductController.php:733
 msgid "Unit cost used by Stock Audit for stock value. Kept with each stock change so past reports do not change."
 msgstr ""
 
-#: Controllers/ProductController.php:756
+#: Controllers/ProductController.php:757
 msgid "Same as parent"
 msgstr ""
 
 #: Controllers/Rest/AdjustmentsController.php:129
 #: Core/BaseRestController.php:73
 #: Services/Counts/CountSheetPdf.php:82
-#: Services/Export/ExportBuilder.php:731
+#: Services/Export/ExportBuilder.php:752
 #: Services/Labels/LabelSheet.php:344
 #: Services/Reports/StockReportExport.php:141
 #: Services/Reports/VarianceExport.php:103
@@ -440,128 +440,128 @@ msgstr ""
 msgid "Store time, 24-hour format (HH:MM). Changes outside business hours are flagged."
 msgstr ""
 
-#: Etc/Configs.php:144
+#: Etc/Configs.php:145
 msgid "Business hours to"
 msgstr ""
 
-#: Etc/Configs.php:149
+#: Etc/Configs.php:151
 msgid "Repeated adjustments: count"
 msgstr ""
 
-#: Etc/Configs.php:150
+#: Etc/Configs.php:152
 msgid "Flag when one user adjusts the same product this many times within the window."
 msgstr ""
 
-#: Etc/Configs.php:156
+#: Etc/Configs.php:158
 msgid "Repeated adjustments: window (hours)"
 msgstr ""
 
-#: Etc/Configs.php:162
+#: Etc/Configs.php:164
 msgid "Send alerts"
 msgstr ""
 
-#: Etc/Configs.php:165
+#: Etc/Configs.php:167
 msgid "At once"
 msgstr ""
 
-#: Etc/Configs.php:166
+#: Etc/Configs.php:168
 msgid "Daily digest"
 msgstr ""
 
-#: Etc/Configs.php:167
+#: Etc/Configs.php:169
 msgid "Weekly digest"
 msgstr ""
 
-#: Etc/Configs.php:172
+#: Etc/Configs.php:174
 msgid "Alert email recipients"
 msgstr ""
 
-#: Etc/Configs.php:173
+#: Etc/Configs.php:175
 msgid "One address per line. Empty sends to the site admin email."
 msgstr ""
 
-#: Etc/Configs.php:178
+#: Etc/Configs.php:181
 msgid "Slack webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:179
+#: Etc/Configs.php:182
 msgid "Optional. Alerts are posted only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:184
+#: Etc/Configs.php:187
 msgid "Webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:185
+#: Etc/Configs.php:188
 msgid "Optional. Alerts are sent as JSON only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:193
+#: Etc/Configs.php:196
 #: Services/Status/StatusReport.php:93
 #: view/adminhtml/templates/admin/tools/page.php:55
 msgid "Direct database check"
 msgstr "Contrôle direct de la base de données"
 
-#: Etc/Configs.php:194
+#: Etc/Configs.php:197
 msgid "How often to compare live stock with the ledger to find changes made directly in the database."
 msgstr ""
 
-#: Etc/Configs.php:197
+#: Etc/Configs.php:200
 msgid "Off"
 msgstr ""
 
-#: Etc/Configs.php:198
+#: Etc/Configs.php:201
 msgid "Hourly"
 msgstr ""
 
-#: Etc/Configs.php:199
+#: Etc/Configs.php:202
 msgid "Twice a day"
 msgstr ""
 
-#: Etc/Configs.php:200
+#: Etc/Configs.php:203
 msgid "Daily"
 msgstr ""
 
-#: Etc/Configs.php:208
+#: Etc/Configs.php:211
 #: view/adminhtml/templates/admin/tools/page.php:30
 msgid "Rebuild past history"
 msgstr "Reconstruire l'historique"
 
-#: Etc/Configs.php:209
+#: Etc/Configs.php:212
 msgid "On activation, rebuild past sales and refunds from WooCommerce order notes in the background."
 msgstr ""
 
-#: Etc/Configs.php:214
+#: Etc/Configs.php:217
 msgid "Months to rebuild"
 msgstr ""
 
-#: Etc/Configs.php:224
+#: Etc/Configs.php:227
 msgid "Keep history"
 msgstr ""
 
 #. translators: %d: months
-#: Etc/Configs.php:227
+#: Etc/Configs.php:230
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
 msgstr ""
 
-#: Etc/Configs.php:228
+#: Etc/Configs.php:231
 msgid "For a set period"
 msgstr ""
 
-#: Etc/Configs.php:233
+#: Etc/Configs.php:236
 msgid "Keep detailed lines for (months)"
 msgstr ""
 
-#: Etc/Configs.php:234
+#: Etc/Configs.php:237
 msgid "Older lines are summarised into monthly totals so reports still work."
 msgstr ""
 
-#: Etc/Configs.php:243
+#: Etc/Configs.php:246
 msgid "Remove all data on uninstall"
 msgstr ""
 
-#: Etc/Configs.php:244
+#: Etc/Configs.php:247
 msgid "When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history."
 msgstr ""
 
@@ -832,12 +832,12 @@ msgid "Today"
 msgstr "Aujourd'hui"
 
 #: Services/Cost/PriceChart.php:176
-#: Services/Ledger/Labels.php:91
+#: Services/Ledger/Labels.php:140
 msgid "Regular price"
 msgstr ""
 
 #: Services/Cost/PriceChart.php:176
-#: Services/Ledger/Labels.php:92
+#: Services/Ledger/Labels.php:141
 msgid "Sale price"
 msgstr ""
 
@@ -996,18 +996,18 @@ msgid "Group A should be counted at least as often as B, and B at least as often
 msgstr ""
 
 #. translators: %s: group letter A, B or C
-#: Services/Counts/CyclePlanner.php:374
+#: Services/Counts/CyclePlanner.php:377
 #, php-format
 msgid "Group %s"
 msgstr ""
 
 #. translators: 1: date, 2: groups and products, e.g. "A: 10, B: 5"
-#: Services/Counts/CyclePlanner.php:381
+#: Services/Counts/CyclePlanner.php:384
 #, php-format
 msgid "Cycle count %1$s (%2$s)"
 msgstr ""
 
-#: Services/Counts/CyclePlanner.php:386
+#: Services/Counts/CyclePlanner.php:389
 msgid "Created by the ABC cycle count plan."
 msgstr ""
 
@@ -1068,7 +1068,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:339
 #: Services/Reports/StockReportExport.php:398
 #: Services/Reports/VarianceExport.php:155
-#: view/adminhtml/templates/admin/ledger/page.php:69
+#: view/adminhtml/templates/admin/ledger/page.php:79
 #: view/adminhtml/templates/pdf/count-sheet.php:94
 msgid "SKU"
 msgstr "UGS"
@@ -1116,7 +1116,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/form.php:37
 #: view/adminhtml/templates/admin/counts/lines.php:34
 #: view/adminhtml/templates/admin/counts/lines.php:113
-#: view/adminhtml/templates/admin/ledger/page.php:247
+#: view/adminhtml/templates/admin/ledger/page.php:257
 #: view/adminhtml/templates/admin/reports/shrinkage.php:34
 #: view/adminhtml/templates/admin/reports/variance-lines.php:26
 #: view/adminhtml/templates/admin/reports/variance.php:82
@@ -1130,7 +1130,7 @@ msgstr "Motif"
 #: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/admin/adjustments/form.php:66
 #: view/adminhtml/templates/admin/adjustments/transfer.php:52
-#: view/adminhtml/templates/admin/ledger/page.php:258
+#: view/adminhtml/templates/admin/ledger/page.php:268
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
 msgid "Note"
@@ -1230,11 +1230,11 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: Services/Export/ExportBuilder.php:718
+#: Services/Export/ExportBuilder.php:739
 msgid "All dates"
 msgstr ""
 
-#: Services/Export/ExportBuilder.php:735
+#: Services/Export/ExportBuilder.php:756
 msgid "This export is not ready or has expired."
 msgstr ""
 
@@ -1342,12 +1342,12 @@ msgstr ""
 msgid "Print stock labels"
 msgstr ""
 
-#: Services/Ledger/Correction.php:54
+#: Services/Ledger/Correction.php:57
 msgid "This product does not manage stock."
 msgstr ""
 
-#: Services/Ledger/Correction.php:64
-#: Services/Ledger/Correction.php:85
+#: Services/Ledger/Correction.php:67
+#: Services/Ledger/Correction.php:88
 msgid "The correction was not recorded."
 msgstr ""
 
@@ -1537,6 +1537,7 @@ msgstr "Commande annulée"
 
 #: Controllers/Admin/AdminUi.php:247
 #: Services/Ledger/Labels.php:36
+#: Services/Ledger/Labels.php:87
 msgid "Refund"
 msgstr "Remboursement"
 
@@ -1567,6 +1568,7 @@ msgstr "WP-CLI"
 
 #: Controllers/Admin/AdminUi.php:253
 #: Services/Ledger/Labels.php:42
+#: Services/Ledger/Labels.php:85
 msgid "Scheduled task"
 msgstr "Tâche planifiée"
 
@@ -1592,6 +1594,7 @@ msgstr "Changement de réglage"
 
 #: Controllers/Admin/AdminUi.php:258
 #: Services/Ledger/Labels.php:47
+#: Services/Ledger/Labels.php:88
 msgid "Correction"
 msgstr "Correction"
 
@@ -1608,6 +1611,7 @@ msgstr "Ajustement annulé"
 #: Controllers/Admin/AdjustmentsPage.php:49
 #: Controllers/Admin/AdminUi.php:261
 #: Services/Ledger/Labels.php:52
+#: Services/Ledger/Labels.php:73
 #: Services/Reports/PeriodReport.php:192
 #: view/adminhtml/templates/admin/adjustments/list.php:81
 msgid "Goods received"
@@ -1629,39 +1633,39 @@ msgid "Rebuilt opening balance"
 msgstr "Solde d'ouverture reconstruit"
 
 #: Controllers/Admin/AdminUi.php:278
-#: Services/Ledger/Labels.php:69
+#: Services/Ledger/Labels.php:118
 #: view/adminhtml/templates/admin/counts/form.php:101
 #: view/adminhtml/templates/admin/counts/form.php:104
 msgid "Stock status"
 msgstr "État du stock"
 
 #: Controllers/Admin/AdminUi.php:279
-#: Services/Ledger/Labels.php:70
+#: Services/Ledger/Labels.php:119
 msgid "Manage stock"
 msgstr "Gérer le stock"
 
 #: Controllers/Admin/AdminUi.php:280
-#: Services/Ledger/Labels.php:71
+#: Services/Ledger/Labels.php:120
 msgid "Backorders"
 msgstr "Commandes en réapprovisionnement"
 
 #. translators: 1: setting name, 2: old value, 3: new value
 #: Controllers/Admin/AdminUi.php:287
-#: Services/Ledger/Labels.php:76
+#: Services/Ledger/Labels.php:125
 #, js-format,php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr "%1$s : %2$s → %3$s"
 
-#: Services/Ledger/Labels.php:93
+#: Services/Ledger/Labels.php:142
 msgid "Sale starts"
 msgstr ""
 
-#: Services/Ledger/Labels.php:94
+#: Services/Ledger/Labels.php:143
 msgid "Sale ends"
 msgstr ""
 
 #. translators: %d: product id
-#: Services/Ledger/LedgerQuery.php:560
+#: Services/Ledger/LedgerQuery.php:587
 #: Services/Reports/ProductInfo.php:82
 #: Services/Reports/VarianceReport.php:488
 #, php-format
@@ -1851,19 +1855,19 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: Services/Reports/ShrinkageReport.php:563
+#: Services/Reports/ShrinkageReport.php:568
 #: Services/Reports/VarianceReport.php:523
-#: view/adminhtml/templates/admin/ledger/page.php:249
+#: view/adminhtml/templates/admin/ledger/page.php:259
 msgid "No reason"
 msgstr "Sans motif"
 
-#: Services/Reports/ShrinkageReport.php:570
+#: Services/Reports/ShrinkageReport.php:575
 #: view/adminhtml/templates/admin/ledger/page.php:23
 msgid "No user (system)"
 msgstr "Aucun utilisateur (système)"
 
 #. translators: %d: user id
-#: Services/Reports/ShrinkageReport.php:574
+#: Services/Reports/ShrinkageReport.php:579
 #: Services/Reports/VarianceReport.php:542
 #, php-format
 msgid "Deleted user #%d"
@@ -2041,7 +2045,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/list.php:59
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
-#: view/adminhtml/templates/admin/ledger/page.php:61
+#: view/adminhtml/templates/admin/ledger/page.php:71
 #: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
 msgid "Products"
@@ -2138,7 +2142,7 @@ msgstr ""
 
 #: Services/Reports/StockReportExport.php:399
 #: Services/Reports/VarianceExport.php:156
-#: view/adminhtml/templates/admin/ledger/page.php:31
+#: view/adminhtml/templates/admin/ledger/page.php:41
 msgid "Categories"
 msgstr "Catégories"
 
@@ -2293,6 +2297,7 @@ msgstr "Sans emplacement"
 msgid "Location #%d"
 msgstr ""
 
+#: Services/Ledger/Labels.php:93
 #: Services/Reports/VarianceReport.php:538
 msgid "Unknown"
 msgstr ""
@@ -2542,7 +2547,9 @@ msgstr ""
 msgid "Section: %s"
 msgstr "Section : %s"
 
+#. translators: %d: ledger lines
 #. translators: %d: number of lines
+#: Controllers/Admin/ToolsPage.php:125
 #: view/adminhtml/templates/pdf/count-sheet.php:70
 #, php-format
 msgid "%d line"
@@ -2667,49 +2674,49 @@ msgstr ""
 msgid "Name or SKU"
 msgstr "Nom ou UGS"
 
-#: view/adminhtml/templates/admin/ledger/page.php:32
+#: view/adminhtml/templates/admin/ledger/page.php:42
 msgid "Types"
 msgstr "Types"
 
-#: view/adminhtml/templates/admin/ledger/page.php:33
+#: view/adminhtml/templates/admin/ledger/page.php:43
 msgid "Sources"
 msgstr "Sources"
 
-#: view/adminhtml/templates/admin/ledger/page.php:34
+#: view/adminhtml/templates/admin/ledger/page.php:44
 msgid "Reasons"
 msgstr "Motifs"
 
-#: view/adminhtml/templates/admin/ledger/page.php:35
+#: view/adminhtml/templates/admin/ledger/page.php:45
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: view/adminhtml/templates/admin/ledger/page.php:36
+#: view/adminhtml/templates/admin/ledger/page.php:46
 msgid "Locations"
 msgstr "Emplacements"
 
-#: view/adminhtml/templates/admin/ledger/page.php:88
+#: view/adminhtml/templates/admin/ledger/page.php:98
 msgid "Order number"
 msgstr "Numéro de commande"
 
-#: view/adminhtml/templates/admin/ledger/page.php:92
+#: view/adminhtml/templates/admin/ledger/page.php:102
 msgid "Event"
 msgstr "Événement"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:32
-#: view/adminhtml/templates/admin/ledger/page.php:96
+#: view/adminhtml/templates/admin/ledger/page.php:106
 #: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr "Du"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:33
-#: view/adminhtml/templates/admin/ledger/page.php:100
+#: view/adminhtml/templates/admin/ledger/page.php:110
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
 #: view/adminhtml/templates/admin/tools/page.php:68
 msgid "To"
 msgstr "Au"
 
-#: view/adminhtml/templates/admin/ledger/page.php:104
+#: view/adminhtml/templates/admin/ledger/page.php:114
 #: view/adminhtml/templates/admin/reports/form-end.php:17
 msgid "Apply filters"
 msgstr "Appliquer les filtres"
@@ -2718,39 +2725,39 @@ msgstr "Appliquer les filtres"
 msgid "Clear"
 msgstr "Effacer"
 
-#: view/adminhtml/templates/admin/ledger/page.php:129
+#: view/adminhtml/templates/admin/ledger/page.php:139
 msgid "Saved views"
 msgstr "Vues enregistrées"
 
-#: view/adminhtml/templates/admin/ledger/page.php:131
+#: view/adminhtml/templates/admin/ledger/page.php:141
 msgid "Saved views…"
 msgstr "Vues enregistrées…"
 
-#: view/adminhtml/templates/admin/ledger/page.php:136
+#: view/adminhtml/templates/admin/ledger/page.php:146
 msgid "Save view"
 msgstr "Enregistrer la vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:138
+#: view/adminhtml/templates/admin/ledger/page.php:148
 msgid "Delete view"
 msgstr "Supprimer la vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:140
+#: view/adminhtml/templates/admin/ledger/page.php:150
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: view/adminhtml/templates/admin/ledger/page.php:220
+#: view/adminhtml/templates/admin/ledger/page.php:230
 msgid "Save this view"
 msgstr "Enregistrer cette vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:223
+#: view/adminhtml/templates/admin/ledger/page.php:233
 msgid "Name"
 msgstr "Nom"
 
-#: view/adminhtml/templates/admin/ledger/page.php:225
+#: view/adminhtml/templates/admin/ledger/page.php:235
 msgid "A view with the same name is replaced."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:230
+#: view/adminhtml/templates/admin/ledger/page.php:240
 #: view/adminhtml/templates/count/counting.php:189
 msgid "Save"
 msgstr "Enregistrer"
@@ -2808,22 +2815,22 @@ msgstr "Corriger la ligne n° %d"
 msgid "%1$s, change %2$s. The original line stays as it is; the correction is added as a new line that points to it."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:242
+#: view/adminhtml/templates/admin/ledger/page.php:252
 msgid "Quantity to add or remove"
 msgstr "Quantité à ajouter ou retirer"
 
-#: view/adminhtml/templates/admin/ledger/page.php:244
+#: view/adminhtml/templates/admin/ledger/page.php:254
 msgid "For example -2 removes two from stock now. Leave empty to correct only the reason or note."
 msgstr ""
 
 #: view/adminhtml/templates/admin/anomalies/page.php:199
-#: view/adminhtml/templates/admin/ledger/page.php:229
-#: view/adminhtml/templates/admin/ledger/page.php:262
+#: view/adminhtml/templates/admin/ledger/page.php:239
+#: view/adminhtml/templates/admin/ledger/page.php:272
 #: view/adminhtml/templates/count/counting.php:190
 msgid "Cancel"
 msgstr "Annuler"
 
-#: view/adminhtml/templates/admin/ledger/page.php:263
+#: view/adminhtml/templates/admin/ledger/page.php:273
 msgid "Add correction"
 msgstr "Ajouter une correction"
 
@@ -3695,7 +3702,7 @@ msgstr "Plan enregistré."
 msgid "Save plan"
 msgstr "Enregistrer le plan"
 
-#. translators: %d: products due
+#. translators: %id%: count number, kept as it is
 #: view/adminhtml/templates/admin/counts/plan.php:118
 #, js-format,php-format
 msgid "Create a count now (%d due)"
@@ -3986,6 +3993,7 @@ msgid "Margin in stock: %s"
 msgstr "Marge en stock : %s"
 
 #. translators: %d: products
+#: Controllers/Admin/ToolsPage.php:127
 #: view/adminhtml/templates/admin/reports/valuation.php:91
 #, js-format,php-format
 msgid "%d product"
@@ -4215,30 +4223,24 @@ msgid "Waiting to start in the background."
 msgstr ""
 
 #. translators: 1: orders read, 2: orders in all
-#: Controllers/Admin/ToolsPage.php:108
+#: Controllers/Admin/ToolsPage.php:115
 #, js-format,php-format
 msgid "Reading orders: %1$d of %2$d."
 msgstr "Lecture des commandes : %1$d sur %2$d."
 
-#: Controllers/Admin/ToolsPage.php:110
+#: Controllers/Admin/ToolsPage.php:117
 msgid "Working out the stock balances…"
 msgstr "Calcul des soldes de stock…"
 
-#. translators: 1: orders, 2: ledger lines, 3: products, 4: date
-#: Controllers/Admin/ToolsPage.php:114
-#, js-format,php-format
-msgid "Done: %1$d orders read, %2$d lines rebuilt for %3$d products (%4$s)."
-msgstr ""
-
-#: Controllers/Admin/ToolsPage.php:121
+#: Controllers/Admin/ToolsPage.php:131
 msgid "Turned off in the settings when the plugin was activated."
 msgstr ""
 
-#: Controllers/Admin/ToolsPage.php:123
+#: Controllers/Admin/ToolsPage.php:133
 msgid "Not run yet."
 msgstr "Pas encore exécuté."
 
-#: view/adminhtml/templates/admin/ledger/page.php:46
+#: view/adminhtml/templates/admin/ledger/page.php:56
 msgid "Every stock change, newest first. Lines cannot be edited or deleted; use Correct to add a linked correction."
 msgstr ""
 
@@ -4246,7 +4248,7 @@ msgstr ""
 msgid "Shrinkage lines only"
 msgstr "Seulement les lignes de démarque"
 
-#: view/adminhtml/templates/admin/ledger/page.php:122
+#: view/adminhtml/templates/admin/ledger/page.php:132
 msgid "Remove this filter"
 msgstr "Retirer ce filtre"
 
@@ -4255,7 +4257,7 @@ msgid "Link copied."
 msgstr "Lien copié."
 
 #. translators: 1: number of lines, 2: net quantity change
-#: view/adminhtml/templates/admin/ledger/page.php:149
+#: view/adminhtml/templates/admin/ledger/page.php:159
 #, js-format,php-format
 msgid "%1$s line, net change %2$s"
 msgid_plural "%1$s lines, net change %2$s"
@@ -4263,21 +4265,21 @@ msgstr[0] "%1$s ligne, variation nette %2$s"
 msgstr[1] "%1$s lignes, variation nette %2$s"
 
 #. translators: 1: value at cost, 2: value at retail
-#: view/adminhtml/templates/admin/ledger/page.php:158
+#: view/adminhtml/templates/admin/ledger/page.php:168
 #, js-format,php-format
 msgid "%1$s at cost, %2$s at retail"
 msgstr "%1$s au coût, %2$s au prix de vente"
 
-#: view/adminhtml/templates/admin/ledger/page.php:190
+#: view/adminhtml/templates/admin/ledger/page.php:200
 msgid "No stock changes match these filters."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:192
+#: view/adminhtml/templates/admin/ledger/page.php:202
 msgid "No stock changes recorded yet. They appear here as soon as stock changes."
 msgstr ""
 
 #. translators: %d: ledger line id
-#: view/adminhtml/templates/admin/ledger/page.php:237
+#: view/adminhtml/templates/admin/ledger/page.php:247
 #, js-format,php-format
 msgid "Correction added as line #%d."
 msgstr "Correction ajoutée en ligne n° %d."
@@ -4299,6 +4301,7 @@ msgid "New adjustment"
 msgstr "Nouvel ajustement"
 
 #: Controllers/Admin/AdjustmentsPage.php:50
+#: Services/Ledger/Labels.php:89
 msgid "Transfer"
 msgstr "Transfert"
 
@@ -4465,12 +4468,6 @@ msgstr "Reconstruire l'historique"
 
 #: view/adminhtml/templates/admin/tools/page.php:56
 msgid "Compares every product's stock with the ledger to find changes made outside WordPress, such as a direct SQL update. It also runs in the background on the interval in the settings."
-msgstr ""
-
-#. translators: %d: changes found
-#: view/adminhtml/web/build/admin-app.js:9
-#, js-format
-msgid "Database check done: %d changes made outside WordPress found. See Stock Anomalies."
 msgstr ""
 
 #: view/adminhtml/templates/admin/tools/page.php:57
@@ -4678,27 +4675,27 @@ msgstr ""
 msgid "The cycle count plan could not be loaded."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:52
+#: view/adminhtml/templates/admin/ledger/page.php:62
 msgid "Filter lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:106
+#: view/adminhtml/templates/admin/ledger/page.php:116
 msgid "Clear filters"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:173
+#: view/adminhtml/templates/admin/ledger/page.php:183
 msgid "These lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:178
+#: view/adminhtml/templates/admin/ledger/page.php:188
 msgid "Price and cost history (same products and dates)"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:211
+#: view/adminhtml/templates/admin/ledger/page.php:221
 msgid "« Newest lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:214
+#: view/adminhtml/templates/admin/ledger/page.php:224
 msgid "Older lines ›"
 msgstr ""
 
@@ -4799,3 +4796,158 @@ msgstr "Les ajustements dont la valeur au coût dépasse ce montant attendent un
 #: Services/History/HistoryRebuilder.php:590
 msgid "Recorded later from the order notes: the stock changed while the plugin was not running."
 msgstr "Enregistré plus tard d’après les notes de la commande : le stock a changé pendant que l’extension ne fonctionnait pas."
+
+#. translators: %d: orders to read
+#: Controllers/Admin/ToolsPage.php:110
+#, php-format
+msgid "Starting in the background: %d order to read."
+msgid_plural "Starting in the background: %d orders to read."
+msgstr[0] "Démarrage en arrière-plan : %d commande à lire."
+msgstr[1] "Démarrage en arrière-plan : %d commandes à lire."
+
+#. translators: 1: number of orders read, 2: number of lines rebuilt, 3: number of products, 4: date
+#: Controllers/Admin/ToolsPage.php:121
+#, php-format
+msgid "Done: %1$s read, %2$s rebuilt for %3$s (%4$s)."
+msgstr "Terminé : %1$s lues, %2$s reconstruites pour %3$s (%4$s)."
+
+#. translators: %d: orders
+#: Controllers/Admin/ToolsPage.php:123
+#, php-format
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] "%d commande"
+msgstr[1] "%d commandes"
+
+#. translators: %s: why the save was refused, e.g. "Choose a reason for this stock change."
+#: Controllers/ProductController.php:250
+#, php-format
+msgid "The product was not saved. %s"
+msgstr "Le produit n’a pas été enregistré. %s"
+
+#. translators: 1: field label, 2: the value that was kept
+#: Core/Woo/WooSettingsTab.php:198
+#, php-format
+msgid "%1$s: enter a time as HH:MM in 24-hour format, for example 09:00. The saved value %2$s was kept."
+msgstr "%1$s : saisissez une heure au format HH:MM sur 24 heures, par exemple 09:00. La valeur enregistrée %2$s a été conservée."
+
+#. translators: 1: field label, 2: comma-separated invalid addresses
+#: Core/Woo/WooSettingsTab.php:216
+#, php-format
+msgid "%1$s: these are not valid email addresses and were removed: %2$s"
+msgstr "%1$s : ces adresses e-mail ne sont pas valides et ont été retirées : %2$s"
+
+#. translators: 1: field label, 2: the value that was kept
+#: Core/Woo/WooSettingsTab.php:226
+#, php-format
+msgid "%1$s: enter a number. The saved value %2$s was kept."
+msgstr "%1$s : saisissez un nombre. La valeur enregistrée %2$s a été conservée."
+
+#. translators: 1: field label, 2: lowest value allowed
+#: Core/Woo/WooSettingsTab.php:233
+#, php-format
+msgid "%1$s: the lowest value allowed is %2$s, so %2$s was saved."
+msgstr "%1$s : la valeur minimale autorisée est %2$s, donc %2$s a été enregistré."
+
+#. translators: 1: field label, 2: highest value allowed
+#: Core/Woo/WooSettingsTab.php:238
+#, php-format
+msgid "%1$s: the highest value allowed is %2$s, so %2$s was saved."
+msgstr "%1$s : la valeur maximale autorisée est %2$s, donc %2$s a été enregistré."
+
+#: Services/Ledger/Correction.php:44
+msgid "A correction needs a quantity change, a reason or a note."
+msgstr "Une correction demande une variation de quantité, un motif ou une note."
+
+#: Services/Ledger/Labels.php:72
+msgid "Adjustment screen"
+msgstr "Écran d’ajustement"
+
+#: Services/Ledger/Labels.php:74
+msgid "Product screen"
+msgstr "Écran produit"
+
+#: Services/Ledger/Labels.php:75
+msgid "Variation screen"
+msgstr "Écran de variation"
+
+#: Services/Ledger/Labels.php:76
+msgid "Quick edit"
+msgstr "Modification rapide"
+
+#: Services/Ledger/Labels.php:77
+msgid "Bulk edit"
+msgstr "Modification groupée"
+
+#: Services/Ledger/Labels.php:78
+msgid "Order screen"
+msgstr "Écran de commande"
+
+#: Services/Ledger/Labels.php:79
+#: Services/Ledger/Labels.php:80
+msgid "WordPress admin"
+msgstr "Administration WordPress"
+
+#: Services/Ledger/Labels.php:81
+msgid "Checkout"
+msgstr "Validation de commande"
+
+#: Services/Ledger/Labels.php:82
+msgid "Checkout (blocks)"
+msgstr "Validation de commande (blocs)"
+
+#: Services/Ledger/Labels.php:83
+#: Services/Ledger/Labels.php:84
+msgid "REST API"
+msgstr "API REST"
+
+#: Services/Ledger/Labels.php:86
+msgid "Order cancelled"
+msgstr "Commande annulée"
+
+#: Services/Ledger/Labels.php:90
+msgid "Rebuilt from order notes"
+msgstr "Reconstruit depuis les notes de commande"
+
+#: Services/Ledger/Labels.php:91
+msgid "Order notes (recorded later)"
+msgstr "Notes de commande (enregistré plus tard)"
+
+#: Services/Ledger/Labels.php:92
+msgid "Monthly summary"
+msgstr "Résumé mensuel"
+
+#. translators: %s: must-use plugin file name
+#: Services/Ledger/Labels.php:100
+#, php-format
+msgid "Must-use plugin: %s"
+msgstr "Extension indispensable : %s"
+
+#. translators: %s: theme folder
+#: Services/Ledger/Labels.php:104
+#, php-format
+msgid "Theme: %s"
+msgstr "Thème : %s"
+
+#. translators: %id%: count number, kept as it is
+#: view/adminhtml/templates/admin/counts/plan.php:118
+msgid "Count #%id% was created with the products that are due."
+msgstr "L’inventaire n°%id% a été créé avec les produits à compter."
+
+#: view/adminhtml/templates/admin/ledger/page.php:25
+msgid "Staff member: no user (system)"
+msgstr "Membre du personnel : aucun utilisateur (système)"
+
+#. translators: %s: staff member names
+#: view/adminhtml/templates/admin/ledger/page.php:34
+#, php-format
+msgid "Staff member: %s (an undo counts for the person whose change it reverses)"
+msgstr "Membre du personnel : %s (une annulation compte pour la personne dont elle annule la modification)"
+
+#. translators: %d: changes found
+#: view/adminhtml/web/build/admin-app.js:9
+#, js-format
+msgid "Database check done: %d change made outside WordPress found. See Stock Anomalies."
+msgid_plural "Database check done: %d changes made outside WordPress found. See Stock Anomalies."
+msgstr[0] "Vérification de la base terminée : %d modification faite hors de WordPress trouvée. Voir Anomalies de stock."
+msgstr[1] "Vérification de la base terminée : %d modifications faites hors de WordPress trouvées. Voir Anomalies de stock."

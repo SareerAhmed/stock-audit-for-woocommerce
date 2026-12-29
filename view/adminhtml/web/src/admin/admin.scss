@@ -334,12 +334,19 @@ $ext-sia-muted: #646970;
  * Stock ledger table.
  * ------------------------------------------------------------------- */
 .ext-sia-ledger {
+	// The widths include the cell padding, so the columns that have one leave
+	// room for "Reason and note", which takes the rest (it had none left).
+	td,
+	th {
+		box-sizing: border-box;
+	}
+
 	.ext-sia-col-date {
-		width: 11%;
+		width: 10%;
 	}
 
 	.ext-sia-col-product {
-		width: 16%;
+		width: 15%;
 	}
 
 	.ext-sia-col-change {
@@ -351,15 +358,15 @@ $ext-sia-muted: #646970;
 	}
 
 	.ext-sia-col-source {
-		width: 12%;
+		width: 11%;
 	}
 
 	.ext-sia-col-user {
-		width: 9%;
+		width: 8%;
 	}
 
 	.ext-sia-col-ref {
-		width: 9%;
+		width: 8%;
 	}
 
 	.ext-sia-col-cost {
@@ -382,9 +389,9 @@ $ext-sia-muted: #646970;
 		overflow-wrap: anywhere;
 	}
 
-	th.ext-sia-col-num,
-	th.ext-sia-col-action {
+	th {
 		overflow-wrap: normal;
+		hyphens: auto;
 	}
 
 	td.is-in {

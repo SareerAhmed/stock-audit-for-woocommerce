@@ -517,6 +517,77 @@ class StockCaptureTest extends TestCase {
 	}
 
 	/**
+	 * B15: a plugin that reduces an order's stock a second time while
+	 * WooCommerce reduces it is named on that line (the order is kept);
+	 * WooCommerce's own line stays a sale.
+	 *
+	 * @return void
+	 */
+	public function test_plugin_reducing_during_an_order_is_named() {
+		$a      = $this->product( 10 );
+		$folder = WP_PLUGIN_DIR . '/ext-sia-test-double-' . strtolower( wp_generate_password( 6, false, false ) );
+		$file   = $folder . '/caller.php';
+		wp_mkdir_p( $folder );
+		$this->paths[] = $folder;
+		$this->paths[] = $file;
+		$function      = 'ext_sia_test_double_' . wp_generate_password( 8, false, false );
+		file_put_contents( $file, "<?php\nfunction {$function}( \$item ) { \$p = \$item->get_product(); if ( \$p ) { wc_update_product_stock( \$p, 1, 'decrease' ); } }\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		require $file;
+		add_action( 'woocommerce_reduce_order_item_stock', $function );
+
+		try {
+			$order = $this->order( array( array( $a, 2 ) ) );
+			$order->update_status( 'processing' );
+		} finally {
+			remove_action( 'woocommerce_reduce_order_item_stock', $function );
+		}
+
+		$lines = $this->lines( $a->get_id() );
+		$this->assertCount( 2, $lines );
+		$by_type = array();
+		foreach ( $lines as $line ) {
+			$by_type[ $line->type ] = $line;
+		}
+		$this->assertEquals( -2, $by_type['sale']->qty_change );
+		$this->assertArrayHasKey( 'plugin', $by_type, 'The second reduction is not labelled a sale.' );
+		$this->assertSame( strtolower( basename( $folder ) ), $by_type['plugin']->source );
+		$this->assertEquals( -1, $by_type['plugin']->qty_change );
+		$this->assertEquals( $order->get_id(), $by_type['plugin']->order_id, 'The order is kept.' );
+		$this->assertEquals( 7, wc_get_product( $a->get_id() )->get_stock_quantity() );
+	}
+
+	/**
+	 * B15: a plugin that runs WooCommerce's stock reduction again for a paid
+	 * order is named as the source of the second sale lines; the first keep
+	 * the order's channel, and the double reduction check still finds them.
+	 *
+	 * @return void
+	 */
+	public function test_repeated_order_reduction_names_the_plugin() {
+		$a      = $this->product( 10 );
+		$folder = WP_PLUGIN_DIR . '/ext-sia-test-again-' . strtolower( wp_generate_password( 6, false, false ) );
+		$file   = $folder . '/caller.php';
+		wp_mkdir_p( $folder );
+		$this->paths[] = $folder;
+		$this->paths[] = $file;
+		$function      = 'ext_sia_test_again_' . wp_generate_password( 8, false, false );
+		file_put_contents( $file, "<?php\nfunction {$function}( \$order ) { foreach ( \$order->get_items() as \$item ) { \$item->delete_meta_data( '_reduced_stock' ); \$item->save(); } \$order->get_data_store()->set_stock_reduced( \$order->get_id(), false ); wc_reduce_stock_levels( \$order->get_id() ); }\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		require $file;
+
+		$order = $this->order( array( array( $a, 1 ) ) );
+		$order->update_status( 'processing' );
+		$function( wc_get_order( $order->get_id() ) );
+
+		$lines = $this->lines( $a->get_id() );
+		$this->assertCount( 2, $lines );
+		$sources = wp_list_pluck( $lines, 'source' );
+		$this->assertContains( strtolower( basename( $folder ) ), $sources, 'The second run names the plugin.' );
+		$this->assertSame( array( 'sale', 'sale' ), array_values( wp_list_pluck( $lines, 'type' ) ) );
+		$this->assertEquals( 8, wc_get_product( $a->get_id() )->get_stock_quantity() );
+		$this->ledgerMayNotAddUp( 'Deliberate double reduction.' );
+	}
+
+	/**
 	 * SPEC 7.1: other plugins are identified by plugin name. The ledger keeps the folder
 	 * (stable, used by the filter) and shows the plugin's name on the ledger page, in the
 	 * source filter and in the ledger export.

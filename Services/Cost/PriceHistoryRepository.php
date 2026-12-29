@@ -205,14 +205,15 @@ class PriceHistoryRepository {
 	 */
 	public static function toArray( $row ) {
 		return array(
-			'id'         => (int) $row->id,
-			'product_id' => (int) $row->product_id,
-			'field'      => (string) $row->field,
-			'old_value'  => null === $row->old_value ? null : (string) $row->old_value,
-			'new_value'  => null === $row->new_value ? null : (string) $row->new_value,
-			'user_id'    => (int) $row->user_id,
-			'source'     => (string) $row->source,
-			'created_at' => mysql_to_rfc3339( $row->created_at ),
+			'id'           => (int) $row->id,
+			'product_id'   => (int) $row->product_id,
+			'field'        => (string) $row->field,
+			'old_value'    => null === $row->old_value ? null : (string) $row->old_value,
+			'new_value'    => null === $row->new_value ? null : (string) $row->new_value,
+			'user_id'      => (int) $row->user_id,
+			'source'       => (string) $row->source,
+			'source_label' => \EXT_SIA\Services\Ledger\Labels::source( (string) $row->source ),
+			'created_at'   => mysql_to_rfc3339( $row->created_at ),
 		);
 	}
 }

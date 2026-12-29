@@ -390,6 +390,10 @@ class ReasonsTest extends TestCase {
 		$this->assertEquals( 10, wc_get_product( $product->get_id() )->get_stock_quantity(), 'Stock not saved.' );
 		$this->assertCount( 0, $this->lines( $product->get_id() ) );
 		$this->assertSame( 'ext_sia_reason_required', ProductController::checkProductForm( $product->get_id(), $_POST )->get_error_code() );
+		if ( class_exists( '\WC_Admin_Meta_Boxes' ) ) {
+			$this->assertStringStartsWith( 'The product was not saved.', (string) end( \WC_Admin_Meta_Boxes::$meta_box_errors ), 'B17: the message says nothing was saved.' );
+			\WC_Admin_Meta_Boxes::$meta_box_errors = array();
+		}
 	}
 
 	/**

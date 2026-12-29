@@ -75,14 +75,19 @@ class ShrinkageReport {
 				$out[ $key ] = array( absint( $input[ $key ] ) );
 			}
 		}
-		foreach ( array( 'location', 'user' ) as $key ) {
+		// A staff member's figures go by LedgerQuery::staffSql(): undo lines
+		// count for the person whose change they reverse.
+		foreach ( array(
+			'location' => 'location',
+			'user'     => 'staff',
+		) as $key => $filter ) {
 			if ( ! isset( $input[ $key ] ) || '' === (string) $input[ $key ] ) {
 				continue;
 			}
 			if ( 'none' === (string) $input[ $key ] ) {
-				$out[ 'no_' . $key ] = 1;
+				$out[ 'no_' . $filter ] = 1;
 			} elseif ( absint( $input[ $key ] ) ) {
-				$out[ $key ] = array( absint( $input[ $key ] ) );
+				$out[ $filter ] = array( absint( $input[ $key ] ) );
 			}
 		}
 		return $out;
@@ -215,7 +220,7 @@ class ShrinkageReport {
 	 * @return array<string, mixed>
 	 */
 	private static function salesFilters( array $base ) {
-		unset( $base['reason'], $base['user'], $base['no_user'], $base['shrinkage'] );
+		unset( $base['reason'], $base['user'], $base['no_user'], $base['staff'], $base['no_staff'], $base['shrinkage'] );
 		return array_merge( $base, array( 'type' => self::SALES_TYPES ) );
 	}
 
@@ -250,7 +255,7 @@ class ShrinkageReport {
 			case 'reason':
 				return LedgerQuery::reasonSql();
 			case 'user':
-				return 'user_id';
+				return LedgerQuery::staffSql();
 			case 'location':
 				return 'COALESCE( location_id, 0 )';
 		}
@@ -294,11 +299,11 @@ class ShrinkageReport {
 					$drill['category'] = array( $key );
 					break;
 				case 'user':
-					unset( $drill['user'], $drill['no_user'] );
+					unset( $drill['user'], $drill['no_user'], $drill['staff'], $drill['no_staff'] );
 					if ( $key ) {
-						$drill['user'] = array( $key );
+						$drill['staff'] = array( $key );
 					} else {
-						$drill['no_user'] = 1;
+						$drill['no_staff'] = 1;
 					}
 					break;
 				case 'location':

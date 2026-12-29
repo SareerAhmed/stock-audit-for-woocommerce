@@ -19,8 +19,10 @@ export default function anomalies() {
 			flash(
 				sprintf(
 					/* translators: %d: changes found */
-					__(
+					_n(
+						'Database check done: %d change made outside WordPress found. See Stock Anomalies.',
 						'Database check done: %d changes made outside WordPress found. See Stock Anomalies.',
+						found,
 						'stock-audit-for-woocommerce'
 					),
 					found

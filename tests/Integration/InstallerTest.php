@@ -350,6 +350,54 @@ class InstallerTest extends TestCase {
 	}
 
 	/**
+	 * B10: values that cannot be used are refused with a message: a bad time
+	 * keeps the saved one, bad email addresses are dropped, and a number moved
+	 * to its lowest or highest allowed value says so.
+	 */
+	public function test_settings_save_reports_bad_values() {
+		if ( ! class_exists( 'WC_Admin_Settings' ) ) {
+			include_once WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
+		}
+		$errors = new \ReflectionProperty( 'WC_Admin_Settings', 'errors' );
+		$errors->setAccessible( true );
+		$errors->setValue( null, array() );
+		wp_set_current_user( $this->adminId() );
+
+		$_POST = array(
+			'ext_sia_settings_section' => 'alerts',
+			'alerts'                   => array(
+				'business_hours_from'   => '25:99',
+				'business_hours_to'     => '7:30',
+				'alert_emails'          => "not-an-email\nok@example.com",
+				'repeated_adjust_count' => '-5',
+				'repeated_adjust_hours' => '24',
+			),
+		);
+		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
+
+		$alerts = WooSettings::getSettings()['alerts'];
+		$this->assertMatchesRegularExpression( '/^\d{2}:\d{2}$/', $alerts['business_hours_from']['value'], 'The saved time was kept.' );
+		$this->assertNotSame( '25:99', $alerts['business_hours_from']['value'] );
+		$this->assertSame( '07:30', $alerts['business_hours_to']['value'], 'H:MM is accepted as HH:MM.' );
+		$this->assertSame( 'ok@example.com', $alerts['alert_emails']['value'] );
+		$this->assertSame( 2, $alerts['repeated_adjust_count']['value'] );
+
+		$messages = implode( "\n", (array) $errors->getValue() );
+		$this->assertStringContainsString( 'Business hours from', $messages );
+		$this->assertStringContainsString( 'not-an-email', $messages );
+		$this->assertStringContainsString( 'the lowest value allowed is 2', $messages );
+		$this->assertStringNotContainsString( 'Business hours to', $messages );
+
+		// Empty hours are not saved either.
+		$errors->setValue( null, array() );
+		$_POST['alerts']['business_hours_to'] = '';
+		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
+		$this->assertSame( '07:30', WooSettings::getSettings()['alerts']['business_hours_to']['value'] );
+		$this->assertStringContainsString( 'Business hours to', implode( "\n", (array) $errors->getValue() ) );
+		$errors->setValue( null, array() );
+	}
+
+	/**
 	 * Users without ext_sia_manage_settings cannot save.
 	 */
 	public function test_settings_save_needs_capability() {

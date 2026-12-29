@@ -430,6 +430,59 @@ class LedgerUiTest extends TestCase {
 	}
 
 	/**
+	 * B11: a correction with no change, no reason and no note is refused;
+	 * a note alone is enough.
+	 *
+	 * @return void
+	 */
+	public function test_empty_correction_is_refused() {
+		$a = $this->product();
+		wc_update_product_stock( $a, 1, 'decrease' );
+		$original = $this->lastLine( $a->get_id() );
+
+		$request = new \WP_REST_Request( 'POST', '/ext-sia/v1/ledger/' . $original->id . '/corrections' );
+		$request->set_body_params( array() );
+		$response = rest_do_request( $request );
+		$this->assertSame( 400, $response->get_status() );
+		$this->assertSame( 'ext_sia_correction_empty', $response->get_data()['code'] );
+		$this->assertSame( (int) $original->id, (int) $this->lastLine( $a->get_id() )->id, 'Nothing written.' );
+
+		$request->set_body_params( array( 'note' => '   ' ) );
+		$this->assertSame( 400, rest_do_request( $request )->get_status(), 'Spaces are not a note.' );
+
+		$request->set_body_params( array( 'note' => 'Wrong box' ) );
+		$this->assertSame( 201, rest_do_request( $request )->get_status() );
+	}
+
+	/**
+	 * B12: the source keys this plugin stores are shown as words; free text
+	 * (a count's name, a CLI command) is shown as it is.
+	 *
+	 * @return void
+	 */
+	public function test_source_labels() {
+		$this->assertSame( 'Bulk edit', Labels::source( 'bulk_edit' ) );
+		$this->assertSame( 'Quick edit', Labels::source( 'quick_edit' ) );
+		$this->assertSame( 'Checkout (blocks)', Labels::source( 'store-api' ) );
+		$this->assertSame( 'WordPress admin', Labels::source( 'admin' ) );
+		$this->assertSame( 'Correction', Labels::source( 'correction' ) );
+		$this->assertSame( 'Must-use plugin: my-tool', Labels::source( 'mu:my-tool' ) );
+		$this->assertSame( 'Stock count #12', Labels::source( 'Stock count #12' ) );
+		$this->assertSame( 'wp eval-file', Labels::source( 'wp eval-file' ) );
+
+		$a = $this->product();
+		wc_update_product_stock( $a, 1, 'decrease' );
+		$line = LedgerQuery::present( array( $this->lastLine( $a->get_id() ) ) )[0];
+		$this->assertNotSame( '', $line['source_label'] );
+		$this->assertStringNotContainsString( '_', $line['source_label'], 'No raw key: ' . $line['source'] );
+
+		$options = LedgerQuery::filterOptions();
+		foreach ( $options['sources'] as $source ) {
+			$this->assertArrayHasKey( $source, $options['source_labels'] );
+		}
+	}
+
+	/**
 	 * Saved views: save, replace by name, list per user, delete; REST too.
 	 *
 	 * @return void

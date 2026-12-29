@@ -164,7 +164,10 @@ class ExportsTest extends TestCase {
 		$path = ExportBuilder::dir() . 'test-ph.csv';
 		$this->assertGreaterThanOrEqual( 1, ExportBuilder::buildFile( 'price_history', 'csv', array( 'product' => array( $id ) ), $path ) );
 		$this->assertStringContainsString( 'Regular price', file_get_contents( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		$rows = array_map( 'str_getcsv', file( $path, FILE_IGNORE_NEW_LINES ) );
 		wp_delete_file( $path );
+		$new = array_search( 'New value', $rows[0], true );
+		$this->assertSame( '12', $rows[1][ $new ], 'B12: prices are numbers a spreadsheet can add, not "$12.00".' );
 
 		// Columns can be changed.
 		add_filter(

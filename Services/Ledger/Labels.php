@@ -58,6 +58,55 @@ class Labels {
 	}
 
 	/**
+	 * Label of a stored source key, e.g. "bulk_edit" => "Bulk edit".
+	 *
+	 * Sources this plugin writes as keys get a label; free text (a count's name,
+	 * a WP-CLI command, an import file, an API key's description) is shown as it is.
+	 *
+	 * @param string $source Stored source.
+	 * @return string
+	 */
+	public static function source( $source ) {
+		$source = (string) $source;
+		$labels = array(
+			'adjustment_screen' => __( 'Adjustment screen', 'stock-audit-for-woocommerce' ),
+			'goods_received'    => __( 'Goods received', 'stock-audit-for-woocommerce' ),
+			'product_screen'    => __( 'Product screen', 'stock-audit-for-woocommerce' ),
+			'variation_screen'  => __( 'Variation screen', 'stock-audit-for-woocommerce' ),
+			'quick_edit'        => __( 'Quick edit', 'stock-audit-for-woocommerce' ),
+			'bulk_edit'         => __( 'Bulk edit', 'stock-audit-for-woocommerce' ),
+			'order_screen'      => __( 'Order screen', 'stock-audit-for-woocommerce' ),
+			'admin'             => __( 'WordPress admin', 'stock-audit-for-woocommerce' ),
+			'admin_ajax'        => __( 'WordPress admin', 'stock-audit-for-woocommerce' ),
+			'checkout'          => __( 'Checkout', 'stock-audit-for-woocommerce' ),
+			'store-api'         => __( 'Checkout (blocks)', 'stock-audit-for-woocommerce' ),
+			'rest-api'          => __( 'REST API', 'stock-audit-for-woocommerce' ),
+			'rest'              => __( 'REST API', 'stock-audit-for-woocommerce' ),
+			'wp-cron'           => __( 'Scheduled task', 'stock-audit-for-woocommerce' ),
+			'cancelled'         => __( 'Order cancelled', 'stock-audit-for-woocommerce' ),
+			'refund'            => __( 'Refund', 'stock-audit-for-woocommerce' ),
+			'correction'        => __( 'Correction', 'stock-audit-for-woocommerce' ),
+			'transfer'          => __( 'Transfer', 'stock-audit-for-woocommerce' ),
+			'rebuilt'           => __( 'Rebuilt from order notes', 'stock-audit-for-woocommerce' ),
+			'order_gap'         => __( 'Order notes (recorded later)', 'stock-audit-for-woocommerce' ),
+			'summary'           => __( 'Monthly summary', 'stock-audit-for-woocommerce' ),
+			'unknown'           => __( 'Unknown', 'stock-audit-for-woocommerce' ),
+		);
+		if ( isset( $labels[ $source ] ) ) {
+			return $labels[ $source ];
+		}
+		if ( 0 === strpos( $source, 'mu:' ) ) {
+			/* translators: %s: must-use plugin file name */
+			return sprintf( __( 'Must-use plugin: %s', 'stock-audit-for-woocommerce' ), substr( $source, 3 ) );
+		}
+		if ( 0 === strpos( $source, 'theme:' ) ) {
+			/* translators: %s: theme folder */
+			return sprintf( __( 'Theme: %s', 'stock-audit-for-woocommerce' ), substr( $source, 6 ) );
+		}
+		return $source;
+	}
+
+	/**
 	 * Text of a setting line, e.g. "Stock status: instock → outofstock".
 	 *
 	 * @param object|array<string, mixed> $line Line with setting, old_value, new_value.

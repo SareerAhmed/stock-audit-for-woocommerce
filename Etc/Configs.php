@@ -138,11 +138,13 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 					'label'       => __( 'Business hours from', 'stock-audit-for-woocommerce' ),
 					'description' => __( 'Store time, 24-hour format (HH:MM). Changes outside business hours are flagged.', 'stock-audit-for-woocommerce' ),
 					'type'        => 'text',
+					'validate'    => 'time',
 				),
 				'business_hours_to'      => array(
-					'value' => '18:00',
-					'label' => __( 'Business hours to', 'stock-audit-for-woocommerce' ),
-					'type'  => 'text',
+					'value'    => '18:00',
+					'label'    => __( 'Business hours to', 'stock-audit-for-woocommerce' ),
+					'type'     => 'text',
+					'validate' => 'time',
 				),
 				'repeated_adjust_count'  => array(
 					'value'       => 3,
@@ -172,6 +174,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 					'label'       => __( 'Alert email recipients', 'stock-audit-for-woocommerce' ),
 					'description' => __( 'One address per line. Empty sends to the site admin email.', 'stock-audit-for-woocommerce' ),
 					'type'        => 'textarea',
+					'validate'    => 'emails',
 				),
 				'slack_webhook_url'      => array(
 					'value'       => '',

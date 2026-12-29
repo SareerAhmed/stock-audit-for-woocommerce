@@ -86,11 +86,21 @@ class HistoryRebuildTest extends TestCase {
 	private $savedActions = array();
 
 	/**
+	 * The site's own rebuilt ledger lines before the test (a rebuild in a test
+	 * replaces them), put back afterwards.
+	 *
+	 * @var array<int, array<string, mixed>>
+	 */
+	private $savedRebuilt = array();
+
+	/**
 	 * Saves options; admin.
 	 */
 	protected function set_up() {
 		parent::set_up();
 		$this->savedProgress = get_option( HistoryRebuilder::OPTION, false );
+		global $wpdb;
+		$this->savedRebuilt  = (array) $wpdb->get_results( 'SELECT * FROM ' . Ledger::tableName() . ' WHERE is_rebuilt = 1', ARRAY_A ); // phpcs:ignore WordPress.DB -- Test-only query: the site's own rebuilt lines, put back in tear_down().
 		$this->savedSettings = get_option( Configs::EXT_SETTINGS_KEY, null );
 		// Each test starts with no rebuild: a site whose own rebuild is still running
 		// (just activated) has its waiting steps set aside and put back in tear_down().
@@ -125,7 +135,12 @@ class HistoryRebuildTest extends TestCase {
 		global $wpdb;
 		\EXT_SIA\Core\Scheduler::cancel( HistoryRebuilder::HOOK_BATCH );
 		\EXT_SIA\Core\Scheduler::cancel( HistoryRebuilder::HOOK_BALANCE );
+		// Rebuilt lines are replaced by a rebuild: drop the test's and put the
+		// site's own back (order_gap lines included), with their ids.
 		$wpdb->query( 'DELETE FROM ' . Ledger::tableName() . ' WHERE is_rebuilt = 1' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
+		foreach ( $this->savedRebuilt as $row ) {
+			$wpdb->insert( Ledger::tableName(), $row ); // phpcs:ignore WordPress.DB -- Test-only: restores the site's own lines.
+		}
 		foreach ( $this->orders as $order ) {
 			$order->delete( true );
 		}

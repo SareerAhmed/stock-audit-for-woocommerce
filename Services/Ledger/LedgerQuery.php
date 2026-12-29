@@ -62,6 +62,8 @@ class LedgerQuery {
 		'shrinkage'   => 'flag',
 		'no_user'     => 'flag',
 		'no_location' => 'flag',
+		'staff'       => 'ids',
+		'no_staff'    => 'flag',
 	);
 
 	/**
@@ -323,6 +325,13 @@ class LedgerQuery {
 		if ( isset( $f['no_location'] ) ) {
 			$sql[] = 'location_id IS NULL';
 		}
+		if ( isset( $f['staff'] ) ) {
+			$sql[]  = self::staffSql() . ' IN (' . self::placeholders( $f['staff'], '%d' ) . ')';
+			$params = array_merge( $params, $f['staff'] );
+		}
+		if ( isset( $f['no_staff'] ) ) {
+			$sql[] = self::staffSql() . ' = 0';
+		}
 
 		foreach ( array(
 			'source'   => array( 'source', '%s' ),
@@ -423,6 +432,20 @@ class LedgerQuery {
 	}
 
 	/**
+	 * The staff member a line counts for: its user, except on an undo line,
+	 * which counts for the user of the line it reverses. So a staff member's
+	 * shrinkage that was undone nets to 0 for them, and the person who undid
+	 * it gets no negative figure.
+	 *
+	 * @return string SQL expression (no user values).
+	 */
+	public static function staffSql() {
+		$table = Ledger::tableName();
+		$undo  = "'" . implode( "','", self::UNDO_TYPES ) . "'";
+		return "CASE WHEN {$table}.type IN ({$undo}) AND {$table}.corrects_id IS NOT NULL THEN COALESCE( ( SELECT o.user_id FROM {$table} o WHERE o.id = {$table}.corrects_id ), {$table}.user_id ) ELSE {$table}.user_id END";
+	}
+
+	/**
 	 * Shrinkage lines (SPEC 7.5): lines whose reason (as it stands) counts
 	 * as shrinkage and that took stock away, count corrections included,
 	 * plus the undo lines that gave such stock back. An undo that takes
@@ -512,13 +535,17 @@ class LedgerQuery {
 				)
 			),
 			'types'         => array_values( array_map( 'strval', $types ) ),
-			// Plugin folders => plugin names, shown in the source filter (SPEC 7.1).
+			// Source => label, shown in the source filter: plugin names (SPEC 7.1)
+			// and the labels of this plugin's source keys.
 			'source_labels' => array(),
 			'users'         => $users,
 			'locations'     => \EXT_SIA\Services\Adjustments\StockChanger::locations(),
 		);
+		foreach ( $options['sources'] as $source ) {
+			$options['source_labels'][ $source ] = Labels::source( $source );
+		}
 		foreach ( array_map( 'strval', $plugins ) as $plugin ) {
-			$options['source_labels'][ $plugin ] = PluginResolver::nameFor( $plugin );
+			$options['source_labels'][ $plugin ] = PluginResolver::sourceLabel( 'plugin', $plugin );
 		}
 		if ( $options['sources'] ) {
 			set_transient( 'ext_sia_ledger_filter_options', $options, HOUR_IN_SECONDS );

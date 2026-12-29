@@ -22,7 +22,17 @@ $ext_sia_chips   = array(
 	'shrinkage'   => __( 'Shrinkage lines only', 'stock-audit-for-woocommerce' ),
 	'no_user'     => __( 'No user (system)', 'stock-audit-for-woocommerce' ),
 	'no_location' => __( 'No location', 'stock-audit-for-woocommerce' ),
+	'no_staff'    => __( 'Staff member: no user (system)', 'stock-audit-for-woocommerce' ),
 );
+if ( $ext_sia_list( 'staff' ) ) {
+	$ext_sia_names = array();
+	foreach ( $ext_sia_list( 'staff' ) as $ext_sia_uid ) {
+		$ext_sia_staff   = get_userdata( (int) $ext_sia_uid );
+		$ext_sia_names[] = $ext_sia_staff ? $ext_sia_staff->display_name : '#' . (int) $ext_sia_uid;
+	}
+	/* translators: %s: staff member names */
+	$ext_sia_chips['staff'] = sprintf( __( 'Staff member: %s (an undo counts for the person whose change it reverses)', 'stock-audit-for-woocommerce' ), implode( ', ', $ext_sia_names ) );
+}
 if ( $ext_sia_list( 'line' ) ) {
 	/* translators: %d: number of ledger lines */
 	$ext_sia_chips['line'] = sprintf( _n( '%d selected line', '%d selected lines', count( $ext_sia_list( 'line' ) ), 'stock-audit-for-woocommerce' ), count( $ext_sia_list( 'line' ) ) );
@@ -51,7 +61,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 	<form method="get" class="ext-sia-filter-box">
 		<h2 class="ext-sia-filter-box__title"><?php esc_html_e( 'Filter lines', 'stock-audit-for-woocommerce' ); ?></h2>
 		<input type="hidden" name="page" value="<?php echo esc_attr( LedgerPage::SLUG ); ?>">
-		<?php foreach ( array( 'line', 'shrinkage', 'no_user', 'no_location' ) as $ext_sia_hidden ) : ?>
+		<?php foreach ( array( 'line', 'shrinkage', 'no_user', 'no_location', 'staff', 'no_staff' ) as $ext_sia_hidden ) : ?>
 			<?php if ( ! empty( $ext_sia_f[ $ext_sia_hidden ] ) ) : ?>
 				<input type="hidden" name="<?php echo esc_attr( $ext_sia_hidden ); ?>" value="<?php echo esc_attr( is_array( $ext_sia_f[ $ext_sia_hidden ] ) ? implode( ',', $ext_sia_f[ $ext_sia_hidden ] ) : '1' ); ?>">
 			<?php endif; ?>

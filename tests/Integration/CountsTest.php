@@ -1000,6 +1000,8 @@ class CountsTest extends TestCase {
 		$this->assertNotNull( $line, 'A products are counted first.' );
 		$this->assertSame( 'Group A', $line->section );
 		$this->assertNotContains( $star, CyclePlanner::due()['ids'], 'Not due again while in an open count.' );
+		$due = CyclePlanner::due();
+		$this->assertSame( count( $due['ids'] ), array_sum( wp_list_pluck( $due['summary'], 'due' ) ), 'B13: the table and the "Create a count now" button agree.' );
 
 		// Once applied, it is not due until its interval has passed.
 		wp_set_current_user( $this->adminId() );

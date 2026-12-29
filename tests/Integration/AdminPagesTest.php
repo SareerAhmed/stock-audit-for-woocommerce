@@ -58,6 +58,34 @@ class AdminPagesTest extends TestCase {
 	}
 
 	/**
+	 * B13: the history rebuild status uses singular and plural forms and
+	 * does not show "Reading orders: 0 of N" before the first batch.
+	 *
+	 * @return void
+	 */
+	public function test_rebuild_status_text() {
+		$done = \EXT_SIA\Controllers\Admin\ToolsPage::statusText(
+			array(
+				'status'   => 'done',
+				'done'     => 1,
+				'lines'    => 2,
+				'products' => 1,
+			)
+		);
+		$this->assertStringContainsString( '1 order read', $done );
+		$this->assertStringContainsString( '2 lines rebuilt for 1 product ', $done );
+		$start = \EXT_SIA\Controllers\Admin\ToolsPage::statusText(
+			array(
+				'status' => 'running',
+				'done'   => 0,
+				'total'  => 12,
+			)
+		);
+		$this->assertStringNotContainsString( '0 of 12', $start );
+		$this->assertStringContainsString( '12 orders to read', $start );
+	}
+
+	/**
 	 * Every registered page has a server-rendered page class.
 	 *
 	 * @return void

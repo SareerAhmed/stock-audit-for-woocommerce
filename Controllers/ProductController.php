@@ -246,7 +246,8 @@ class ProductController {
 		}
 		$result = self::checkProductForm( $post_id, $post );
 		if ( is_wp_error( $result ) ) {
-			self::addMetaBoxError( $result->get_error_message() );
+			/* translators: %s: why the save was refused, e.g. "Choose a reason for this stock change." */
+			self::addMetaBoxError( sprintf( __( 'The product was not saved. %s', 'stock-audit-for-woocommerce' ), $result->get_error_message() ) );
 			self::redirect( get_edit_post_link( $post_id, 'url' ) );
 		}
 	}
@@ -699,7 +700,7 @@ class ProductController {
 				'field'   => (string) $row->field,
 				'old'     => Labels::priceValue( $row->field, $row->old_value ),
 				'new'     => Labels::priceValue( $row->field, $row->new_value ),
-				'source'  => (string) $row->source,
+				'source'  => Labels::source( (string) $row->source ),
 				'user'    => $user ? $user->display_name : ( $row->user_id ? '#' . $row->user_id : __( 'System', 'stock-audit-for-woocommerce' ) ),
 			);
 		}

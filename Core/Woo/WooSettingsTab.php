@@ -151,6 +151,7 @@ class WooSettingsTab {
 			return;
 		}
 
+		$stored = WooSettings::getSettings();
 		$values = array();
 		foreach ( $definitions[ $section ] as $field_key => $field ) {
 			if ( ! is_array( $field ) || ! array_key_exists( 'value', $field ) ) {
@@ -160,11 +161,98 @@ class WooSettingsTab {
 			if ( null === $handler ) {
 				continue;
 			}
-			$raw                  = isset( $posted[ $field_key ] ) ? $posted[ $field_key ] : null;
-			$values[ $field_key ] = array( 'value' => $handler->sanitize( $raw, $field ) );
+			$raw      = isset( $posted[ $field_key ] ) ? $posted[ $field_key ] : null;
+			$previous = isset( $stored[ $section ][ $field_key ]['value'] ) ? $stored[ $section ][ $field_key ]['value'] : $field['value'];
+			$value    = $this->validate( $field, $raw, $handler->sanitize( $raw, $field ), $previous );
+
+			$values[ $field_key ] = array( 'value' => $value );
 		}
 
 		WooSettings::getInstance()->updateSection( $section, $values );
+	}
+
+	/**
+	 * Checks a sanitised value. A value that cannot be used keeps the saved one;
+	 * a value that was changed to fit is saved changed. Either way the reason is
+	 * shown above the form with the WooCommerce settings notices.
+	 *
+	 * Rules: 'validate' => 'time' (HH:MM, 24-hour), 'validate' => 'emails' (one
+	 * address per line), and min/max on number fields.
+	 *
+	 * @param array<string, mixed> $field     Field definition.
+	 * @param mixed                $raw       Raw posted value.
+	 * @param mixed                $sanitized Value from the field handler.
+	 * @param mixed                $previous  Saved value.
+	 * @return mixed Value to save.
+	 */
+	private function validate( array $field, $raw, $sanitized, $previous ) {
+		$label = isset( $field['label'] ) ? (string) $field['label'] : '';
+		$rule  = isset( $field['validate'] ) ? (string) $field['validate'] : '';
+
+		if ( 'time' === $rule ) {
+			if ( preg_match( '/^([01]?\d|2[0-3]):([0-5]\d)$/', trim( (string) $sanitized ), $parts ) ) {
+				return sprintf( '%02d:%s', (int) $parts[1], $parts[2] );
+			}
+			self::addError(
+				/* translators: 1: field label, 2: the value that was kept */
+				sprintf( __( '%1$s: enter a time as HH:MM in 24-hour format, for example 09:00. The saved value %2$s was kept.', 'stock-audit-for-woocommerce' ), $label, (string) $previous )
+			);
+			return $previous;
+		}
+
+		if ( 'emails' === $rule ) {
+			$good = array();
+			$bad  = array();
+			foreach ( preg_split( '/[\s,;]+/', (string) $sanitized, -1, PREG_SPLIT_NO_EMPTY ) as $address ) {
+				if ( is_email( $address ) ) {
+					$good[] = sanitize_email( $address );
+				} else {
+					$bad[] = $address;
+				}
+			}
+			if ( $bad ) {
+				self::addError(
+					/* translators: 1: field label, 2: comma-separated invalid addresses */
+					sprintf( __( '%1$s: these are not valid email addresses and were removed: %2$s', 'stock-audit-for-woocommerce' ), $label, implode( ', ', $bad ) )
+				);
+			}
+			return implode( "\n", array_unique( $good ) );
+		}
+
+		if ( 'number' === ( isset( $field['type'] ) ? $field['type'] : '' ) && null !== $raw && '' !== $raw ) {
+			if ( ! is_scalar( $raw ) || ! is_numeric( $raw ) ) {
+				self::addError(
+					/* translators: 1: field label, 2: the value that was kept */
+					sprintf( __( '%1$s: enter a number. The saved value %2$s was kept.', 'stock-audit-for-woocommerce' ), $label, (string) $previous )
+				);
+				return $previous;
+			}
+			if ( isset( $field['min'] ) && (float) $raw < (float) $field['min'] ) {
+				self::addError(
+					/* translators: 1: field label, 2: lowest value allowed */
+					sprintf( __( '%1$s: the lowest value allowed is %2$s, so %2$s was saved.', 'stock-audit-for-woocommerce' ), $label, (string) $field['min'] )
+				);
+			} elseif ( isset( $field['max'] ) && (float) $raw > (float) $field['max'] ) {
+				self::addError(
+					/* translators: 1: field label, 2: highest value allowed */
+					sprintf( __( '%1$s: the highest value allowed is %2$s, so %2$s was saved.', 'stock-audit-for-woocommerce' ), $label, (string) $field['max'] )
+				);
+			}
+		}
+
+		return $sanitized;
+	}
+
+	/**
+	 * Shows an error above the settings form.
+	 *
+	 * @param string $message Message.
+	 * @return void
+	 */
+	private static function addError( $message ) {
+		if ( class_exists( 'WC_Admin_Settings' ) ) {
+			\WC_Admin_Settings::add_error( $message );
+		}
 	}
 
 	/**
