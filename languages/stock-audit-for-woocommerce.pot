@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T13:02:44+01:00\n"
+"POT-Creation-Date: 2026-12-30T13:48:15+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stock-audit-for-woocommerce\n"
@@ -668,18 +668,24 @@ msgstr ""
 
 #: Controllers/BackendController.php:61
 #: Controllers/BackendController.php:62
-#: view/adminhtml/templates/admin/anomalies/page.php:27
-msgid "Stock Anomalies"
+#: view/adminhtml/templates/admin/locations/page.php:16
+msgid "Stock Locations"
 msgstr ""
 
 #: Controllers/BackendController.php:67
 #: Controllers/BackendController.php:68
+#: view/adminhtml/templates/admin/anomalies/page.php:27
+msgid "Stock Anomalies"
+msgstr ""
+
+#: Controllers/BackendController.php:73
+#: Controllers/BackendController.php:74
 #: view/adminhtml/templates/admin/tools/page.php:21
 msgid "Stock Audit Tools"
 msgstr ""
 
-#: Controllers/BackendController.php:125
-#: Controllers/BackendController.php:129
+#: Controllers/BackendController.php:131
+#: Controllers/BackendController.php:135
 #: Controllers/CountScreenController.php:251
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
@@ -746,6 +752,18 @@ msgstr ""
 msgid "Same as parent"
 msgstr ""
 
+#. translators: %s: location name
+#: Controllers/ProductLocationsController.php:175
+#, php-format
+msgid "Stock at %s cannot be below 0."
+msgstr ""
+
+#. translators: 1: location name, 2: why
+#: Controllers/ProductLocationsController.php:190
+#, php-format
+msgid "Stock at %1$s was not changed: %2$s"
+msgstr ""
+
 #: Controllers/Rest/AdjustmentsController.php:129
 #: Core/BaseRestController.php:73
 #: Services/Counts/CountSheetPdf.php:82
@@ -757,7 +775,7 @@ msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: Controllers/Rest/AdjustmentsController.php:275
-#: Services/Adjustments/AdjustmentService.php:880
+#: Services/Adjustments/AdjustmentService.php:889
 #: Services/Labels/LabelSheet.php:437
 msgid "Adjustment not found."
 msgstr ""
@@ -1106,34 +1124,44 @@ msgstr ""
 msgid "When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history."
 msgstr ""
 
-#: Plugin.php:122
+#: Plugin.php:124
 #: Services/Status/StatusReport.php:285
 msgid "Stock Audit"
 msgstr ""
 
-#: Plugin.php:195
+#: Plugin.php:197
 #: Services/Reasons/ReasonPolicy.php:100
 msgid "Choose a reason for this stock change."
 msgstr ""
 
-#: Plugin.php:196
+#: Plugin.php:198
 msgid "This reason needs a note."
 msgstr ""
 
-#: Plugin.php:197
+#: Plugin.php:199
 msgid "This reason needs a photo."
 msgstr ""
 
-#: Plugin.php:199
+#: Plugin.php:201
 msgid "Photo for this stock change"
 msgstr ""
 
-#: Plugin.php:200
+#: Plugin.php:202
 msgid "Use this photo"
 msgstr ""
 
+#: PostTypes/LocationPostType.php:60
+msgctxt "post type general name"
+msgid "Stock locations"
+msgstr ""
+
+#: PostTypes/LocationPostType.php:61
+msgctxt "post type singular name"
+msgid "Stock location"
+msgstr ""
+
 #: Services/Adjustments/AdjustmentService.php:100
-#: Services/Adjustments/AdjustmentService.php:298
+#: Services/Adjustments/AdjustmentService.php:307
 msgid "Add at least one product."
 msgstr ""
 
@@ -1155,73 +1183,83 @@ msgid "Enter the new stock."
 msgstr ""
 
 #: Services/Adjustments/AdjustmentService.php:170
-#: Services/Adjustments/TransferService.php:60
+#: Services/Adjustments/TransferService.php:66
+#: Services/Locations/OwnLocations.php:455
 msgid "Enter a quantity above 0."
 msgstr ""
 
+#: Services/Adjustments/AdjustmentService.php:175
+msgid "This product cannot be kept at that location."
+msgstr ""
+
+#. translators: %s: stock at the location
+#. translators: %s: stock at the source location
+#: Services/Adjustments/AdjustmentService.php:182
+#: Services/Adjustments/TransferService.php:70
+#: Services/Locations/OwnLocations.php:460
+#, php-format
+msgid "Only %s in stock at that location."
+msgstr ""
+
 #. translators: %s: reason name
-#: Services/Adjustments/AdjustmentService.php:178
+#: Services/Adjustments/AdjustmentService.php:187
 #, php-format
 msgid "\"%s\" is for stock coming in, but this line lowers stock."
 msgstr ""
 
 #. translators: %s: reason name
-#: Services/Adjustments/AdjustmentService.php:183
+#: Services/Adjustments/AdjustmentService.php:192
 #, php-format
 msgid "\"%s\" is for stock going out, but this line raises stock."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:290
+#: Services/Adjustments/AdjustmentService.php:299
 msgid "Some lines cannot be adjusted. Fix or remove them and try again."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:323
+#: Services/Adjustments/AdjustmentService.php:332
 msgid "The adjustment could not be saved."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:361
+#: Services/Adjustments/AdjustmentService.php:370
 msgid "Only a pending adjustment can be approved."
 msgstr ""
 
 #. translators: %s: why the adjustment was rejected
-#: Services/Adjustments/AdjustmentService.php:384
+#: Services/Adjustments/AdjustmentService.php:393
 #, php-format
 msgid "Rejected: %s"
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:387
+#: Services/Adjustments/AdjustmentService.php:396
 msgid "Only a pending adjustment can be rejected."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:530
+#: Services/Adjustments/AdjustmentService.php:539
 msgid "Only an applied adjustment can be undone, and only once."
 msgstr ""
 
 #. translators: %d: adjustment id
-#: Services/Adjustments/AdjustmentService.php:585
+#: Services/Adjustments/AdjustmentService.php:594
 #, php-format
 msgid "Undo of adjustment #%d"
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:49
-msgid "Transfers need Multi Locations Inventory Management."
+#: Services/Adjustments/TransferService.php:52
+msgid "Transfers need at least one stock location. Add one under Stock Locations."
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:53
+#: Services/Adjustments/TransferService.php:59
 msgid "This product does not keep stock by location."
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:57
+#: Services/Adjustments/TransferService.php:63
+#: Services/Locations/OwnLocations.php:452
 msgid "Choose two different locations that both stock this product."
 msgstr ""
 
-#. translators: %s: stock at the source location
-#: Services/Adjustments/TransferService.php:64
-#, php-format
-msgid "Only %s in stock at that location."
-msgstr ""
-
-#: Services/Adjustments/TransferService.php:115
+#: Services/Adjustments/TransferService.php:121
+#: Services/Locations/OwnLocations.php:504
 msgid "The stock could not be moved."
 msgstr ""
 
@@ -1574,7 +1612,7 @@ msgstr ""
 #: Services/Reports/VarianceExport.php:153
 #: view/adminhtml/templates/admin/adjustments/form.php:93
 #: view/adminhtml/templates/admin/adjustments/list.php:132
-#: view/adminhtml/templates/admin/adjustments/transfer.php:26
+#: view/adminhtml/templates/admin/adjustments/transfer.php:30
 #: view/adminhtml/templates/admin/counts/lines.php:27
 #: view/adminhtml/templates/admin/ledger/table.php:23
 #: view/adminhtml/templates/admin/reports/period.php:260
@@ -1665,7 +1703,7 @@ msgstr ""
 #: Services/Privacy/PrivacyService.php:147
 #: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/admin/adjustments/form.php:66
-#: view/adminhtml/templates/admin/adjustments/transfer.php:52
+#: view/adminhtml/templates/admin/adjustments/transfer.php:59
 #: view/adminhtml/templates/admin/ledger/page.php:268
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
@@ -1717,6 +1755,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:352
 #: Services/Reports/VarianceExport.php:157
 #: view/adminhtml/templates/admin/counts/form.php:68
+#: view/adminhtml/templates/admin/locations/page.php:40
 #: view/adminhtml/templates/admin/parts/location-select.php:19
 #: view/adminhtml/templates/admin/reports/location-field.php:21
 msgid "Location"
@@ -1729,6 +1768,8 @@ msgstr ""
 
 #: Services/Export/ExportBuilder.php:463
 #: view/adminhtml/templates/admin/adjustments/list.php:111
+#: view/adminhtml/templates/admin/locations/page.php:51
+#: view/adminhtml/templates/admin/locations/page.php:71
 msgid "Ledger"
 msgstr ""
 
@@ -2123,6 +2164,39 @@ msgstr ""
 msgid "You have too many saved views. Delete one first."
 msgstr ""
 
+#: Services/Locations/LocationRepository.php:50
+#: Services/Locations/LocationRepository.php:82
+msgid "The location could not be saved."
+msgstr ""
+
+#: Services/Locations/LocationRepository.php:105
+msgid "This location still holds stock. Move it to another location first (Stock Adjustments › Transfer)."
+msgstr ""
+
+#: Services/Locations/LocationRepository.php:137
+msgid "Enter a name for the location."
+msgstr ""
+
+#: Services/Locations/LocationRepository.php:142
+msgid "That name is used by the default location."
+msgstr ""
+
+#: Services/Locations/LocationRepository.php:146
+msgid "A location with that name already exists."
+msgstr ""
+
+#: Services/Locations/LocationRepository.php:158
+msgid "Location not found."
+msgstr ""
+
+#: Services/Locations/OwnLocations.php:153
+msgid "Default location"
+msgstr ""
+
+#: Services/Locations/OwnLocations.php:449
+msgid "This product does not track its own stock."
+msgstr ""
+
 #: Services/Privacy/PrivacyService.php:100
 msgid "When a staff member changes stock, counts stock, changes a price or cost, or reviews a stock alert, the store records who did it and when, with any note they wrote. This history is kept for stock control and accounting, for as long as the store's retention setting says. On request, the person's details are removed from it while the stock figures stay."
 msgstr ""
@@ -2407,6 +2481,7 @@ msgstr ""
 #: Services/Reports/StockReportExport.php:312
 #: Services/Reports/VarianceExport.php:251
 #: view/adminhtml/templates/admin/adjustments/list.php:60
+#: view/adminhtml/templates/admin/locations/page.php:42
 #: view/adminhtml/templates/admin/reports/period.php:135
 #: view/adminhtml/templates/admin/reports/shrinkage.php:138
 #: view/adminhtml/templates/admin/reports/shrinkage.php:178
@@ -2489,6 +2564,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
 #: view/adminhtml/templates/admin/ledger/page.php:71
+#: view/adminhtml/templates/admin/locations/page.php:41
 #: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
 msgid "Products"
@@ -2910,13 +2986,14 @@ msgid "Add lines"
 msgstr ""
 
 #: view/adminhtml/templates/admin/adjustments/form.php:98
-#: view/adminhtml/templates/admin/adjustments/transfer.php:47
+#: view/adminhtml/templates/admin/adjustments/transfer.php:54
 msgid "Quantity"
 msgstr ""
 
 #: view/adminhtml/templates/admin/adjustments/form.php:100
 #: view/adminhtml/templates/admin/adjustments/list.php:64
 #: view/adminhtml/templates/admin/ledger/table.php:32
+#: view/adminhtml/templates/admin/locations/page.php:43
 #: view/adminhtml/templates/count/list.php:40
 msgid "Actions"
 msgstr ""
@@ -3042,21 +3119,25 @@ msgstr ""
 msgid "Change stock for any number of products with one reason, receive goods, approve held adjustments and undo applied ones. Every change is written to the stock ledger."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:17
-msgid "Transfers need Multi Locations Inventory Management with at least one location."
+#: view/adminhtml/templates/admin/adjustments/transfer.php:19
+msgid "Transfers need at least one stock location besides the default one."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:23
+#: view/adminhtml/templates/admin/adjustments/transfer.php:20
+msgid "Add a location"
+msgstr ""
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:27
 msgid "Move stock from one location to another. The store's total does not change; the ledger shows the stock going out of one location and into the other."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:32
+#: view/adminhtml/templates/admin/adjustments/transfer.php:36
 #: view/adminhtml/templates/admin/ledger/page.php:106
 #: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:33
+#: view/adminhtml/templates/admin/adjustments/transfer.php:37
 #: view/adminhtml/templates/admin/ledger/page.php:110
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
@@ -3064,11 +3145,12 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:39
+#: view/adminhtml/templates/admin/adjustments/transfer.php:43
 msgid "Choose…"
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:55
+#: view/adminhtml/templates/admin/adjustments/transfer.php:62
+#: view/adminhtml/templates/admin/locations/page.php:86
 msgid "Transfer stock"
 msgstr ""
 
@@ -3833,6 +3915,7 @@ msgid "Save this view"
 msgstr ""
 
 #: view/adminhtml/templates/admin/ledger/page.php:233
+#: view/adminhtml/templates/admin/locations/page.php:60
 msgid "Name"
 msgstr ""
 
@@ -3917,6 +4000,58 @@ msgstr ""
 
 #: view/adminhtml/templates/admin/ledger/table.php:143
 msgid "Correct"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:18
+msgid "Places where your stock is kept, such as a shop floor, a store room or a warehouse. WooCommerce's stock stays the product's total. Sales, refunds and changes made outside Stock Audit go to the default location; move stock between locations with a transfer."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:21
+msgid "Multi Locations Inventory Management is active. Products that use its \"Use Multi Inventory\" option keep their locations there; every other product can use the locations below."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:25
+msgid "Location added."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:29
+msgid "New location"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:30
+msgid "e.g. Warehouse"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:32
+msgid "Add location"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:48
+msgid "Each product's stock that is not at another location."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:58
+msgid "Location renamed."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:62
+msgid "Rename"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Delete this location? Only a location that holds no stock can be deleted."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Location deleted."
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Delete"
+msgstr ""
+
+#: view/adminhtml/templates/admin/locations/page.php:80
+msgid "No locations yet. Add one above; until then all stock is at the default location."
 msgstr ""
 
 #: view/adminhtml/templates/admin/parts/export-buttons.php:21
@@ -4756,6 +4891,18 @@ msgstr ""
 
 #: view/adminhtml/templates/product/history-panel.php:91
 msgid "No price or cost changes recorded yet."
+msgstr ""
+
+#: view/adminhtml/templates/product/location-fields.php:18
+msgid "Stock by location"
+msgstr ""
+
+#: view/adminhtml/templates/product/location-fields.php:20
+msgid "Changing a location moves stock between it and the default location; the stock quantity stays the total. Save the product to apply."
+msgstr ""
+
+#: view/adminhtml/templates/product/location-fields.php:21
+msgid "Manage locations"
 msgstr ""
 
 #: view/adminhtml/templates/product/reason-fields-inline.php:22

@@ -75,6 +75,7 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 		// Controllers are added here module by module (see docs/BUILD-PLAN.md).
 		\EXT_SIA\Controllers\StockCaptureController::init();
 		\EXT_SIA\Controllers\ProductController::init();
+		\EXT_SIA\Controllers\ProductLocationsController::init();
 		\EXT_SIA\Controllers\PriceCaptureController::init();
 		\EXT_SIA\Controllers\OrderController::init();
 		\EXT_SIA\Services\Adjustments\AdjustmentService::init();
@@ -97,6 +98,7 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 		\EXT_SIA\Services\Status\StatusReport::init();
 		// Integrations: each does nothing unless its plugin is active.
 		\EXT_SIA\Services\Integrations\MultiLocations::init();
+		\EXT_SIA\Services\Locations\OwnLocations::init();
 		\EXT_SIA\Services\Integrations\OrderItemLinks::init();
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\EXT_SIA\Cli\AdjustCommand::register();

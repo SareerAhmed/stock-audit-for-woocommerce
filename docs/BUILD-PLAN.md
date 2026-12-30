@@ -717,6 +717,22 @@ After the count page (5.20) the owner asked to remove React from the whole plugi
 - **Reference pattern:** PHP templates through `View`, as in the reference plugin. New pattern only in the small `data-rest` JS layer (noted under N1).
 - **Design polish (2026-12-17, owner: "iske design ache kro button ke color etc alignment etc sabh kuch"):** shared building blocks in `admin.scss`: `.ext-sia-filter-box` (white box, `__grid` of label-above `.ext-sia-field` cells, Apply in the last cell), `.ext-sia-tablenav` (views left, totals and Export right), `.ext-sia-form-row` and `.ext-sia-form-actions`. Exports are one menu per page: `AdminUi::exportMenu( $groups, $row )` renders `admin/parts/export-buttons.php` as a native `<details>` menu with small buttons per report (`AdminUi::exportButtons()` wraps it for one report); `behaviors.js` closes it on an outside click, Escape or a format click. Only one `button-primary` per screen. New pattern: the `<details>` export menu (the reference plugin has no export UI); E2E `08-period-export.spec.js` opens it before choosing a format.
 
+### 5.22 Own storage locations (2026-12-30)
+
+The owner does not want transfers to depend on Extendons Multi Locations ("mujhe Extendons Multi Locations pr depended nhe hona"). Asked and decided on 2026-12-30: own locations; outside stock changes go to the default location; per product, Extendons and own locations can both run; locations are set up on a Locations page and on the product screen.
+
+- **What it is:** simple storage locations (where the stock sits). Stock Audit does not choose a location at checkout. WooCommerce's stock stays the product's total.
+- **Default location = no location.** Each product's default location is the "no location" bucket (`location_id` NULL), so sales, refunds, the product screen, REST, imports and other plugins need no change: they land in the default location as before. Default stock = WooCommerce stock − the sum of the product's other locations. It is labelled "Default location" while own locations exist.
+- **Locations** are posts of a private post type `ext_sia_location` (no UI of WordPress's own; managed on Stock Audit › Stock Locations). Post ids keep them apart from Extendons location ids in `location_id`.
+- **Stock per location:** product meta `_ext_sia_location_stock` = `{ location id: qty }` (other locations only). A key stays at 0 so the product stays "kept there" for counts.
+- **One system per product:** a product with Extendons' "Use Multi Inventory" on is Extendons' (as in 5.15); every other stock-tracking product can use own locations. `StockChanger::locationsFor()` (filter `ext_sia_product_locations`) says which locations a product may use; adjustments and transfers refuse others.
+- **Changes at a location** (adjustment, goods received, count, undo): WooCommerce's stock changes by the same amount (one ledger line tagged with the location), then the meta. A location never goes below 0.
+- **Transfers:** own transfers do not change WooCommerce's stock. They write a `transfer_out` and a `transfer_in` line under one event, the same shape as Extendons transfers (total → total − qty → total), so chains, verify and stock as of a date read them unchanged. Default ↔ location transfers use location 0 in the form and REST (`from` / `to`).
+- **Product screen:** the Inventory tab shows each location's stock; editing a location there moves stock between it and the default location (recorded as a transfer, no reason needed; the product total does not change). Variations get the same fields.
+- **Counts:** a count at an own location covers the products kept there and expects that location's stock; a count without a location stays a whole-store count.
+- **Files:** `PostTypes/LocationPostType.php`, `Services/Locations/OwnLocations.php` (stock, filters, transfers), `Services/Locations/LocationRepository.php`, `Controllers/Admin/LocationsPage.php`, template `admin/locations/page.php`, REST `POST /locations`, `PUT|DELETE /locations/{id}` in `Controllers/Rest/LocationsController.php`, product fields in `Controllers/ProductLocationsController.php` + `product/location-fields.php`.
+- **Reference pattern:** the post type follows the reference plugin's `PostTypes/SmartTemplatePostType.php` (`SLUG()`, `registerPostType()`, `show_ui` false). No new pattern.
+
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 
 - **Q1** Background exports need a job record (status, file path, owner, expiry). SPEC 11.2 has no table for it. Proposal: add `ext_sia_exports`.

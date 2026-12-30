@@ -1,7 +1,7 @@
 /**
- * Transfer form (templates/admin/adjustments/transfer.php): shows the
- * stock at each location once a product is picked, and links the result
- * to the ledger.
+ * Transfer form (templates/admin/adjustments/transfer.php): once a product
+ * is picked, shows its stock at each of its locations and disables the
+ * locations it cannot use; links the result to the ledger.
  */
 import { __, sprintf } from '@wordpress/i18n';
 import { notice } from './behaviors';
@@ -22,7 +22,10 @@ export default function transferForm() {
 	);
 	const refresh = () => {
 		const id = parseInt( product.value, 10 );
-		options.forEach( ( o ) => ( o.textContent = o.dataset.name ) );
+		options.forEach( ( o ) => {
+			o.textContent = o.dataset.name;
+			o.disabled = false;
+		} );
 		if ( ! id ) {
 			return;
 		}
@@ -31,6 +34,10 @@ export default function transferForm() {
 				const stock = {};
 				list.forEach( ( l ) => ( stock[ l.id ] = l.stock ) );
 				options.forEach( ( o ) => {
+					o.disabled = stock[ o.value ] === undefined;
+					if ( o.disabled && o.selected ) {
+						o.parentElement.value = '';
+					}
 					if ( stock[ o.value ] !== undefined ) {
 						o.textContent = sprintf(
 							/* translators: 1: location, 2: stock there */

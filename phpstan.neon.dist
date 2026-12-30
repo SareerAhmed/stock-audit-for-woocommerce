@@ -20,6 +20,7 @@ parameters:
 		- Core
 		- Etc
 		- Models
+		- PostTypes
 		- Services
 		- Utils
 		- view/adminhtml/templates

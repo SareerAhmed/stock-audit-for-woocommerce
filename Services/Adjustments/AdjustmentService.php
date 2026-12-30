@@ -171,8 +171,17 @@ class AdjustmentService {
 				continue;
 			}
 
+			if ( $location && ! in_array( $location, StockChanger::locationsFor( $owner_id ), true ) ) {
+				$fail( __( 'This product cannot be kept at that location.', 'stock-audit-for-woocommerce' ) );
+				continue;
+			}
 			$current = $location ? StockChanger::stockAt( $owner_id, $location ) : (float) $owner->get_stock_quantity( 'edit' );
 			$change  = self::changeFor( $line_mode, $qty, $current );
+			if ( $location && $current + $change < -0.00001 ) {
+				/* translators: %s: stock at the location */
+				$fail( sprintf( __( 'Only %s in stock at that location.', 'stock-audit-for-woocommerce' ), wc_format_decimal( max( 0, $current ), false, true ) ) );
+				continue;
+			}
 			if ( $reason_row && 'in' === $reason_row->direction && $change < 0 ) {
 				/* translators: %s: reason name */
 				$fail( sprintf( __( '"%s" is for stock coming in, but this line lowers stock.', 'stock-audit-for-woocommerce' ), $reason_row->label ) );

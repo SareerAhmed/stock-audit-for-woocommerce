@@ -8,6 +8,7 @@
 namespace EXT_SIA\Services\Adjustments;
 
 use EXT_SIA\Services\Integrations\MultiLocations;
+use EXT_SIA\Services\Locations\OwnLocations;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,8 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class TransferService
  *
- * Moves stock from one location to another when Multi Locations is active
- * (SPEC 7.2). The stock moves through that plugin's own stock service. Its
+ * Moves stock from one location to another (SPEC 7.2). A product kept by
+ * Extendons Multi Locations moves through that plugin; any other product
+ * through Stock Audit's own locations (OwnLocations, BUILD-PLAN 5.22,
+ * where 0 is the default location). With Extendons the stock moves through that plugin's own stock service. Its
  * first move lowers WooCommerce's total and its second puts it back, so the
  * ledger records a `transfer_out` line at the source and a `transfer_in`
  * line at the destination, under one event, balancing (total → total − qty
@@ -33,9 +36,9 @@ class TransferService {
 	 * Moves stock.
 	 *
 	 * @param int    $product_id Product (stock owner).
-	 * @param int    $from       Location.
-	 * @param int    $to         Location.
-	 * @param float  $qty        Quantity (whole units, as Multi Locations keeps them).
+	 * @param int    $from       Location (own locations: 0 = default).
+	 * @param int    $to         Location (own locations: 0 = default).
+	 * @param float  $qty        Quantity (whole units with Multi Locations).
 	 * @param string $note       Note.
 	 * @param int    $user_id    User.
 	 * @return array<string, mixed>|\WP_Error out, in (ledger line ids).
@@ -44,12 +47,15 @@ class TransferService {
 		$product_id = absint( $product_id );
 		$from       = absint( $from );
 		$to         = absint( $to );
-		$qty        = (int) round( (float) $qty );
-		if ( ! MultiLocations::active() ) {
-			return self::error( 'ext_sia_transfer_unavailable', __( 'Transfers need Multi Locations Inventory Management.', 'stock-audit-for-woocommerce' ) );
+		if ( ! MultiLocations::active() || ! \EXT_MIM\Models\ProductInventoryModel::usesMultiInventory( $product_id ) ) {
+			if ( ! OwnLocations::active() ) {
+				return self::error( 'ext_sia_transfer_unavailable', __( 'Transfers need at least one stock location. Add one under Stock Locations.', 'stock-audit-for-woocommerce' ) );
+			}
+			return OwnLocations::transfer( $product_id, $from, $to, (float) $qty, $note, $user_id );
 		}
+		$qty     = (int) round( (float) $qty );
 		$product = wc_get_product( $product_id );
-		if ( ! $product || ! $product->managing_stock() || ! \EXT_MIM\Models\ProductInventoryModel::usesMultiInventory( $product_id ) ) {
+		if ( ! $product || ! $product->managing_stock() ) {
 			return self::error( 'ext_sia_transfer_product', __( 'This product does not keep stock by location.', 'stock-audit-for-woocommerce' ) );
 		}
 		$slices = MultiLocations::slices( $product_id );

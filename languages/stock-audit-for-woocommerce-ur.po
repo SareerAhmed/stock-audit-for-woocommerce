@@ -154,20 +154,20 @@ msgstr "اسٹاک گنتی"
 msgid "Stock Reports"
 msgstr "اسٹاک رپورٹس"
 
-#: Controllers/BackendController.php:61
-#: Controllers/BackendController.php:62
+#: Controllers/BackendController.php:67
+#: Controllers/BackendController.php:68
 #: view/adminhtml/templates/admin/anomalies/page.php:27
 msgid "Stock Anomalies"
 msgstr "اسٹاک بے قاعدگیاں"
 
-#: Controllers/BackendController.php:67
-#: Controllers/BackendController.php:68
+#: Controllers/BackendController.php:73
+#: Controllers/BackendController.php:74
 #: view/adminhtml/templates/admin/tools/page.php:21
 msgid "Stock Audit Tools"
 msgstr "اسٹاک آڈٹ ٹولز"
 
-#: Controllers/BackendController.php:125
-#: Controllers/BackendController.php:129
+#: Controllers/BackendController.php:131
+#: Controllers/BackendController.php:135
 #: Controllers/CountScreenController.php:251
 msgid "Sorry, you are not allowed to access this page."
 msgstr "معذرت، آپ کو اس صفحے تک رسائی کی اجازت نہیں ہے۔"
@@ -247,7 +247,7 @@ msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: Controllers/Rest/AdjustmentsController.php:275
-#: Services/Adjustments/AdjustmentService.php:880
+#: Services/Adjustments/AdjustmentService.php:889
 #: Services/Labels/LabelSheet.php:437
 msgid "Adjustment not found."
 msgstr ""
@@ -565,34 +565,34 @@ msgstr ""
 msgid "When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history."
 msgstr ""
 
-#: Plugin.php:122
+#: Plugin.php:124
 #: Services/Status/StatusReport.php:285
 msgid "Stock Audit"
 msgstr ""
 
-#: Plugin.php:195
+#: Plugin.php:197
 #: Services/Reasons/ReasonPolicy.php:100
 msgid "Choose a reason for this stock change."
 msgstr ""
 
-#: Plugin.php:196
+#: Plugin.php:198
 msgid "This reason needs a note."
 msgstr ""
 
-#: Plugin.php:197
+#: Plugin.php:199
 msgid "This reason needs a photo."
 msgstr ""
 
-#: Plugin.php:199
+#: Plugin.php:201
 msgid "Photo for this stock change"
 msgstr ""
 
-#: Plugin.php:200
+#: Plugin.php:202
 msgid "Use this photo"
 msgstr ""
 
 #: Services/Adjustments/AdjustmentService.php:100
-#: Services/Adjustments/AdjustmentService.php:298
+#: Services/Adjustments/AdjustmentService.php:307
 msgid "Add at least one product."
 msgstr ""
 
@@ -614,73 +614,75 @@ msgid "Enter the new stock."
 msgstr ""
 
 #: Services/Adjustments/AdjustmentService.php:170
-#: Services/Adjustments/TransferService.php:60
+#: Services/Adjustments/TransferService.php:66
+#: Services/Locations/OwnLocations.php:455
 msgid "Enter a quantity above 0."
 msgstr ""
 
 #. translators: %s: reason name
-#: Services/Adjustments/AdjustmentService.php:178
+#: Services/Adjustments/AdjustmentService.php:187
 #, php-format
 msgid "\"%s\" is for stock coming in, but this line lowers stock."
 msgstr ""
 
 #. translators: %s: reason name
-#: Services/Adjustments/AdjustmentService.php:183
+#: Services/Adjustments/AdjustmentService.php:192
 #, php-format
 msgid "\"%s\" is for stock going out, but this line raises stock."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:290
+#: Services/Adjustments/AdjustmentService.php:299
 msgid "Some lines cannot be adjusted. Fix or remove them and try again."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:323
+#: Services/Adjustments/AdjustmentService.php:332
 msgid "The adjustment could not be saved."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:361
+#: Services/Adjustments/AdjustmentService.php:370
 msgid "Only a pending adjustment can be approved."
 msgstr ""
 
 #. translators: %s: why the adjustment was rejected
-#: Services/Adjustments/AdjustmentService.php:384
+#: Services/Adjustments/AdjustmentService.php:393
 #, php-format
 msgid "Rejected: %s"
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:387
+#: Services/Adjustments/AdjustmentService.php:396
 msgid "Only a pending adjustment can be rejected."
 msgstr ""
 
-#: Services/Adjustments/AdjustmentService.php:530
+#: Services/Adjustments/AdjustmentService.php:539
 msgid "Only an applied adjustment can be undone, and only once."
 msgstr ""
 
 #. translators: %d: adjustment id
-#: Services/Adjustments/AdjustmentService.php:585
+#: Services/Adjustments/AdjustmentService.php:594
 #, php-format
 msgid "Undo of adjustment #%d"
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:49
-msgid "Transfers need Multi Locations Inventory Management."
-msgstr ""
-
-#: Services/Adjustments/TransferService.php:53
+#: Services/Adjustments/TransferService.php:59
 msgid "This product does not keep stock by location."
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:57
+#: Services/Adjustments/TransferService.php:63
+#: Services/Locations/OwnLocations.php:452
 msgid "Choose two different locations that both stock this product."
 msgstr ""
 
+#. translators: %s: stock at the location
 #. translators: %s: stock at the source location
-#: Services/Adjustments/TransferService.php:64
+#: Services/Adjustments/AdjustmentService.php:182
+#: Services/Adjustments/TransferService.php:70
+#: Services/Locations/OwnLocations.php:460
 #, php-format
 msgid "Only %s in stock at that location."
 msgstr ""
 
-#: Services/Adjustments/TransferService.php:115
+#: Services/Adjustments/TransferService.php:121
+#: Services/Locations/OwnLocations.php:504
 msgid "The stock could not be moved."
 msgstr ""
 
@@ -1038,7 +1040,7 @@ msgstr ""
 #: Services/Reports/VarianceExport.php:153
 #: view/adminhtml/templates/admin/adjustments/form.php:93
 #: view/adminhtml/templates/admin/adjustments/list.php:132
-#: view/adminhtml/templates/admin/adjustments/transfer.php:26
+#: view/adminhtml/templates/admin/adjustments/transfer.php:30
 #: view/adminhtml/templates/admin/counts/lines.php:27
 #: view/adminhtml/templates/admin/ledger/table.php:23
 #: view/adminhtml/templates/admin/reports/period.php:260
@@ -1129,7 +1131,7 @@ msgstr "وجہ"
 #: Services/Privacy/PrivacyService.php:147
 #: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/admin/adjustments/form.php:66
-#: view/adminhtml/templates/admin/adjustments/transfer.php:52
+#: view/adminhtml/templates/admin/adjustments/transfer.php:59
 #: view/adminhtml/templates/admin/ledger/page.php:268
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
@@ -1181,6 +1183,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:352
 #: Services/Reports/VarianceExport.php:157
 #: view/adminhtml/templates/admin/counts/form.php:68
+#: view/adminhtml/templates/admin/locations/page.php:40
 #: view/adminhtml/templates/admin/parts/location-select.php:19
 #: view/adminhtml/templates/admin/reports/location-field.php:21
 msgid "Location"
@@ -1193,6 +1196,8 @@ msgstr "دوبارہ بنایا گیا"
 
 #: Services/Export/ExportBuilder.php:463
 #: view/adminhtml/templates/admin/adjustments/list.php:111
+#: view/adminhtml/templates/admin/locations/page.php:51
+#: view/adminhtml/templates/admin/locations/page.php:71
 msgid "Ledger"
 msgstr "لیجر"
 
@@ -1964,6 +1969,7 @@ msgstr "مقام کے لحاظ سے"
 #: Services/Reports/StockReportExport.php:312
 #: Services/Reports/VarianceExport.php:251
 #: view/adminhtml/templates/admin/adjustments/list.php:60
+#: view/adminhtml/templates/admin/locations/page.php:42
 #: view/adminhtml/templates/admin/reports/period.php:135
 #: view/adminhtml/templates/admin/reports/shrinkage.php:138
 #: view/adminhtml/templates/admin/reports/shrinkage.php:178
@@ -2046,6 +2052,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
 #: view/adminhtml/templates/admin/ledger/page.php:71
+#: view/adminhtml/templates/admin/locations/page.php:41
 #: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
 msgid "Products"
@@ -2702,13 +2709,13 @@ msgstr "آرڈر نمبر"
 msgid "Event"
 msgstr "واقعہ"
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:32
+#: view/adminhtml/templates/admin/adjustments/transfer.php:36
 #: view/adminhtml/templates/admin/ledger/page.php:106
 #: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr "سے"
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:33
+#: view/adminhtml/templates/admin/adjustments/transfer.php:37
 #: view/adminhtml/templates/admin/ledger/page.php:110
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
@@ -2750,6 +2757,7 @@ msgid "Save this view"
 msgstr "یہ ویو محفوظ کریں"
 
 #: view/adminhtml/templates/admin/ledger/page.php:233
+#: view/adminhtml/templates/admin/locations/page.php:60
 msgid "Name"
 msgstr "نام"
 
@@ -2769,6 +2777,7 @@ msgstr "حوالہ"
 #: view/adminhtml/templates/admin/adjustments/form.php:100
 #: view/adminhtml/templates/admin/adjustments/list.php:64
 #: view/adminhtml/templates/admin/ledger/table.php:32
+#: view/adminhtml/templates/admin/locations/page.php:43
 #: view/adminhtml/templates/count/list.php:40
 msgid "Actions"
 msgstr "اقدامات"
@@ -2910,7 +2919,7 @@ msgid "Add lines"
 msgstr "لائنیں شامل کریں"
 
 #: view/adminhtml/templates/admin/adjustments/form.php:98
-#: view/adminhtml/templates/admin/adjustments/transfer.php:47
+#: view/adminhtml/templates/admin/adjustments/transfer.php:54
 msgid "Quantity"
 msgstr "مقدار"
 
@@ -3090,11 +3099,7 @@ msgstr ""
 msgid "Not undone: product gone or stock not tracked"
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:17
-msgid "Transfers need Multi Locations Inventory Management with at least one location."
-msgstr ""
-
-#: view/adminhtml/templates/admin/adjustments/transfer.php:39
+#: view/adminhtml/templates/admin/adjustments/transfer.php:43
 msgid "Choose…"
 msgstr "منتخب کریں…"
 
@@ -3104,7 +3109,7 @@ msgstr "منتخب کریں…"
 msgid "%1$s (%2$s in stock)"
 msgstr "%1$s (اسٹاک میں %2$s)"
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:23
+#: view/adminhtml/templates/admin/adjustments/transfer.php:27
 msgid "Move stock from one location to another. The store's total does not change; the ledger shows the stock going out of one location and into the other."
 msgstr ""
 
@@ -3117,7 +3122,8 @@ msgstr "منتقل کر دیا گیا۔"
 msgid "See it in the ledger"
 msgstr "لیجر میں دیکھیں"
 
-#: view/adminhtml/templates/admin/adjustments/transfer.php:55
+#: view/adminhtml/templates/admin/adjustments/transfer.php:62
+#: view/adminhtml/templates/admin/locations/page.php:86
 msgid "Transfer stock"
 msgstr "اسٹاک منتقل کریں"
 
@@ -4951,3 +4957,142 @@ msgid "Database check done: %d change made outside WordPress found. See Stock An
 msgid_plural "Database check done: %d changes made outside WordPress found. See Stock Anomalies."
 msgstr[0] "ڈیٹابیس جانچ مکمل: WordPress سے باہر کی گئی %d تبدیلی ملی۔ اسٹاک بے ضابطگیاں دیکھیں۔"
 msgstr[1] "ڈیٹابیس جانچ مکمل: WordPress سے باہر کی گئی %d تبدیلیاں ملیں۔ اسٹاک بے ضابطگیاں دیکھیں۔"
+
+#: Controllers/BackendController.php:61
+#: Controllers/BackendController.php:62
+#: view/adminhtml/templates/admin/locations/page.php:16
+msgid "Stock Locations"
+msgstr "اسٹاک کی جگہیں"
+
+#. translators: %s: location name
+#: Controllers/ProductLocationsController.php:175
+#, php-format
+msgid "Stock at %s cannot be below 0."
+msgstr "%s پر اسٹاک 0 سے کم نہیں ہو سکتا۔"
+
+#. translators: 1: location name, 2: why
+#: Controllers/ProductLocationsController.php:190
+#, php-format
+msgid "Stock at %1$s was not changed: %2$s"
+msgstr "%1$s پر اسٹاک نہیں بدلا گیا: %2$s"
+
+#: PostTypes/LocationPostType.php:60
+msgid "Stock locations"
+msgstr "اسٹاک کی جگہیں"
+
+#: PostTypes/LocationPostType.php:61
+msgid "Stock location"
+msgstr "اسٹاک کی جگہ"
+
+#: Services/Adjustments/AdjustmentService.php:175
+msgid "This product cannot be kept at that location."
+msgstr "یہ پروڈکٹ اس جگہ پر نہیں رکھی جا سکتی۔"
+
+#: Services/Adjustments/TransferService.php:52
+msgid "Transfers need at least one stock location. Add one under Stock Locations."
+msgstr "منتقلی کے لیے کم از کم ایک اسٹاک کی جگہ چاہیے۔ اسٹاک کی جگہیں میں ایک شامل کریں۔"
+
+#: Services/Locations/LocationRepository.php:50
+#: Services/Locations/LocationRepository.php:82
+msgid "The location could not be saved."
+msgstr "جگہ محفوظ نہیں ہو سکی۔"
+
+#: Services/Locations/LocationRepository.php:105
+msgid "This location still holds stock. Move it to another location first (Stock Adjustments › Transfer)."
+msgstr "اس جگہ پر ابھی اسٹاک موجود ہے۔ پہلے اسے کسی اور جگہ منتقل کریں (اسٹاک ایڈجسٹمنٹس › منتقلی)۔"
+
+#: Services/Locations/LocationRepository.php:137
+msgid "Enter a name for the location."
+msgstr "جگہ کا نام لکھیں۔"
+
+#: Services/Locations/LocationRepository.php:142
+msgid "That name is used by the default location."
+msgstr "یہ نام ڈیفالٹ جگہ کا ہے۔"
+
+#: Services/Locations/LocationRepository.php:146
+msgid "A location with that name already exists."
+msgstr "اس نام کی جگہ پہلے سے موجود ہے۔"
+
+#: Services/Locations/LocationRepository.php:158
+msgid "Location not found."
+msgstr "جگہ نہیں ملی۔"
+
+#: Services/Locations/OwnLocations.php:153
+msgid "Default location"
+msgstr "ڈیفالٹ جگہ"
+
+#: Services/Locations/OwnLocations.php:449
+msgid "This product does not track its own stock."
+msgstr "یہ پروڈکٹ اپنا اسٹاک ٹریک نہیں کرتی۔"
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:19
+msgid "Transfers need at least one stock location besides the default one."
+msgstr "منتقلی کے لیے ڈیفالٹ کے علاوہ کم از کم ایک اسٹاک کی جگہ چاہیے۔"
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:20
+msgid "Add a location"
+msgstr "جگہ شامل کریں"
+
+#: view/adminhtml/templates/admin/locations/page.php:18
+msgid "Places where your stock is kept, such as a shop floor, a store room or a warehouse. WooCommerce's stock stays the product's total. Sales, refunds and changes made outside Stock Audit go to the default location; move stock between locations with a transfer."
+msgstr "وہ جگہیں جہاں آپ کا اسٹاک رکھا جاتا ہے، جیسے دکان، اسٹور روم یا گودام۔ WooCommerce کا اسٹاک پروڈکٹ کا کل اسٹاک ہی رہتا ہے۔ فروخت، ریفنڈ اور Stock Audit کے باہر کی تبدیلیاں ڈیفالٹ جگہ پر جاتی ہیں؛ جگہوں کے درمیان اسٹاک منتقلی سے لے جائیں۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:21
+msgid "Multi Locations Inventory Management is active. Products that use its \"Use Multi Inventory\" option keep their locations there; every other product can use the locations below."
+msgstr "Multi Locations Inventory Management فعال ہے۔ جن پروڈکٹس پر اس کا \"Use Multi Inventory\" آپشن لگا ہے ان کی جگہیں وہیں رہتی ہیں؛ باقی تمام پروڈکٹس نیچے والی جگہیں استعمال کر سکتی ہیں۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:25
+msgid "Location added."
+msgstr "جگہ شامل ہو گئی۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:29
+msgid "New location"
+msgstr "نئی جگہ"
+
+#: view/adminhtml/templates/admin/locations/page.php:30
+msgid "e.g. Warehouse"
+msgstr "مثلاً گودام"
+
+#: view/adminhtml/templates/admin/locations/page.php:32
+msgid "Add location"
+msgstr "جگہ شامل کریں"
+
+#: view/adminhtml/templates/admin/locations/page.php:48
+msgid "Each product's stock that is not at another location."
+msgstr "ہر پروڈکٹ کا وہ اسٹاک جو کسی اور جگہ پر نہیں۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:58
+msgid "Location renamed."
+msgstr "جگہ کا نام بدل دیا گیا۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:62
+msgid "Rename"
+msgstr "نام بدلیں"
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Delete this location? Only a location that holds no stock can be deleted."
+msgstr "یہ جگہ حذف کریں؟ صرف وہ جگہ حذف ہو سکتی ہے جس میں اسٹاک نہ ہو۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Location deleted."
+msgstr "جگہ حذف ہو گئی۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:74
+msgid "Delete"
+msgstr "حذف کریں"
+
+#: view/adminhtml/templates/admin/locations/page.php:80
+msgid "No locations yet. Add one above; until then all stock is at the default location."
+msgstr "ابھی کوئی جگہ نہیں۔ اوپر سے ایک شامل کریں؛ تب تک سارا اسٹاک ڈیفالٹ جگہ پر ہے۔"
+
+#: view/adminhtml/templates/product/location-fields.php:18
+msgid "Stock by location"
+msgstr "جگہ کے حساب سے اسٹاک"
+
+#: view/adminhtml/templates/product/location-fields.php:20
+msgid "Changing a location moves stock between it and the default location; the stock quantity stays the total. Save the product to apply."
+msgstr "کسی جگہ کو بدلنے سے اسٹاک اس جگہ اور ڈیفالٹ جگہ کے درمیان منتقل ہوتا ہے؛ اسٹاک کی مقدار کل ہی رہتی ہے۔ لاگو کرنے کے لیے پروڈکٹ محفوظ کریں۔"
+
+#: view/adminhtml/templates/product/location-fields.php:21
+msgid "Manage locations"
+msgstr "جگہیں سنبھالیں"

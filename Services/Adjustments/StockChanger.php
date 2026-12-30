@@ -91,4 +91,22 @@ class StockChanger {
 		 */
 		return array_values( (array) apply_filters( 'ext_sia_locations', array() ) );
 	}
+
+	/**
+	 * Locations a product may use (adjustments, counts and transfers refuse
+	 * others). Empty when it keeps no stock by location.
+	 *
+	 * @param int $product_id Product (stock owner).
+	 * @return int[] Location ids.
+	 */
+	public static function locationsFor( $product_id ) {
+		/**
+		 * Location ids a product may use.
+		 *
+		 * @since 1.0.0
+		 * @param int[] $ids        Location ids.
+		 * @param int   $product_id Product.
+		 */
+		return array_values( array_unique( array_map( 'intval', (array) apply_filters( 'ext_sia_product_locations', array(), (int) $product_id ) ) ) );
+	}
 }

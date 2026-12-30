@@ -1327,3 +1327,36 @@ $ext-sia-muted: #646970;
 .ext-sia-form-actions {
 	margin: 16px 0 0;
 }
+
+// Stock Locations page (BUILD-PLAN 5.22).
+.ext-sia-locations {
+	max-width: 960px;
+
+	.num {
+		text-align: right;
+		width: 12%;
+	}
+
+	.ext-sia-location-rename {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+
+		.ext-sia-form-error {
+			flex-basis: 100%;
+		}
+	}
+}
+
+.ext-sia-location-add {
+	max-width: 960px;
+	margin-bottom: 16px;
+}
+
+// Stock by location on the product screen.
+.ext-sia-location-fields .ext-sia-location-default {
+	display: inline-block;
+	padding-top: 4px;
+	font-weight: 600;
+}

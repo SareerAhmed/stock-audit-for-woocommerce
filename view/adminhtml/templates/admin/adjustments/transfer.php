@@ -1,7 +1,8 @@
 <?php
 /**
- * Transfer stock between two locations (Multi Locations). Recorded as a
- * pair of ledger lines under one event. transfer.js shows the stock at
+ * Transfer stock between two locations: Stock Audit's own locations (0 =
+ * the default location) or Multi Locations' for the products it manages.
+ * Recorded as a pair of ledger lines under one event. transfer.js shows the stock at
  * each location once a product is picked.
  *
  * @package EXT_SIA
@@ -14,7 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <?php if ( empty( $data['locations'] ) ) : ?>
-	<div class="notice notice-info inline"><p><?php esc_html_e( 'Transfers need Multi Locations Inventory Management with at least one location.', 'stock-audit-for-woocommerce' ); ?></p></div>
+	<div class="notice notice-info inline"><p>
+		<?php esc_html_e( 'Transfers need at least one stock location besides the default one.', 'stock-audit-for-woocommerce' ); ?>
+		<a href="<?php echo esc_url( \EXT_SIA\Controllers\Admin\LocationsPage::link() ); ?>"><?php esc_html_e( 'Add a location', 'stock-audit-for-woocommerce' ); ?></a>
+	</p></div>
 	<?php
 	return;
 endif;
@@ -37,6 +41,9 @@ endif;
 				<label for="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_label ); ?></label>
 				<select id="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>" name="<?php echo esc_attr( $ext_sia_key ); ?>" data-type="int" required>
 					<option value=""><?php esc_html_e( 'Choose…', 'stock-audit-for-woocommerce' ); ?></option>
+					<?php if ( \EXT_SIA\Services\Locations\OwnLocations::active() ) : ?>
+						<option value="0" data-name="<?php echo esc_attr( \EXT_SIA\Services\Locations\OwnLocations::defaultName() ); ?>"><?php echo esc_html( \EXT_SIA\Services\Locations\OwnLocations::defaultName() ); ?></option>
+					<?php endif; ?>
 					<?php foreach ( (array) $data['locations'] as $ext_sia_location ) : ?>
 						<option value="<?php echo (int) $ext_sia_location['id']; ?>" data-name="<?php echo esc_attr( $ext_sia_location['name'] ); ?>"><?php echo esc_html( $ext_sia_location['name'] ); ?></option>
 					<?php endforeach; ?>

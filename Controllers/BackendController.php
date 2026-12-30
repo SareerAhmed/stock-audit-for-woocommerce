@@ -57,6 +57,12 @@ class BackendController {
 				'capability' => Capabilities::VIEW_LEDGER,
 				'page'       => 'reports',
 			),
+			'ext-sia-locations'   => array(
+				'title'      => __( 'Stock Locations', 'stock-audit-for-woocommerce' ),
+				'menu'       => __( 'Stock Locations', 'stock-audit-for-woocommerce' ),
+				'capability' => Capabilities::ADJUST_STOCK,
+				'page'       => 'locations',
+			),
 			'ext-sia-anomalies'   => array(
 				'title'      => __( 'Stock Anomalies', 'stock-audit-for-woocommerce' ),
 				'menu'       => __( 'Stock Anomalies', 'stock-audit-for-woocommerce' ),
@@ -143,6 +149,7 @@ class BackendController {
 			'adjustments' => Admin\AdjustmentsPage::class,
 			'counts'      => Admin\CountsPage::class,
 			'reports'     => Admin\ReportsPage::class,
+			'locations'   => Admin\LocationsPage::class,
 			'anomalies'   => Admin\AnomaliesPage::class,
 			'tools'       => Admin\ToolsPage::class,
 		);
