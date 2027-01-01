@@ -57,7 +57,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 				'reason_required_roles'    => array(
 					'value'   => array( 'administrator', 'shop_manager' ),
 					'label'   => __( 'Reason required for', 'stock-audit-for-woocommerce' ),
-					'tooltip' => __( 'Users with these roles must pick a reason when they change stock by hand. Other users may add one.', 'stock-audit-for-woocommerce' ),
+					'tooltip' => __( 'Users with these roles must pick a reason when they change stock by hand.', 'stock-audit-for-woocommerce' ),
 					'type'    => 'multi-select',
 					'options' => SettingsHelper::getRoles(),
 				),

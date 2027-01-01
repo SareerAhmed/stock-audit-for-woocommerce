@@ -371,10 +371,6 @@ msgstr ""
 msgid "Reason required for"
 msgstr ""
 
-#: Etc/Configs.php:60
-msgid "Users with these roles must pick a reason when they change stock by hand. Other users may add one."
-msgstr ""
-
 #: Etc/Configs.php:66
 msgid "Approval above quantity"
 msgstr ""
@@ -5387,3 +5383,7 @@ msgstr "وہ اسٹاک جو کسی اور جگہ پر نہیں۔ فروخت، �
 #: view/adminhtml/templates/admin/reports/shrinkage.php:102
 msgid "Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates."
 msgstr "انہی تاریخوں میں خالص فروخت (فروخت منفی منسوخیاں اور ریفنڈ) کے حصے کے طور پر ریٹیل نقصان۔"
+
+#: Etc/Configs.php:60
+msgid "Users with these roles must pick a reason when they change stock by hand."
+msgstr "ان رولز والے صارفین کو ہاتھ سے اسٹاک بدلتے وقت وجہ چننی ہوگی۔"

@@ -371,10 +371,6 @@ msgstr ""
 msgid "Reason required for"
 msgstr ""
 
-#: Etc/Configs.php:60
-msgid "Users with these roles must pick a reason when they change stock by hand. Other users may add one."
-msgstr ""
-
 #: Etc/Configs.php:66
 msgid "Approval above quantity"
 msgstr ""
@@ -5387,3 +5383,7 @@ msgstr "Stock qui n’est à aucun autre emplacement. Les ventes, remboursements
 #: view/adminhtml/templates/admin/reports/shrinkage.php:102
 msgid "Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates."
 msgstr "Perte au prix de vente en part des ventes nettes (ventes moins annulations et remboursements) sur les mêmes dates."
+
+#: Etc/Configs.php:60
+msgid "Users with these roles must pick a reason when they change stock by hand."
+msgstr "Les utilisateurs ayant ces rôles doivent choisir un motif lorsqu’ils modifient le stock à la main."
