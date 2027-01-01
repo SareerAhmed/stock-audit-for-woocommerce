@@ -58,6 +58,24 @@ class AdminPagesTest extends TestCase {
 	}
 
 	/**
+	 * Every settings section shows its name and what it is for.
+	 *
+	 * @return void
+	 */
+	public function test_settings_sections_have_descriptions() {
+		$labels       = \EXT_SIA\Etc\Configs::getSectionLabels();
+		$descriptions = \EXT_SIA\Etc\Configs::getSectionDescriptions();
+		$this->assertSame( array_keys( $labels ), array_keys( $descriptions ) );
+		$_GET['section'] = 'retention';
+		ob_start();
+		\EXT_SIA\Core\Woo\WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->settings_tab();
+		$html = (string) ob_get_clean();
+		unset( $_GET['section'] );
+		$this->assertStringContainsString( '<h2>' . esc_html( $labels['retention'] ) . '</h2>', $html );
+		$this->assertStringContainsString( esc_html( $descriptions['retention'] ), $html );
+	}
+
+	/**
 	 * Help tips: WooCommerce markup, escaped, keyboard reachable; settings
 	 * fields show their help as a tip, not as a paragraph.
 	 *

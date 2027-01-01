@@ -124,6 +124,13 @@ class WooSettingsTab {
 		}
 		echo '</ul><br class="clear" />';
 
+		// Section heading and what it is for, as WooCommerce's own settings sections show them.
+		$descriptions = \EXT_SIA\Etc\Configs::getSectionDescriptions();
+		echo '<h2>' . esc_html( $sections[ $current ] ) . '</h2>';
+		if ( ! empty( $descriptions[ $current ] ) ) {
+			echo '<div id="' . esc_attr( 'ext-sia-' . $current . '-description' ) . '"><p>' . esc_html( $descriptions[ $current ] ) . '</p></div>';
+		}
+
 		if ( isset( $renderable[ $current ] ) ) {
 			echo '<input type="hidden" name="ext_sia_settings_section" value="' . esc_attr( $current ) . '" />';
 			// Field classes escape every attribute and text node they output.

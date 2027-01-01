@@ -46,6 +46,22 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 	}
 
 	/**
+	 * What each settings section is for, shown under its heading.
+	 *
+	 * @return array<string, string> Section key => description.
+	 */
+	public static function getSectionDescriptions() {
+		return array(
+			'reasons_and_approvals' => __( 'Decide who must give a reason when stock is changed by hand, and which adjustments wait for approval before stock changes. Every reason is saved on the ledger line.', 'stock-audit-for-woocommerce' ),
+			'counts'                => __( 'Rules for physical stock counts: when a counted line is sent for a recount, whether a second person must do the recount, and when a count with large differences sends an alert.', 'stock-audit-for-woocommerce' ),
+			'alerts'                => __( 'Which stock changes are flagged on the Stock Anomalies page, your business hours, and where alerts are sent: email, Slack or a webhook, at once or as a daily or weekly digest.', 'stock-audit-for-woocommerce' ),
+			'background_checks'     => __( 'How often live stock is compared with the ledger to find changes made straight in the database, outside WordPress. A change found is written to the ledger and flagged.', 'stock-audit-for-woocommerce' ),
+			'history_rebuild'       => __( 'When the plugin is activated, it can read your past orders and rebuild their sales and refunds, so reports have history from the first day. It runs in the background and never changes stock.', 'stock-audit-for-woocommerce' ),
+			'retention'             => __( 'How long detailed ledger lines are kept: forever, or for a set number of months. Older lines are then summarised into monthly totals, so reports, opening balances and stock as of a date keep working.', 'stock-audit-for-woocommerce' ),
+		);
+	}
+
+	/**
 	 * Every settings section and field definition.
 	 *
 	 * @return array<string, mixed>

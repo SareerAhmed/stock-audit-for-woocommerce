@@ -20,6 +20,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 <div class="wrap ext-sia-page ext-sia-tools-page"<?php echo $ext_sia_running ? ' data-refresh="3000"' : ''; ?>>
 	<h1 class="wp-heading-inline"><?php esc_html_e( 'Stock Audit Tools', 'stock-audit-for-woocommerce' ); ?></h1>
 	<hr class="wp-header-end">
+	<p class="description"><?php esc_html_e( 'Jobs that run in the background and files you take out of the plugin: rebuild past history from your orders, check the database for stock changed outside WordPress, email reports on a schedule, and download your exports.', 'stock-audit-for-woocommerce' ); ?></p>
 
 	<?php if ( $data['error'] ) : ?>
 		<div class="notice notice-error inline"><p><?php echo esc_html( $data['error'] ); ?></p></div>

@@ -367,185 +367,185 @@ msgstr ""
 msgid "Retention"
 msgstr ""
 
-#: Etc/Configs.php:59
+#: Etc/Configs.php:75
 msgid "Reason required for"
 msgstr ""
 
-#: Etc/Configs.php:66
+#: Etc/Configs.php:82
 msgid "Approval above quantity"
 msgstr ""
 
-#: Etc/Configs.php:74
+#: Etc/Configs.php:90
 msgid "Approval above value"
 msgstr ""
 
-#: Etc/Configs.php:85
+#: Etc/Configs.php:101
 msgid "Ask for recounts"
 msgstr ""
 
-#: Etc/Configs.php:86
+#: Etc/Configs.php:102
 msgid "Request a recount when a counted line differs from the expected quantity by more than the tolerance."
 msgstr ""
 
-#: Etc/Configs.php:91
+#: Etc/Configs.php:107
 msgid "Recount tolerance (units)"
 msgstr ""
 
-#: Etc/Configs.php:98
+#: Etc/Configs.php:114
 msgid "Recount by a second counter"
 msgstr ""
 
-#: Etc/Configs.php:99
+#: Etc/Configs.php:115
 msgid "The recount must be done by a different staff member."
 msgstr ""
 
-#: Etc/Configs.php:104
+#: Etc/Configs.php:120
 msgid "Variance alert above value"
 msgstr ""
 
-#: Etc/Configs.php:105
+#: Etc/Configs.php:121
 msgid "Send an alert when a count differs by more than this value at cost. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:115
+#: Etc/Configs.php:131
 msgid "Flag adjustments above quantity"
 msgstr ""
 
-#: Etc/Configs.php:116
-#: Etc/Configs.php:124
+#: Etc/Configs.php:132
+#: Etc/Configs.php:140
 msgid "0 turns this check off."
 msgstr ""
 
-#: Etc/Configs.php:123
+#: Etc/Configs.php:139
 msgid "Flag adjustments above value"
 msgstr ""
 
-#: Etc/Configs.php:131
+#: Etc/Configs.php:147
 msgid "Business days"
 msgstr ""
 
-#: Etc/Configs.php:137
+#: Etc/Configs.php:153
 msgid "Business hours from"
 msgstr ""
 
-#: Etc/Configs.php:138
+#: Etc/Configs.php:154
 msgid "Store time, 24-hour format (HH:MM). Changes outside business hours are flagged."
 msgstr ""
 
-#: Etc/Configs.php:144
+#: Etc/Configs.php:160
 msgid "Business hours to"
 msgstr ""
 
-#: Etc/Configs.php:150
+#: Etc/Configs.php:166
 msgid "Repeated adjustments: count"
 msgstr ""
 
-#: Etc/Configs.php:151
+#: Etc/Configs.php:167
 msgid "Flag when one user adjusts the same product this many times within the window."
 msgstr ""
 
-#: Etc/Configs.php:157
+#: Etc/Configs.php:173
 msgid "Repeated adjustments: window (hours)"
 msgstr ""
 
-#: Etc/Configs.php:163
+#: Etc/Configs.php:179
 msgid "Send alerts"
 msgstr ""
 
-#: Etc/Configs.php:166
+#: Etc/Configs.php:182
 msgid "At once"
 msgstr ""
 
-#: Etc/Configs.php:167
+#: Etc/Configs.php:183
 msgid "Daily digest"
 msgstr ""
 
-#: Etc/Configs.php:168
+#: Etc/Configs.php:184
 msgid "Weekly digest"
 msgstr ""
 
-#: Etc/Configs.php:173
+#: Etc/Configs.php:189
 msgid "Alert email recipients"
 msgstr ""
 
-#: Etc/Configs.php:174
+#: Etc/Configs.php:190
 msgid "One address per line. Empty sends to the site admin email."
 msgstr ""
 
-#: Etc/Configs.php:180
+#: Etc/Configs.php:196
 msgid "Slack webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:181
+#: Etc/Configs.php:197
 msgid "Optional. Alerts are posted only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:186
+#: Etc/Configs.php:202
 msgid "Webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:187
+#: Etc/Configs.php:203
 msgid "Optional. Alerts are sent as JSON only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:195
+#: Etc/Configs.php:211
 #: Services/Status/StatusReport.php:93
-#: view/adminhtml/templates/admin/tools/page.php:55
+#: view/adminhtml/templates/admin/tools/page.php:56
 msgid "Direct database check"
 msgstr "Contrôle direct de la base de données"
 
-#: Etc/Configs.php:196
+#: Etc/Configs.php:212
 msgid "How often to compare live stock with the ledger to find changes made directly in the database."
 msgstr ""
 
-#: Etc/Configs.php:199
+#: Etc/Configs.php:215
 msgid "Off"
 msgstr ""
 
-#: Etc/Configs.php:200
+#: Etc/Configs.php:216
 msgid "Hourly"
 msgstr ""
 
-#: Etc/Configs.php:201
+#: Etc/Configs.php:217
 msgid "Twice a day"
 msgstr ""
 
-#: Etc/Configs.php:202
+#: Etc/Configs.php:218
 msgid "Daily"
 msgstr ""
 
-#: Etc/Configs.php:210
-#: view/adminhtml/templates/admin/tools/page.php:30
+#: Etc/Configs.php:226
+#: view/adminhtml/templates/admin/tools/page.php:31
 msgid "Rebuild past history"
 msgstr "Reconstruire l'historique"
 
-#: Etc/Configs.php:211
+#: Etc/Configs.php:227
 msgid "On activation, rebuild past sales and refunds from WooCommerce order notes in the background."
 msgstr ""
 
-#: Etc/Configs.php:216
+#: Etc/Configs.php:232
 msgid "Months to rebuild"
 msgstr ""
 
-#: Etc/Configs.php:226
+#: Etc/Configs.php:242
 msgid "Keep history"
 msgstr ""
 
 #. translators: %d: months
-#: Etc/Configs.php:229
+#: Etc/Configs.php:245
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
 msgstr ""
 
-#: Etc/Configs.php:230
+#: Etc/Configs.php:246
 msgid "For a set period"
 msgstr ""
 
-#: Etc/Configs.php:235
+#: Etc/Configs.php:251
 msgid "Keep detailed lines for (months)"
 msgstr ""
 
-#: Etc/Configs.php:236
+#: Etc/Configs.php:252
 msgid "Older lines are summarised into monthly totals so reports still work."
 msgstr ""
 
@@ -1700,8 +1700,8 @@ msgid "Scheduled stock reports"
 msgstr ""
 
 #: Services/Privacy/PrivacyService.php:329
-#: view/adminhtml/templates/admin/tools/page.php:67
-#: view/adminhtml/templates/admin/tools/page.php:123
+#: view/adminhtml/templates/admin/tools/page.php:68
+#: view/adminhtml/templates/admin/tools/page.php:124
 msgid "Report"
 msgstr "Rapport"
 
@@ -2505,7 +2505,7 @@ msgid_plural "The %1$s file is attached (%2$d rows)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/adminhtml/templates/admin/tools/page.php:156
+#: view/adminhtml/templates/admin/tools/page.php:157
 #: view/adminhtml/templates/emails/scheduled-report.php:35
 msgid "Your exports"
 msgstr "Vos exports"
@@ -2647,7 +2647,7 @@ msgid "Add photo"
 msgstr ""
 
 #: view/adminhtml/templates/admin/adjustments/form.php:122
-#: view/adminhtml/templates/admin/tools/page.php:109
+#: view/adminhtml/templates/admin/tools/page.php:110
 #: view/adminhtml/templates/product/reason-fields.php:45
 #: view/adminhtml/web/build/admin-app.js:7
 msgid "Remove"
@@ -2703,7 +2703,7 @@ msgstr "Du"
 #: view/adminhtml/templates/admin/ledger/page.php:117
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
-#: view/adminhtml/templates/admin/tools/page.php:68
+#: view/adminhtml/templates/admin/tools/page.php:69
 msgid "To"
 msgstr "Au"
 
@@ -4133,78 +4133,78 @@ msgstr "Hebdomadaire (semaine dernière)"
 msgid "Daily (yesterday)"
 msgstr "Quotidien (hier)"
 
-#: view/adminhtml/templates/admin/tools/page.php:61
+#: view/adminhtml/templates/admin/tools/page.php:62
 msgid "Scheduled reports"
 msgstr "Rapports planifiés"
 
-#: view/adminhtml/templates/admin/tools/page.php:62
+#: view/adminhtml/templates/admin/tools/page.php:63
 msgid "Reports emailed as attachments at 07:00 store time, each covering the period that just ended (a valuation is the stock at its end). For example a monthly period report for your accountant."
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:69
+#: view/adminhtml/templates/admin/tools/page.php:70
 msgid "Next / last"
 msgstr "Prochain / dernier"
 
 #. translators: 1: date, 2: sent or failed
-#: view/adminhtml/templates/admin/tools/page.php:98
+#: view/adminhtml/templates/admin/tools/page.php:99
 #, js-format,php-format
 msgid "Last: %1$s (%2$s)"
 msgstr "Dernier : %1$s (%2$s)"
 
-#: view/adminhtml/templates/admin/tools/page.php:100
+#: view/adminhtml/templates/admin/tools/page.php:101
 msgid "failed"
 msgstr "échec"
 
-#: view/adminhtml/templates/admin/tools/page.php:100
+#: view/adminhtml/templates/admin/tools/page.php:101
 msgid "sent"
 msgstr "envoyé"
 
-#: view/adminhtml/templates/admin/tools/page.php:108
+#: view/adminhtml/templates/admin/tools/page.php:109
 msgid "Sent."
 msgstr "Envoyé."
 
-#: view/adminhtml/templates/admin/tools/page.php:108
+#: view/adminhtml/templates/admin/tools/page.php:109
 msgid "Send now"
 msgstr "Envoyer maintenant"
 
-#: view/adminhtml/templates/admin/tools/page.php:117
+#: view/adminhtml/templates/admin/tools/page.php:118
 msgid "Add a report"
 msgstr "Ajouter un rapport"
 
-#: view/adminhtml/templates/admin/tools/page.php:124
+#: view/adminhtml/templates/admin/tools/page.php:125
 msgid "Format"
 msgstr "Format"
 
-#: view/adminhtml/templates/admin/tools/page.php:125
+#: view/adminhtml/templates/admin/tools/page.php:126
 msgid "How often"
 msgstr "Fréquence"
 
-#: view/adminhtml/templates/admin/tools/page.php:140
+#: view/adminhtml/templates/admin/tools/page.php:141
 msgid "Email addresses"
 msgstr "Adresses e-mail"
 
-#: view/adminhtml/templates/admin/tools/page.php:142
+#: view/adminhtml/templates/admin/tools/page.php:143
 msgid "One per line or separated by commas."
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:145
+#: view/adminhtml/templates/admin/tools/page.php:146
 msgid "And everyone with these roles"
 msgstr "Et toutes les personnes ayant ces rôles"
 
-#: view/adminhtml/templates/admin/tools/page.php:118
+#: view/adminhtml/templates/admin/tools/page.php:119
 msgid "Scheduled report added."
 msgstr "Rapport planifié ajouté."
 
-#: view/adminhtml/templates/admin/tools/page.php:150
+#: view/adminhtml/templates/admin/tools/page.php:151
 msgid "Add scheduled report"
 msgstr "Ajouter un rapport planifié"
 
-#: view/adminhtml/templates/admin/tools/page.php:159
+#: view/adminhtml/templates/admin/tools/page.php:160
 msgid "No exports yet."
 msgstr "Aucun export pour l'instant."
 
 #. translators: %s: rows
-#: view/adminhtml/templates/admin/tools/page.php:174
+#: view/adminhtml/templates/admin/tools/page.php:175
 #, js-format,php-format
 msgid "%s rows"
 msgstr "%s lignes"
@@ -4435,33 +4435,33 @@ msgstr "Obligatoire. Conservé avec l'alerte."
 msgid "Marked as reviewed."
 msgstr "Marqué comme vérifié."
 
-#: view/adminhtml/templates/admin/tools/page.php:31
+#: view/adminhtml/templates/admin/tools/page.php:32
 msgid "Adds the sales, cancellations, order edits and refunds from before the plugin was installed, read from your orders, so reports have history from day one. Each product starts with a \"Rebuilt opening balance\" worked back from later stock. Running it again replaces the rebuilt lines; lines recorded live are never touched."
 msgstr ""
 
 #. translators: 1: start date, 2: end date
-#: view/adminhtml/templates/admin/tools/page.php:40
+#: view/adminhtml/templates/admin/tools/page.php:41
 #, js-format,php-format
 msgid "Rebuilt from %1$s to %2$s (when the live ledger starts)."
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:45
+#: view/adminhtml/templates/admin/tools/page.php:46
 msgid "Months back"
 msgstr "Mois en arrière"
 
-#: view/adminhtml/templates/admin/tools/page.php:49
+#: view/adminhtml/templates/admin/tools/page.php:50
 msgid "Rebuild again"
 msgstr "Reconstruire à nouveau"
 
-#: view/adminhtml/templates/admin/tools/page.php:49
+#: view/adminhtml/templates/admin/tools/page.php:50
 msgid "Rebuild history"
 msgstr "Reconstruire l'historique"
 
-#: view/adminhtml/templates/admin/tools/page.php:56
+#: view/adminhtml/templates/admin/tools/page.php:57
 msgid "Compares every product's stock with the ledger to find changes made outside WordPress, such as a direct SQL update. It also runs in the background on the interval in the settings."
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:57
+#: view/adminhtml/templates/admin/tools/page.php:58
 msgid "Run the check now"
 msgstr "Lancer le contrôle maintenant"
 
@@ -4720,11 +4720,11 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:109
+#: view/adminhtml/templates/admin/tools/page.php:110
 msgid "Remove this scheduled report?"
 msgstr ""
 
-#: view/adminhtml/templates/admin/tools/page.php:157
+#: view/adminhtml/templates/admin/tools/page.php:158
 msgid "Files from the Export menus on the ledger and report pages, kept for 7 days."
 msgstr ""
 
@@ -4776,11 +4776,11 @@ msgstr ""
 msgid "Type at least one counted quantity."
 msgstr ""
 
-#: Etc/Configs.php:67
+#: Etc/Configs.php:83
 msgid "Adjustments that change more units than this wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr "Les ajustements qui modifient plus d’unités que cette valeur attendent une approbation. Les utilisateurs autorisés à approuver (par défaut les administrateurs et les gérants de boutique) appliquent leurs propres ajustements immédiatement. 0 désactive cette option."
 
-#: Etc/Configs.php:75
+#: Etc/Configs.php:91
 msgid "Adjustments worth more than this at cost wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr "Les ajustements dont la valeur au coût dépasse ce montant attendent une approbation. Les utilisateurs autorisés à approuver (par défaut les administrateurs et les gérants de boutique) appliquent leurs propres ajustements immédiatement. 0 désactive cette option."
 
@@ -4817,31 +4817,31 @@ msgid "The product was not saved. %s"
 msgstr "Le produit n’a pas été enregistré. %s"
 
 #. translators: 1: field label, 2: the value that was kept
-#: Core/Woo/WooSettingsTab.php:198
+#: Core/Woo/WooSettingsTab.php:205
 #, php-format
 msgid "%1$s: enter a time as HH:MM in 24-hour format, for example 09:00. The saved value %2$s was kept."
 msgstr "%1$s : saisissez une heure au format HH:MM sur 24 heures, par exemple 09:00. La valeur enregistrée %2$s a été conservée."
 
 #. translators: 1: field label, 2: comma-separated invalid addresses
-#: Core/Woo/WooSettingsTab.php:216
+#: Core/Woo/WooSettingsTab.php:223
 #, php-format
 msgid "%1$s: these are not valid email addresses and were removed: %2$s"
 msgstr "%1$s : ces adresses e-mail ne sont pas valides et ont été retirées : %2$s"
 
 #. translators: 1: field label, 2: the value that was kept
-#: Core/Woo/WooSettingsTab.php:226
+#: Core/Woo/WooSettingsTab.php:233
 #, php-format
 msgid "%1$s: enter a number. The saved value %2$s was kept."
 msgstr "%1$s : saisissez un nombre. La valeur enregistrée %2$s a été conservée."
 
 #. translators: 1: field label, 2: lowest value allowed
-#: Core/Woo/WooSettingsTab.php:233
+#: Core/Woo/WooSettingsTab.php:240
 #, php-format
 msgid "%1$s: the lowest value allowed is %2$s, so %2$s was saved."
 msgstr "%1$s : la valeur minimale autorisée est %2$s, donc %2$s a été enregistré."
 
 #. translators: 1: field label, 2: highest value allowed
-#: Core/Woo/WooSettingsTab.php:238
+#: Core/Woo/WooSettingsTab.php:245
 #, php-format
 msgid "%1$s: the highest value allowed is %2$s, so %2$s was saved."
 msgstr "%1$s : la valeur maximale autorisée est %2$s, donc %2$s a été enregistré."
@@ -5360,19 +5360,19 @@ msgstr "Unités trouvées en plus moins unités manquantes, valorisées au coût
 msgid "Share of counted lines with no difference."
 msgstr "Part des lignes comptées sans écart."
 
-#: view/adminhtml/templates/admin/tools/page.php:45
+#: view/adminhtml/templates/admin/tools/page.php:46
 msgid "How many months of past orders to read. More months take longer; it runs in the background."
 msgstr "Combien de mois de commandes passées lire. Plus de mois prend plus de temps ; cela tourne en arrière-plan."
 
-#: view/adminhtml/templates/admin/tools/page.php:69
+#: view/adminhtml/templates/admin/tools/page.php:70
 msgid "When the report is sent next, and when it was last sent."
 msgstr "Quand le rapport sera envoyé la prochaine fois, et quand il l’a été la dernière fois."
 
-#: view/adminhtml/templates/admin/tools/page.php:140
+#: view/adminhtml/templates/admin/tools/page.php:141
 msgid "One per line or separated by commas. The report file is attached to the email."
 msgstr "Une par ligne ou séparées par des virgules. Le fichier du rapport est joint à l’e-mail."
 
-#: view/adminhtml/templates/admin/tools/page.php:156
+#: view/adminhtml/templates/admin/tools/page.php:157
 msgid "Files you exported in the last 7 days. Older files are deleted on their own."
 msgstr "Fichiers exportés ces 7 derniers jours. Les fichiers plus anciens sont supprimés automatiquement."
 
@@ -5384,6 +5384,34 @@ msgstr "Stock qui n’est à aucun autre emplacement. Les ventes, remboursements
 msgid "Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates."
 msgstr "Perte au prix de vente en part des ventes nettes (ventes moins annulations et remboursements) sur les mêmes dates."
 
-#: Etc/Configs.php:60
+#: Etc/Configs.php:76
 msgid "Users with these roles must pick a reason when they change stock by hand."
 msgstr "Les utilisateurs ayant ces rôles doivent choisir un motif lorsqu’ils modifient le stock à la main."
+
+#: Etc/Configs.php:55
+msgid "Decide who must give a reason when stock is changed by hand, and which adjustments wait for approval before stock changes. Every reason is saved on the ledger line."
+msgstr "Choisissez qui doit donner un motif lorsque le stock est modifié à la main, et quels ajustements attendent une approbation avant de modifier le stock. Chaque motif est enregistré sur la ligne du registre."
+
+#: Etc/Configs.php:56
+msgid "Rules for physical stock counts: when a counted line is sent for a recount, whether a second person must do the recount, and when a count with large differences sends an alert."
+msgstr "Règles des inventaires physiques : quand une ligne comptée part en recomptage, si une deuxième personne doit recompter, et quand un inventaire avec de gros écarts envoie une alerte."
+
+#: Etc/Configs.php:57
+msgid "Which stock changes are flagged on the Stock Anomalies page, your business hours, and where alerts are sent: email, Slack or a webhook, at once or as a daily or weekly digest."
+msgstr "Quels changements de stock sont signalés sur la page Anomalies de stock, vos heures d’ouverture, et où les alertes sont envoyées : e-mail, Slack ou webhook, immédiatement ou en résumé quotidien ou hebdomadaire."
+
+#: Etc/Configs.php:58
+msgid "How often live stock is compared with the ledger to find changes made straight in the database, outside WordPress. A change found is written to the ledger and flagged."
+msgstr "À quelle fréquence le stock réel est comparé au registre pour trouver les modifications faites directement dans la base, hors de WordPress. Une modification trouvée est écrite au registre et signalée."
+
+#: Etc/Configs.php:59
+msgid "When the plugin is activated, it can read your past orders and rebuild their sales and refunds, so reports have history from the first day. It runs in the background and never changes stock."
+msgstr "À l’activation, l’extension peut lire vos commandes passées et reconstituer leurs ventes et remboursements, pour que les rapports aient un historique dès le premier jour. Cela tourne en arrière-plan et ne modifie jamais le stock."
+
+#: Etc/Configs.php:60
+msgid "How long detailed ledger lines are kept: forever, or for a set number of months. Older lines are then summarised into monthly totals, so reports, opening balances and stock as of a date keep working."
+msgstr "Combien de temps les lignes détaillées du registre sont gardées : toujours, ou un nombre de mois défini. Les lignes plus anciennes sont alors résumées en totaux mensuels, et les rapports, soldes d’ouverture et stock à une date continuent de fonctionner."
+
+#: view/adminhtml/templates/admin/tools/page.php:23
+msgid "Jobs that run in the background and files you take out of the plugin: rebuild past history from your orders, check the database for stock changed outside WordPress, email reports on a schedule, and download your exports."
+msgstr "Les tâches en arrière-plan et les fichiers que vous sortez de l’extension : reconstituer l’historique depuis vos commandes, vérifier la base pour le stock modifié hors de WordPress, envoyer des rapports par e-mail selon un planning, et télécharger vos exports."
