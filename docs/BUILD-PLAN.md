@@ -87,7 +87,7 @@ stock-audit-for-woocommerce/
 │       └── RecipientList.php             [new]  emails / roles for alerts and scheduled reports
 │
 ├── Controllers/                          hook listeners & screens (static init() pattern)
-│   ├── BackendController.php             [ref]  admin menu pages (React mount points), notices, plugin links
+│   ├── BackendController.php             [ref]  admin menu pages (server-rendered, see 5.21), notices, plugin links
 │   ├── StockCaptureController.php        [new]  7.1 — every WC stock hook → Ledger\LedgerWriter
 │   ├── PriceCaptureController.php        [new]  7.7 — price/sale/date/cost changes → PriceHistory
 │   ├── ProductController.php             [new]  7.1/7.2 — reason fields (product, variation, quick & bulk
@@ -213,7 +213,6 @@ stock-audit-for-woocommerce/
 ├── view/
 │   └── adminhtml/
 │       ├── templates/                    PHP templates via Core\View::admin()
-│       │   ├── app/root.php              React mount point for each admin page
 │       │   ├── count/screen.php          full-screen count shell
 │       │   ├── product/reason-fields.php, product/variation-reason-fields.php,
 │       │   │   product/quick-edit-reason.php, product/bulk-edit-reason.php,
@@ -227,7 +226,7 @@ stock-audit-for-woocommerce/
 │           ├── js/                       ajax-utils.js [ref], product-reason.js, quick-bulk-edit.js,
 │           │                             order-movements.js (plain jQuery, reference style)
 │           ├── images/
-│           ├── src/                      [new-pattern] N1 — React sources (not shipped)
+│           ├── src/                      [new-pattern] N1 — plain JS sources (not shipped)
 │           │   ├── admin/                index.js, pages/{Ledger,Adjustments,Counts,Variance,Period,
 │           │   │                         Valuation,Shrinkage,Anomalies,Reasons,Reports,Tools}.js,
 │           │   │                         components/, api/, store/
@@ -246,9 +245,9 @@ stock-audit-for-woocommerce/
     └── load/                             seed 1–5M lines / 50k products scripts
 ```
 
-### 2.1 Admin pages (SPEC 11.1: React, WooCommerce navigation)
+### 2.1 Admin pages (SPEC 11.1: WooCommerce navigation; PHP-rendered since 2026-12-17, see 5.21)
 
-All registered in `BackendController::registerPages()` (called from `Plugin::onAdminMenu()`) as submenus of **WooCommerce**, and connected to the WooCommerce admin header with `wc_admin_connect_page()` (verify) so they look like WooCommerce screens. Each renders `view/adminhtml/templates/app/root.php` and loads the `admin` React bundle with a `page` prop.
+All registered in `BackendController::registerPages()` (called from `Plugin::onAdminMenu()`) as submenus of **WooCommerce**, and connected to the WooCommerce admin header with `wc_admin_connect_page()` (verify) so they look like WooCommerce screens. Each is rendered in PHP by its `Controllers/Admin/*Page.php` class and templates under `view/adminhtml/templates/admin/`, with the plain JavaScript `admin` bundle (5.21).
 
 | Page slug | Title | Capability |
 |---|---|---|
@@ -365,15 +364,15 @@ There is deliberately no CLI command that edits or deletes a ledger line (7.1 ac
 
 | SPEC | Controllers | Services | Models | UI |
 |---|---|---|---|---|
-| 7.1 Ledger | StockCaptureController, ProductController (panel), OrderController, ImportController, Rest\LedgerController | Ledger/*, Anomalies/DirectDbCheck, History/* | Ledger, Events | React `Ledger` page; product/order templates |
-| 7.2 Reasons & adjustments | ProductController, Rest\ReasonsController, Rest\AdjustmentsController | Reasons/*, Adjustments/* | Reasons, Adjustments, AdjustmentLines | React `Adjustments`, `Reasons`; jQuery product/quick/bulk reason fields |
-| 7.3 Counts | CountScreenController, Rest\CountsController | Counts/* | Counts, CountLines, CountScans | React `Counts` + `count` app |
-| 7.4 Variance | Rest\ReportsController | Reports/VarianceReport | (reads counts) | React `Reports/Variance` |
-| 7.5 Shrinkage | Rest\ReportsController | Reports/ShrinkageReport | (reads ledger) | React `Reports/Shrinkage` |
-| 7.6 Valuation & cost | ProductController (cost field) | Cost/*, Reports/ValuationReport, Reports/StockAsOf | — | React `Reports/Valuation` |
+| 7.1 Ledger | StockCaptureController, ProductController (panel), OrderController, ImportController, Rest\LedgerController | Ledger/*, Anomalies/DirectDbCheck, History/* | Ledger, Events | `Admin\LedgerPage` (5.21); product/order templates |
+| 7.2 Reasons & adjustments | ProductController, Rest\ReasonsController, Rest\AdjustmentsController | Reasons/*, Adjustments/* | Reasons, Adjustments, AdjustmentLines | `Admin\AdjustmentsPage` (5.21); jQuery product/quick/bulk reason fields |
+| 7.3 Counts | CountScreenController, Rest\CountsController | Counts/* | Counts, CountLines, CountScans | `Admin\CountsPage` + count page (5.20, 5.21) |
+| 7.4 Variance | Rest\ReportsController | Reports/VarianceReport | (reads counts) | `Admin\ReportsPage` variance tab |
+| 7.5 Shrinkage | Rest\ReportsController | Reports/ShrinkageReport | (reads ledger) | `Admin\ReportsPage` shrinkage tab |
+| 7.6 Valuation & cost | ProductController (cost field) | Cost/*, Reports/ValuationReport, Reports/StockAsOf | — | `Admin\ReportsPage` valuation tab |
 | 7.7 Price & cost history | PriceCaptureController, ProductController (chart) | Reports/PriceHistoryReport | PriceHistory | product panel chart |
-| 7.8 Anomalies & alerts | Rest\AnomaliesController | Anomalies/*, Alerts/* | Anomalies | React `Anomalies` |
-| 7.9 Reports & exports | Rest\ExportsController, Rest\SchedulesController | Exports/* | Exports, ReportsSchedule | React `Reports` |
+| 7.8 Anomalies & alerts | Rest\AnomaliesController | Anomalies/*, Alerts/* | Anomalies | `Admin\AnomaliesPage` |
+| 7.9 Reports & exports | Rest\ExportsController, Rest\SchedulesController | Exports/* | Exports, ReportsSchedule | `Admin\ReportsPage`, `Admin\ToolsPage` |
 | 7.10 Permissions | (all) | Core\Capabilities, Core\Installer | — | — |
 | 7.11 Settings | Core/Woo tab | SettingsReader | `ext_sia_settings` option | WC Settings tab |
 | 7.12 Compatibility | StatusController, PrivacyController, IntegrationsController | Integrations/*, Retention/* | PeriodTotals | — |
@@ -384,7 +383,7 @@ There is deliberately no CLI command that edits or deletes a ledger line (7.1 ac
 
 Each is added in the reference's style: namespaced PascalCase class, one file per class, static `init()` entry, doc-blocks, phpcs ignores with reasons, literal text domain.
 
-- **N1 React admin with `@wordpress/scripts`.** Sources in `view/adminhtml/web/src/{admin,count}/`, output in `view/adminhtml/web/build/` (keeps the reference's `view/adminhtml/web/` split). `AssetManager` gains `createScriptFromBuild( 'admin' )` that reads `build/admin.asset.php` for deps + version, and still uses `setLocalizedData()` for boot data (`EXT_SIA_admin` with REST root, `wp_rest` nonce, caps, settings). Uses `@wordpress/components`, `@wordpress/api-fetch`, `@wordpress/data`, `@woocommerce/components` (verify availability as an external). Existing product/order/quick-edit screens stay plain jQuery like the reference.
+- **N1 Admin scripts built with `@wordpress/scripts` (no React since 2026-12-17, 5.21).** Sources in `view/adminhtml/web/src/{admin,count}/`, output in `view/adminhtml/web/build/` (keeps the reference's `view/adminhtml/web/` split). `AssetManager::createScriptFromBuild()` reads the `*.asset.php` file for dependencies (now only `wp-api-fetch` and `wp-i18n`) and version, and `setLocalizedData()` gives the boot data (`EXT_SIA_admin`: currency, locale, time zone for formatting). Pages are PHP templates; the scripts add behaviour to their markup (REST forms and buttons, dialogs, selectWoo selects). Product, order and quick-edit screens stay plain jQuery like the reference.
 - **N2 REST controllers.** `Core\BaseRestController` (extends `WP_REST_Controller`): namespace `ext-sia/v1`, `permission_callback` from a `CAPABILITY` map per route, argument schemas with `sanitize_callback` / `validate_callback`, cursor + page pagination, `SafeError`-mapped `WP_Error`s. `BasePlugin` gets a `rest_api_init` → `onRestApiInit()` dispatch like the other lifecycle methods.
 - **N3 WP-CLI.** `Core\BaseCommand` with helpers for `--format`, progress bars and confirmation; commands in `Cli/`; registered in the bootstrap only under WP-CLI.
 - **N4 PDF and XLSX.** Options: (a) bundle `dompdf` (PDF) + a small XLSX writer (OpenSpout) via Composer, **prefixed with Strauss** into `assets/vendor/` under `EXT_SIA\Vendor\…` so they cannot clash with other plugins; (b) write our own minimal XLSX (ZipArchive + XML) and use dompdf only. Recommendation: (a). This is the only runtime Composer use; plugin classes keep the reference autoloader.
@@ -392,7 +391,7 @@ Each is added in the reference's style: namespaced PascalCase class, one file pe
 - **N6 Action Scheduler.** `Core\Scheduler` wraps `as_enqueue_async_action` / `as_schedule_recurring_action` / `as_unschedule_all_actions` with group `ext_sia`; callbacks registered in the bootstrap like `fme_aipig_prune_vto_quota`. Replaces WP-Cron for all background work (rebuild, DB check, bulk adjust batches, exports, digests, scheduled counts, retention).
 - **N7 Capabilities and role.** `Core\Capabilities` constants; `Installer` grants all to `administrator` and `shop_manager`, creates `ext_sia_stock_counter` with `read` + `ext_sia_count_stock`. `Uninstaller` removes caps/role only when the merchant chose "remove data".
 - **N8 Emails.** Alerts and scheduled reports as `WC_Email` subclasses (`Services/Alerts/EmailChannel.php`) with templates in `view/adminhtml/templates/emails/`, so they appear in WooCommerce → Settings → Emails.
-- **N9 JS translations.** `wp_set_script_translations()` for the React bundles (JSON files in `languages/`); the jQuery files keep the reference's localized `i18n` array. 20+ locales required by SPEC 7.12.
+- **N9 JS translations.** `wp_set_script_translations()` for the built bundles (JSON files in `languages/`); the jQuery files keep the reference's localized `i18n` array. 20+ locales required by SPEC 7.12.
 - **N10 Admin pages.** The reference has no menu pages; we add WooCommerce submenus (section 2.1) through `Plugin::onAdminMenu()` → `BackendController::registerPages()`.
 - **N11 Tooling and tests.** `composer.json` (dev: `wp-coding-standards/wpcs`, `woocommerce/woocommerce-sniffs`, `phpcompatibility/phpcompatibility-wp`, `phpunit/phpunit`, `yoast/phpunit-polyfills`; scripts `lint`, `phpcs`, `phpcbf`, `test`), `package.json` (`build`, `start`, `lint:js`, `test:e2e`, `makepot`, `makejson`), `phpcs.xml.dist`, `phpunit.xml.dist`, `playwright.config.js`, `tests/`. `.distignore` keeps dev files out of the release zip.
 - **N12 Status / Site Health / Privacy.** `woocommerce_system_status_report` section, `site_status_tests`, `wp_privacy_personal_data_exporters` / `erasers` (erase = set `user_id` to 0 and drop user-identifying notes; quantities stay).
@@ -430,7 +429,7 @@ The owner accepted every proposal in the table above. The binding choices:
 
 - **C1/C2:** namespace `SIA`; constants `SIA_*`; options, hooks, AJAX actions, tables and handles `ext_sia_*` / `ext-sia-*`.
 - **C3:** keep the reference autoloader for plugin classes. Composer is for dev tools, plus the PDF/XLSX libraries prefixed with Strauss.
-- **C4:** React for the ledger, adjustments, counts, reports, anomalies, tools and the count screen. Settings stay in the WC Settings tab (Core/Woo). Product, order and quick-edit additions stay in jQuery.
+- **C4:** All admin screens (ledger, adjustments, counts, reports, anomalies, tools and the count screen) are PHP-rendered with plain JavaScript; React was removed on 2026-12-17 at the owner's request (count screen 5.20, the rest 5.21). Settings stay in the WC Settings tab (Core/Woo). Product, order and quick-edit additions stay in jQuery.
 - **C5:** REST `ext-sia/v1` for all data; `AjaxRouter` only for small jQuery actions.
 - **C6:** uninstall keeps history unless the merchant chose to remove it.
 - **C7:** each settings field type sanitises its own value on save.
@@ -655,7 +654,7 @@ Decided with the user on 2026-12-15: the user adds the Barcode & QR Code plugin 
 
 - **Retention (`Services/Retention/RetentionService`):** "Keep history: for a set period" (at least 12 months, default "Forever"). Daily (Action Scheduler `ext_sia_retention_run`, only while on), a few months per run, oldest first: a month's movements per product and location are written to `ext_sia_period_totals` (opening, sales, cancellations, refunds, receipts, adjustments, counts, transfers, other, not explained, closing, each in units and at cost, plus cost changes, a no-cost flag and the number of lines; DB version 10 adds the columns the period report needs), and only then are the month's lines deleted. Action `ext_sia_retention_month_trimmed`.
 - **Reports after trimming:** `StockAsOf` uses the latest month total when no kept line is before the moment (closing of a month that has ended, opening of the month the moment falls in); `PeriodReport::movements()` adds the totals of months that lie wholly inside the range. Result (tested): every whole-month period report, every two-month report across the cutoff and every month-end stock and value are the same before and after trimming. Lost by design: single lines, reasons, users, figures inside a trimmed month, and shrinkage / ledger detail for those months.
-- **Uninstall (since M1, extended):** keeps history by default; "Remove all data" drops tables, options, caps, the role, saved views, the cost meta and now the export folder; every site on a network. Deleting a site on a network drops its tables (`wpmu_drop_tables`). New sites get the tables (`wp_initialize_site`). Tables use the site prefix, so each site has its own history.
+- **Uninstall (since M1, extended; changed 2026-12-31, 5.23):** always keeps history; it only removes scheduled actions, on every site of a network. Deleting a site on a network drops its tables (`wpmu_drop_tables`). New sites get the tables (`wp_initialize_site`). Tables use the site prefix, so each site has its own history.
 - **Privacy (`Services/Privacy/PrivacyService`):** exporter lists the user's stock changes (paged 200), price and cost changes, alert reviews and scheduled reports sent to their address. Eraser: user id → 0 (or NULL) in every table that stores one, the user's email, login and name replaced by "[removed]" in the notes of their own lines and reviews, their address taken off scheduled reports, saved views deleted; quantities, dates and reasons stay (`items_retained`). Suggested privacy policy text added.
 - **Status (`Services/Status/StatusReport`):** a "Stock Audit for WooCommerce" section on WooCommerce → Status (included in the copied report) and Site Health → Info: version, DB version, ledger lines (an estimate, so millions are not counted on every view), oldest line, retention, rebuild, database check, overdue and failed background jobs, export folder, active integrations. Site Health tests: tables up to date (critical if not), background jobs overdue by more than 30 minutes (recommended), export folder writable and closed (recommended).
 
@@ -692,6 +691,82 @@ The user chose to print barcode labels from Stock Audit itself instead of depend
 - **PdfWriter:** third argument `$settings` (`paper`, `page_numbers`); existing callers unchanged.
 - **Barcode drawing:** an SVG data URI per label (dompdf's php-svg-lib draws it as vectors). Checked by rendering PDFs to PNG and decoding with zxing-cpp; measured bar widths match the encoder.
 - **Not done:** right-to-left names (Urdu, Arabic) print with unjoined letters, a dompdf limit shared with the other PDFs.
+
+### 5.20 Count page in normal WordPress admin style (2026-12-17)
+
+The owner saw the count page (`admin.php?page=ext-sia-count`) render bare: no admin menu, a plain "Signed in as" line and an unstyled list of counts. He asked for it to look like the plugin's other pages and said React is not needed there ("mujhe react ke koi khas need nhe he, ap isko normal baqi plugin ke trah design karlo").
+
+- **Why it looked bare:** by design (C4 and SPEC 11 "a separate lightweight React page that works full-screen on phones"). `CountScreenController::bodyClass()` added `ext-sia-count-screen`, and `count.scss` hid `#adminmenumain`, `#wpfooter`, admin notices and, on phones, the admin bar. The React picker drew its own minimal header.
+- **Decision (owner's request, changes C4 for this one screen):** the count page is PHP-rendered standard admin markup (`.wrap`, `h1.wp-heading-inline`, `page-title-action`, `notice`, `postbox`, `widefat striped` tables, `subsubsub`, `button`), with the admin menu, admin bar and footer kept on every screen size. SPEC 11's "full-screen" is dropped for this page; everything else in SPEC 7.3 stays (phone and tablet browser, large touch targets, offline queue and retry, camera/USB/Bluetooth scanning, tally and quantity modes, blind mode, recounts).
+- **Files:** `Controllers/CountScreenController.php` (page data, no body class), templates `count/screen.php`, `count/list.php` (counts table), `count/counting.php` (scan box, lines table, quantity dialog), `count/line-row.php`. The `count` bundle is plain JavaScript (no React; dependencies `wp-api-fetch` and `wp-i18n` only): `src/count/index.js`, `Scanner.js` (BarcodeDetector, else the zxing chunk loaded on demand), unchanged `OfflineQueue.js` and `feedback.js`. `CountPicker.js` and `CountScreen.js` removed.
+- **Server-side lines:** the first paint comes from PHP (all of the user's lines, 500 per query, up to 40 pages); the script refreshes every 20 seconds while nothing waits to be sent. The page uses the counter view for everyone, so approvers see a blind count as a counter does. New REST argument `view=counter` on `GET /counts/{id}/lines` gives that view to approvers.
+- **Access:** `CountSession::visibleTo( $id, $user_id )` (approvers: any count; others: counts the REST list shows them). A count the user may not open, or a bad id, shows the list with an error notice.
+- **Reference pattern:** the reference plugin renders its admin screens in PHP templates through `View`; this page now follows that pattern. No new pattern.
+
+### 5.21 All admin pages without React (2026-12-17)
+
+After the count page (5.20) the owner asked to remove React from the whole plugin ("i want to remove all react work here").
+
+- **Decision (owner's request, replaces C4's React part):** every admin page is rendered in PHP with standard wp-admin markup, like the reference plugin's screens: `.wrap`, `h1.wp-heading-inline`, `nav-tab-wrapper` tabs, `subsubsub` views, `tablenav` with `tablenav-pages` paging, `widefat striped` tables, `notice`, `button`, `<dialog>` for small forms. All features stay; the REST routes are unchanged and remain the only write path.
+- **Files:** `Controllers/Admin/{AdminUi,LedgerPage,AdjustmentsPage,CountsPage,ReportsPage,AnomaliesPage,ToolsPage}.php`; templates `view/adminhtml/templates/admin/{ledger,adjustments,counts,reports,anomalies,tools,parts}/`. `BackendController::pageClass()` maps each page key to its class; `renderPage()` calls its `render()`. `templates/app/root.php` and the React sources (`src/admin/pages/`, `components/`, `api.js`, `filters.js`, `countLabels.js`) are removed.
+- **Reads:** a page calls its REST route in-process (`AdminUi::rest()`, `rest_do_request()` as the current user), so the page shows exactly what the API returns, with the same permission checks. Filters, sorting, tabs and paging are GET parameters (links can be shared and bookmarked).
+- **Writes:** generic behaviours in `src/admin/behaviors.js`: a form or button with `data-rest="METHOD /path"` sends JSON through `apiFetch` (the `wp_rest` nonce), shows errors in the form's `.ext-sia-form-error`, then reloads and shows the success text as a notice (`data-success`, `data-then`, `data-confirm`). Dialogs open with `data-open`. Page-specific scripts: `adjust.js`, `transfer.js`, `adder.js`, `count-form.js`, `count-detail.js`, `anomalies.js`.
+- **Charts:** the shrinkage trend is a server-drawn SVG (bars are links to the ledger lines) with a table version under `<details>`.
+- **Enhanced selects:** WooCommerce's own `selectWoo` and `woocommerce_admin_styles` handles (VERIFY-NOTES 5.21).
+- **Nothing kept in React:** no block editor or block checkout UI in the plugin needed it. `@wordpress/scripts` stays only as the build tool.
+- **Reference pattern:** PHP templates through `View`, as in the reference plugin. New pattern only in the small `data-rest` JS layer (noted under N1).
+- **Design polish (2026-12-17, owner: "iske design ache kro button ke color etc alignment etc sabh kuch"):** shared building blocks in `admin.scss`: `.ext-sia-filter-box` (white box, `__grid` of label-above `.ext-sia-field` cells, Apply in the last cell), `.ext-sia-tablenav` (views left, totals and Export right), `.ext-sia-form-row` and `.ext-sia-form-actions`. Exports are one menu per page: `AdminUi::exportMenu( $groups, $row )` renders `admin/parts/export-buttons.php` as a native `<details>` menu with small buttons per report (`AdminUi::exportButtons()` wraps it for one report); `behaviors.js` closes it on an outside click, Escape or a format click. Only one `button-primary` per screen. New pattern: the `<details>` export menu (the reference plugin has no export UI); E2E `08-period-export.spec.js` opens it before choosing a format.
+
+### 5.22 Own storage locations (2026-12-30)
+
+The owner does not want transfers to depend on Extendons Multi Locations ("mujhe Extendons Multi Locations pr depended nhe hona"). Asked and decided on 2026-12-30: own locations; outside stock changes go to the default location; per product, Extendons and own locations can both run; locations are set up on a Locations page and on the product screen.
+
+- **What it is:** simple storage locations (where the stock sits). Stock Audit does not choose a location at checkout. WooCommerce's stock stays the product's total.
+- **Default location = no location.** Each product's default location is the "no location" bucket (`location_id` NULL), so sales, refunds, the product screen, REST, imports and other plugins need no change: they land in the default location as before. Default stock = WooCommerce stock − the sum of the product's other locations. It is labelled "Default location" while own locations exist.
+- **Locations** are posts of a private post type `ext_sia_location` (no UI of WordPress's own; managed on Stock Audit › Stock Locations). Post ids keep them apart from Extendons location ids in `location_id`.
+- **Stock per location:** product meta `_ext_sia_location_stock` = `{ location id: qty }` (other locations only). A key stays at 0 so the product stays "kept there" for counts.
+- **One system per product:** a product with Extendons' "Use Multi Inventory" on is Extendons' (as in 5.15); every other stock-tracking product can use own locations. `StockChanger::locationsFor()` (filter `ext_sia_product_locations`) says which locations a product may use; adjustments and transfers refuse others.
+- **Changes at a location** (adjustment, goods received, count, undo): WooCommerce's stock changes by the same amount (one ledger line tagged with the location), then the meta. A location never goes below 0.
+- **Transfers:** own transfers do not change WooCommerce's stock. They write a `transfer_out` and a `transfer_in` line under one event, the same shape as Extendons transfers (total → total − qty → total), so chains, verify and stock as of a date read them unchanged. Default ↔ location transfers use location 0 in the form and REST (`from` / `to`).
+- **Product screen:** the Inventory tab shows each location's stock; editing a location there moves stock between it and the default location (recorded as a transfer, no reason needed; the product total does not change). Variations get the same fields.
+- **Counts:** a count at an own location covers the products kept there and expects that location's stock; a count without a location stays a whole-store count.
+- **Files:** `PostTypes/LocationPostType.php`, `Services/Locations/OwnLocations.php` (stock, filters, transfers), `Services/Locations/LocationRepository.php`, `Controllers/Admin/LocationsPage.php`, template `admin/locations/page.php`, REST `POST /locations`, `PUT|DELETE /locations/{id}` in `Controllers/Rest/LocationsController.php`, product fields in `Controllers/ProductLocationsController.php` + `product/location-fields.php`.
+- **Reference pattern:** the post type follows the reference plugin's `PostTypes/SmartTemplatePostType.php` (`SLUG()`, `registerPostType()`, `show_ui` false). No new pattern.
+
+### 5.23 No "Remove all data on uninstall" (2026-12-31)
+
+The owner asked to remove the Uninstall setting ("mujhe ye feature nhe chahiye").
+
+- **Decision:** the setting and the Settings › Stock Audit › Uninstall section are gone. Deleting the plugin always keeps the tables, settings, saved views, fallback cost meta, export files, capabilities and the Stock Counter role; it removes only the scheduled actions (every site on a network). An old `uninstall.remove_data` value left in the settings option is ignored.
+- **Why it is safe:** SPEC's own rule "never lose history on uninstall"; reinstalling continues the same ledger. A store that really wants the data gone drops the `{prefix}ext_sia_*` tables and `ext_sia_*` options itself.
+- **Files:** `Etc/Configs.php` (section and field removed), `Core/Uninstaller.php` (delete path removed), `uninstall.php`, `readme.txt`, `InstallerTest` (`test_uninstall_keeps_history` replaces the removal test and its table backup helpers).
+
+### 5.24 Help tips across the plugin (2027-01-01)
+
+The owner asked for tooltips ("implement tool tip"; scope chosen: the whole plugin).
+
+- **Markup:** WooCommerce's own help tip, `wc_help_tip()` (a "?" icon; the text shows on hover and on keyboard focus; `aria-label` for screen readers). `AdminUi::tip()` / `tipHtml()` wrap it; templates call `\EXT_SIA\Controllers\Admin\AdminUi::tip( __( '…' ) )`.
+- **Script:** plugin pages enqueue WooCommerce's tipTip (`wc-jquery-tiptip`, else `jquery-tiptip`) and `src/admin/tips.js` starts it (VERIFY-NOTES 5.23). Settings, product and order screens use WooCommerce's own start.
+- **Settings:** every field's help text moved from a paragraph under the field to a tip next to the label (`'tooltip'` in `Etc/Configs.php`; the renderer already supported it). This also removes the cut-off description seen at about 1440 px.
+- **Where:** ledger filters, column headings and the correction dialog; adjustment form, preview columns, list columns and transfer fields; the location picker; count lines, list, plan and detail; report summary tiles, filters and columns (shrinkage, variance, valuation, period); Stock Locations; Tools; the anomaly review note; the product screen's default location. Form fields that already had a visible description kept it.
+- **Reference pattern:** the reference plugin's settings renderer has the `tooltip` key with WooCommerce's help tip; the same markup is used on the pages. No new pattern.
+
+### 5.25 Stock Clerk role (2027-01-01)
+
+Owner: "se default banalo take admin khud ye kise ko bhe assign kr sake" (a clerk role like the one in the demo, ready to assign). Beyond SPEC 7.10, which has only Stock Counter.
+
+- `Capabilities::roles()` creates `ext_sia_stock_clerk` "Stock Clerk" next to Stock Counter: `read`, `view_admin_dashboard` (WooCommerce's capability that lets a user without `edit_posts` into wp-admin), view ledger, adjust stock, count. No approve, no settings, so adjustments over the thresholds wait for a manager. DB version 12 so existing sites get the role on upgrade; uninstall keeps it (5.23).
+- Users who cannot open the WooCommerce menu (`edit_others_shop_orders`) get the plugin pages under a top-level "Stock Audit" menu whose slug is the first page they may see. Under WooCommerce, WordPress made that page the menu parent, WooCommerce's `menu_order_count()` removed it from the list, and WordPress 7.2's `wp_admin_page_exists()` answered it with 404 (VERIFY-NOTES 5.24). Administrators and shop managers keep the pages under WooCommerce.
+- After login a user with the ledger but without `edit_posts`/`manage_woocommerce` starts on the Stock Ledger instead of the profile screen or My account.
+
+### 5.26 Roles settings section (2027-01-01)
+
+Owner: "jo jo roles is plugin se related hen wo setting me", choice "Checkbox table".
+
+- WooCommerce › Settings › Stock Audit › Roles (`Controllers/Admin/RolesSettings.php`, `admin/settings/roles.php`): every role (the plugin's first, then WordPress's), its number of users, and a checkbox per capability (View ledger and reports, Change stock, Count stock, Approve, Settings and tools) with help tips. Rendered and saved inside WooCommerce's settings form (its nonce); `WooSettingsTab` hands the `roles` section to this class.
+- Stored on the roles (`add_cap` / `remove_cap`), not in the plugin settings. Saving needs `ext_sia_manage_settings` and `promote_users`; others see the table read-only. Administrators' boxes are fixed, and nobody can take "Settings and tools" from their own role.
+- After the first save the option `ext_sia_roles_edited` is set and `Capabilities::add()` no longer gives the default capabilities back on upgrade; a deleted plugin role is still created again.
+- `CountScreenController::allowAdminAccess()` now lets any user with a plugin capability into wp-admin (it was count-only users), so a role such as Customer given a permission here reaches the plugin's pages instead of My account.
 
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 

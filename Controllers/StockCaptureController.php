@@ -160,6 +160,15 @@ class StockCaptureController {
 		}
 
 		$context = RequestContext::takeFor( $id );
+		// Inside an order's stock run, a change WooCommerce did not arm for an
+		// order item came from someone else: name that plugin (keeping the order).
+		if ( ! empty( $context['order_id'] ) && ! isset( $context['order_item_id'] ) ) {
+			$caller = PluginResolver::callerSlug();
+			if ( '' !== $caller ) {
+				$context['type']   = 'plugin';
+				$context['source'] = $caller;
+			}
+		}
 		RequestRegistry::start(
 			$id,
 			array(
@@ -299,16 +308,36 @@ class StockCaptureController {
 	 */
 	public static function startReduce( $can, $order ) {
 		if ( $can && $order instanceof \WC_Order ) {
+			$source = $order->get_created_via() ? $order->get_created_via() : 'checkout';
+			// Stock taken again for an order that already has sale lines: name the
+			// plugin that asked for it (the lines stay sales, so the double
+			// reduction check still finds them).
+			$caller = PluginResolver::callerSlug();
+			if ( '' !== $caller && self::hasSaleLines( (int) $order->get_id() ) ) {
+				$source = $caller;
+			}
 			self::startOrderRun(
 				array(
 					'type'     => 'sale',
-					'source'   => $order->get_created_via() ? $order->get_created_via() : 'checkout',
+					'source'   => $source,
 					'order_id' => $order->get_id(),
 				)
 			);
 			self::$reducingOrderId = (int) $order->get_id();
 		}
 		return $can;
+	}
+
+	/**
+	 * Whether an order already has sale lines in the ledger.
+	 *
+	 * @param int $order_id Order id.
+	 * @return bool
+	 */
+	private static function hasSaleLines( $order_id ) {
+		global $wpdb;
+		$table = \EXT_SIA\Models\Ledger::tableName();
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE order_id = %d AND type = 'sale' LIMIT 1", $order_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table; read once per repeated stock run.
 	}
 
 	/**

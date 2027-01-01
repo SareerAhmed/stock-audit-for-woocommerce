@@ -164,7 +164,10 @@ class ExportsTest extends TestCase {
 		$path = ExportBuilder::dir() . 'test-ph.csv';
 		$this->assertGreaterThanOrEqual( 1, ExportBuilder::buildFile( 'price_history', 'csv', array( 'product' => array( $id ) ), $path ) );
 		$this->assertStringContainsString( 'Regular price', file_get_contents( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
+		$rows = array_map( 'str_getcsv', file( $path, FILE_IGNORE_NEW_LINES ) );
 		wp_delete_file( $path );
+		$new = array_search( 'New value', $rows[0], true );
+		$this->assertSame( '12', $rows[1][ $new ], 'B12: prices are numbers a spreadsheet can add, not "$12.00".' );
 
 		// Columns can be changed.
 		add_filter(
@@ -192,6 +195,53 @@ class ExportsTest extends TestCase {
 		remove_all_filters( 'ext_sia_export_cell' );
 		$this->assertSame( array( 'ID', 'Extra' ), array( str_replace( "\xEF\xBB\xBF", '', $lines[0][0] ), $lines[0][1] ) );
 		$this->assertSame( 'x', $lines[1][1] );
+	}
+
+	/**
+	 * The period export's lines add up to the report's totals: products that
+	 * did not move are in it too (they hold opening and closing stock).
+	 *
+	 * @return void
+	 */
+	public function test_period_export_lines_add_up_to_totals() {
+		$term  = (int) wp_insert_term( 'SIA export period ' . wp_generate_password( 6, false ), 'product_cat' )['term_id'];
+		$moved = $this->product( 'SIA export moved', 10 );
+		$still = $this->product( 'SIA export still', 4 );
+		foreach ( array( $moved, $still ) as $id ) {
+			wp_set_object_terms( $id, array( $term ), 'product_cat' );
+		}
+		wc_update_product_stock( $moved, 3, 'decrease' );
+
+		$today  = current_time( 'Y-m-d' );
+		$totals = \EXT_SIA\Services\Reports\PeriodReport::run( $today, $today, array( 'category' => $term ) )['totals'];
+		$path   = ExportBuilder::dir() . 'test-period.csv';
+		$rows   = ExportBuilder::buildFile(
+			'period',
+			'csv',
+			array(
+				'from'     => $today,
+				'to'       => $today,
+				'category' => $term,
+			),
+			$path
+		);
+		$lines  = array_map( 'str_getcsv', file( $path, FILE_IGNORE_NEW_LINES ) );
+		wp_delete_file( $path );
+		wp_delete_term( $term, 'product_cat' );
+
+		$this->assertSame( 2, $rows, 'The product that did not move is listed.' );
+		foreach ( array(
+			'Opening'       => 'opening',
+			'Closing'       => 'closing',
+			'Closing value' => 'closing_value',
+		) as $heading => $key ) {
+			$col = array_search( $heading, $lines[0], true );
+			$sum = 0.0;
+			foreach ( array_slice( $lines, 1 ) as $line ) {
+				$sum += (float) $line[ $col ];
+			}
+			$this->assertEqualsWithDelta( (float) $totals[ $key ], $sum, 0.0001, $heading );
+		}
 	}
 
 	/**

@@ -366,6 +366,13 @@ class AdjustmentsTest extends TestCase {
 		$this->assertSame( 'rejected', rest_do_request( $reject )->get_data()['status'] );
 		$this->assertEquals( 14, $this->stock( $a ) );
 
+		// The list names who reviewed it with the right word.
+		$name = get_userdata( $this->adminId() )->display_name;
+		$html = $this->historyPage( 'rejected' );
+		$this->assertStringContainsString( 'Rejected by ' . $name, $html );
+		$this->assertStringNotContainsString( 'Approved by', $html );
+		$this->assertStringContainsString( 'Approved by ' . $name, $this->historyPage( 'applied' ) );
+
 		$own = AdjustmentService::create( $input, $this->adminId() );
 		$this->assertSame( 'applied', $own->status, 'An approver is not held.' );
 		$this->assertEquals( $this->adminId(), $own->approved_by );
@@ -734,6 +741,25 @@ class AdjustmentsTest extends TestCase {
 		}
 		$this->users[] = $id;
 		return $id;
+	}
+
+	/**
+	 * The adjustments list for one status, as the admin page renders it.
+	 *
+	 * @param string $status Status filter.
+	 * @return string
+	 */
+	private function historyPage( $status ) {
+		$_GET = array(
+			'page'   => 'ext-sia-adjustments',
+			'tab'    => 'history',
+			'status' => $status,
+		);
+		ob_start();
+		\EXT_SIA\Controllers\BackendController::renderPage();
+		$html = (string) ob_get_clean();
+		$_GET = array();
+		return $html;
 	}
 
 	/**

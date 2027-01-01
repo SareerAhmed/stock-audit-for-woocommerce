@@ -100,6 +100,7 @@ class MultiLocations {
 		add_filter( 'ext_sia_locations', array( __CLASS__, 'locations' ) );
 		add_filter( 'ext_sia_location_label', array( __CLASS__, 'label' ), 10, 2 );
 		add_filter( 'ext_sia_count_scope_products', array( __CLASS__, 'countScope' ), 10, 3 );
+		add_filter( 'ext_sia_product_locations', array( __CLASS__, 'productLocations' ), 10, 2 );
 	}
 
 	/**
@@ -338,11 +339,25 @@ class MultiLocations {
 	 * @return int[]
 	 */
 	public static function countScope( $ids, $kind, $scope ) {
-		if ( empty( $scope['location'] ) ) {
+		if ( empty( $scope['location'] ) || 'ext_mim_location' !== get_post_type( (int) $scope['location'] ) ) {
 			return $ids;
 		}
 		$at = array_map( 'intval', \EXT_MIM\Models\ProductInventoryModel::getAssignedProductIds( (int) $scope['location'] ) );
 		return array_values( array_intersect( array_map( 'intval', (array) $ids ), $at ) );
+	}
+
+	/**
+	 * Locations a product managed by the plugin may use: its own slices.
+	 *
+	 * @param int[] $ids        Location ids so far.
+	 * @param int   $product_id Product.
+	 * @return int[]
+	 */
+	public static function productLocations( $ids, $product_id ) {
+		if ( ! \EXT_MIM\Models\ProductInventoryModel::usesMultiInventory( (int) $product_id ) ) {
+			return $ids;
+		}
+		return array_merge( (array) $ids, array_keys( self::slices( (int) $product_id ) ) );
 	}
 
 	/**

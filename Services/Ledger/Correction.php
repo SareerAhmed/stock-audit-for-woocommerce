@@ -40,7 +40,10 @@ class Correction {
 		}
 
 		$qty_change = isset( $args['qty_change'] ) ? (float) $args['qty_change'] : 0.0;
-		$context    = array(
+		if ( 0.0 === $qty_change && empty( $args['reason_id'] ) && '' === trim( isset( $args['note'] ) ? (string) $args['note'] : '' ) ) {
+			return new \WP_Error( 'ext_sia_correction_empty', __( 'A correction needs a quantity change, a reason or a note.', 'stock-audit-for-woocommerce' ) );
+		}
+		$context = array(
 			'type'        => 'correction',
 			'source'      => 'correction',
 			'corrects_id' => (int) $original->id,

@@ -56,6 +56,25 @@ class CyclePlanner {
 	 */
 	public static function init() {
 		add_action( self::HOOK, array( __CLASS__, 'run' ) ); // @phpstan-ignore return.void (The return value is for WP-CLI, REST and tests; WordPress ignores what an action callback returns.)
+		add_action( 'admin_init', array( __CLASS__, 'maybeSchedule' ) );
+		add_action( 'action_scheduler_init', array( __CLASS__, 'maybeSchedule' ) );
+	}
+
+	/**
+	 * Puts the daily run back when the plan is on but nothing is scheduled:
+	 * deactivating the plugin removes every waiting action, and activating it
+	 * again would otherwise leave the plan stopped until it is saved.
+	 *
+	 * @return void
+	 */
+	public static function maybeSchedule() {
+		if ( ! Scheduler::available() ) {
+			return;
+		}
+		$plan = self::get();
+		if ( $plan['enabled'] && ! Scheduler::has( self::HOOK ) ) {
+			Scheduler::recurring( self::nextRun( $plan['run_at'] ), DAY_IN_SECONDS, self::HOOK );
+		}
 	}
 
 	/**
@@ -300,10 +319,13 @@ class CyclePlanner {
 			if ( $when && $now - $when < $days[ $class ] * DAY_IN_SECONDS ) {
 				continue;
 			}
-			++$summary[ $class ]['due'];
-			if ( ! isset( $busy[ $id ] ) ) {
-				$due[] = array( $id, $class, $when );
+			// A product already in an open count is being counted: not due again,
+			// so the table and the "Create a count now" button agree.
+			if ( isset( $busy[ $id ] ) ) {
+				continue;
 			}
+			++$summary[ $class ]['due'];
+			$due[] = array( $id, $class, $when );
 		}
 		usort(
 			$due,

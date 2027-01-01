@@ -138,9 +138,18 @@ class LedgerController extends BaseRestController {
 	 */
 	public function get_collection_params() {
 		$params = array();
+		$types  = array(
+			'ids'  => array( 'array', 'string' ),
+			'keys' => array( 'array', 'string' ),
+			'id'   => 'integer',
+			// Flags (shrinkage, no_user, no_location) arrive as 1, "1", true or
+			// "true": from links, from the admin pages (LedgerQuery::sanitize()
+			// gives int 1) and from API clients.
+			'flag' => 'boolean',
+		);
 		foreach ( LedgerQuery::FILTERS as $key => $kind ) {
 			$params[ $key ] = array(
-				'type' => in_array( $kind, array( 'ids', 'keys' ), true ) ? array( 'array', 'string' ) : ( 'id' === $kind ? 'integer' : 'string' ),
+				'type' => isset( $types[ $kind ] ) ? $types[ $kind ] : 'string',
 			);
 		}
 		$params['per_page'] = array(

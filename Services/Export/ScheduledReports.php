@@ -333,7 +333,7 @@ class ScheduledReports {
 				'expires_at'   => gmdate( 'Y-m-d H:i:s', time() + ExportBuilder::KEEP_DAYS * DAY_IN_SECONDS ),
 			)
 		);
-		return admin_url( 'admin.php?page=ext-sia-tools#exports' );
+		return admin_url( 'admin.php?page=ext-sia-tools#ext-sia-exports' );
 	}
 
 	/**

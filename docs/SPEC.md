@@ -103,7 +103,7 @@ WP Activity Log's WooCommerce extension was closed on WordPress.org in October 2
 | Anomaly detection | No | No | Yes | Negative stock warning | No | **Yes** |
 | Alerts | 3 emails | No | No | Pro reminders | No | **Thresholds, email, Slack, webhook** |
 | Export | Not described | CSV | CSV | CSV; PDF and Excel Pro | PDF | **CSV, Excel, PDF, scheduled** |
-| Multiple locations | No | No | No | Not mentioned | With Multi-Inventory | **With our Multi Locations Inventory** |
+| Multiple locations | No | No | No | Not mentioned | With Multi-Inventory | **Built-in storage locations, or our Multi Locations Inventory** |
 | HPOS | Yes | Yes | Yes | Not stated | Yes | **Yes** |
 
 ---
@@ -227,7 +227,7 @@ Each module lists features, then **acceptance criteria** the build must meet.
 - REST API and WP-CLI accept a reason and note with each stock change.
 - Adjustment screen for many products at once: set, add or remove stock with one reason, with a preview of the change and **no limit on product count** (Stock Desk is limited to 25).
 - Goods received entry by scan or by hand, with supplier and reference.
-- Transfers between locations when our Multi Locations Inventory is active, recorded as out of one location and into another.
+- Transfers between locations, recorded as out of one location and into another: with our Multi Locations Inventory for the products it manages, and with Stock Audit's own simple locations for every other product (2026-12-30).
 - Approval needed for adjustments above a set quantity or value (threshold in settings).
 - Undo any bulk adjustment, keeping sales and receipts made since.
 
@@ -338,6 +338,8 @@ Each module lists features, then **acceptance criteria** the build must meet.
 
 - Separate capabilities: view ledger, adjust stock, count, approve counts and adjustments, manage settings.
 - A "Stock Counter" role that sees only the count screen.
+- A "Stock Clerk" role that views the ledger and reports, changes stock and counts, but cannot approve or change settings (owner's decision 2027-01-01, BUILD-PLAN 5.25).
+- A Roles settings section: every role with a checkbox per plugin capability (owner's decision 2027-01-01, BUILD-PLAN 5.26).
 - Administrators and shop managers get full access on activation.
 
 Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_stock`, `sia_approve`, `sia_manage_settings`.
@@ -348,7 +350,7 @@ Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_st
 - Reason list, required reasons per role, approval thresholds, alert thresholds and business hours.
 - Direct database check interval.
 - Rebuild past history: on/off and how far back.
-- Uninstall choice: keep or remove the history; **default is keep**.
+- Uninstall always keeps the history (counts, settings and the Stock Counter and Stock Clerk roles too); there is no option to remove it (owner's decision 2026-12-31, BUILD-PLAN 5.23).
 
 ### 7.12 Compatibility, performance and developer
 
@@ -379,7 +381,7 @@ Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_st
 ## 9. Out of scope (on purpose)
 
 - **Purchase orders and suppliers.** Separate product; our planned Supplier and Purchase Order plugin can feed receipts into the ledger later. (Goods received entry with a supplier name/reference is in scope.)
-- **Managing stock in several locations.** Our Multi Locations Inventory does this; we support it instead of rebuilding it.
+- **Selling from several locations.** Storefront location choice and per-location order allocation stay with our Multi Locations Inventory. Stock Audit keeps only simple storage locations (where the stock sits) so transfers, counts and reports work without it (decided 2026-12-30, BUILD-PLAN 5.22).
 - **Reordering and demand forecasts.** Outside an audit tool's purpose.
 - **Lowest 30-day price display (EU Omnibus).** Storefront feature that free plugins handle.
 - **General activity log for orders, customers and settings.** Stock, price and cost only.
@@ -487,6 +489,7 @@ Indexes: `(product_id, created_at)`, `(created_at)`, `(order_id)`, `(reason_id, 
 
 ### 11.5 Integrations
 
+- **Own locations (built in, 2026-12-30):** see BUILD-PLAN 5.22. A product is kept either by Extendons (its "Use Multi Inventory" is on) or by Stock Audit's own locations, never both.
 - **Multi Locations Inventory (Extendons):** read its locations and per-location stock; write `location_id` on ledger lines; transfers as paired `transfer_out` / `transfer_in` lines sharing one `event_id`.
 - **Barcode and QR Code for WooCommerce (FmeAddons):** read the code/meta it prints so scans resolve to products.
 - **Product Bundles / Composite Products / Subscriptions:** link component stock lines to the parent order line via `order_item_id`.
@@ -531,7 +534,7 @@ Indexes: `(product_id, created_at)`, `(created_at)`, `(order_id)`, `(reason_id, 
 12. Rebuilt history from order notes.
 13. Exports (CSV, Excel, PDF), scheduled reports, background export jobs.
 14. Integrations: Multi Locations Inventory, Barcode and QR Code, Bundles, Composite, Subscriptions.
-15. Retention and period summarising, uninstall choice, privacy export/erase, multisite, Site Health/status report.
+15. Retention and period summarising, uninstall (keeps history), privacy export/erase, multisite, Site Health/status report.
 16. Translations, QIT, reviewer test flows, demo site with sample data.
 
 ---

@@ -1,6 +1,6 @@
 <?php
 /**
- * Capabilities and the Stock Counter role
+ * Capabilities and the Stock Counter and Stock Clerk roles
  *
  * @package EXT_SIA\Core
  */
@@ -25,6 +25,7 @@ class Capabilities {
 	const MANAGE_SETTINGS = 'ext_sia_manage_settings';
 
 	const COUNTER_ROLE = 'ext_sia_stock_counter';
+	const CLERK_ROLE   = 'ext_sia_stock_clerk';
 
 	/**
 	 * Roles that get every capability on activation.
@@ -49,13 +50,51 @@ class Capabilities {
 	}
 
 	/**
+	 * Roles the plugin creates: slug => [ label, capabilities ].
+	 *
+	 * Stock Counter only counts (SPEC 7.10). Stock Clerk sees the ledger and
+	 * reports, changes stock and counts, but cannot approve or change
+	 * settings, so adjustments over the approval thresholds wait for a
+	 * manager. `view_admin_dashboard` is WooCommerce's own capability that
+	 * lets a user without `edit_posts` into wp-admin (WC_Admin::prevent_admin_access()).
+	 * Labels are stored untranslated in the roles option, as WordPress does.
+	 *
+	 * @return array<string, array{0: string, 1: array<string, bool>}>
+	 */
+	public static function roles() {
+		return array(
+			self::COUNTER_ROLE => array(
+				'Stock Counter',
+				array(
+					'read'            => true,
+					self::COUNT_STOCK => true,
+				),
+			),
+			self::CLERK_ROLE   => array(
+				'Stock Clerk',
+				array(
+					'read'                 => true,
+					'view_admin_dashboard' => true,
+					self::VIEW_LEDGER      => true,
+					self::ADJUST_STOCK     => true,
+					self::COUNT_STOCK      => true,
+				),
+			),
+		);
+	}
+
+	/**
 	 * Grant all capabilities to administrators and shop managers, and create
-	 * the Stock Counter role. Safe to run more than once.
+	 * the Stock Counter and Stock Clerk roles. Safe to run more than once; a
+	 * capability set to false on a plugin role stays false.
 	 *
 	 * @return void
 	 */
 	public static function add() {
-		foreach ( self::FULL_ACCESS_ROLES as $role_name ) {
+		// After the Roles settings were saved, the owner's choices stand; only
+		// a missing plugin role is created again.
+		$edited = (bool) get_option( \EXT_SIA\Controllers\Admin\RolesSettings::EDITED_OPTION );
+		foreach ( $edited ? array() : self::FULL_ACCESS_ROLES as $role_name ) {
 			$role = get_role( $role_name );
 			if ( ! $role ) {
 				continue;
@@ -67,25 +106,25 @@ class Capabilities {
 			}
 		}
 
-		$counter_caps = array(
-			'read'            => true,
-			self::COUNT_STOCK => true,
-		);
-		$counter      = get_role( self::COUNTER_ROLE );
-		if ( ! $counter ) {
-			// The label is stored untranslated in the roles option; WordPress translates role names on display.
-			add_role( self::COUNTER_ROLE, 'Stock Counter', $counter_caps );
-			return;
-		}
-		foreach ( $counter_caps as $cap => $grant ) {
-			if ( ! $counter->has_cap( $cap ) ) {
-				$counter->add_cap( $cap, $grant );
+		foreach ( self::roles() as $slug => $role_def ) {
+			$role = get_role( $slug );
+			if ( ! $role ) {
+				add_role( $slug, $role_def[0], $role_def[1] );
+				continue;
+			}
+			if ( $edited ) {
+				continue;
+			}
+			foreach ( $role_def[1] as $cap => $grant ) {
+				if ( ! array_key_exists( $cap, $role->capabilities ) ) {
+					$role->add_cap( $cap, $grant );
+				}
 			}
 		}
 	}
 
 	/**
-	 * Remove every plugin capability from every role and delete the Stock Counter role.
+	 * Remove every plugin capability from every role and delete the plugin's roles.
 	 *
 	 * @return void
 	 */
@@ -100,6 +139,8 @@ class Capabilities {
 				$role->remove_cap( $cap );
 			}
 		}
-		remove_role( self::COUNTER_ROLE );
+		foreach ( array_keys( self::roles() ) as $slug ) {
+			remove_role( $slug );
+		}
 	}
 }

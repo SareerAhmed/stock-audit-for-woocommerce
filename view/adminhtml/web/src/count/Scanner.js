@@ -4,8 +4,6 @@
  * on iPhone and iPad). Nothing is installed and nothing is loaded from
  * another site. Cameras need HTTPS (or localhost).
  */
-import { Button } from '@wordpress/components';
-import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const FORMATS = [
@@ -43,158 +41,172 @@ async function nativeDetector() {
 	}
 }
 
-/**
- * @param {Object}   props
- * @param {Function} props.onCode  Called with each code read.
- * @param {Function} props.onClose Close the camera.
- */
-export default function Scanner( { onCode, onClose } ) {
-	const video = useRef();
-	const last = useRef( { code: '', at: 0 } );
-	// The latest callback, so a new render never restarts the camera.
-	const handler = useRef( onCode );
-	handler.current = onCode;
-	const [ error, setError ] = useState( '' );
-	const [ engine, setEngine ] = useState( '' );
+export default class Scanner {
+	/**
+	 * @param {HTMLElement} box    The camera box (holds a video element).
+	 * @param {Function}    onCode Called with each code read.
+	 * @param {Function}    onFail Called with a message when the camera cannot start.
+	 */
+	constructor( box, onCode, onFail ) {
+		this.box = box;
+		this.video = box.querySelector( 'video' );
+		this.onCode = onCode;
+		this.onFail = onFail;
+		this.running = false;
+		this.last = { code: '', at: 0 };
+	}
 
-	useEffect( () => {
-		let stopped = false;
-		let stream = null;
-		let controls = null;
-		let frame = 0;
+	/**
+	 * A code read from a frame; the same code is ignored for a moment so one
+	 * label in front of the camera counts once.
+	 *
+	 * @param {string} code Code.
+	 */
+	found( code ) {
+		const now = Date.now();
+		if (
+			! code ||
+			( code === this.last.code && now - this.last.at < SAME_CODE_MS )
+		) {
+			return;
+		}
+		this.last = { code, at: now };
+		this.onCode( code );
+	}
 
-		const found = ( code ) => {
-			const now = Date.now();
-			if (
-				! code ||
-				( code === last.current.code &&
-					now - last.current.at < SAME_CODE_MS )
-			) {
-				return;
-			}
-			last.current = { code, at: now };
-			handler.current( code );
+	/**
+	 * Starts the camera.
+	 *
+	 * @return {Promise<void>} Started (or failed).
+	 */
+	async start() {
+		if ( this.running ) {
+			return;
+		}
+		this.running = true;
+		this.stream = null;
+		this.controls = null;
+		this.frame = 0;
+		if ( ! window.isSecureContext ) {
+			this.fail(
+				__(
+					'The camera only works when the site uses HTTPS. You can still type codes or use a scanner.',
+					'stock-audit-for-woocommerce'
+				)
+			);
+			return;
+		}
+		const constraints = {
+			video: {
+				facingMode: { ideal: 'environment' },
+				width: { ideal: 1280 },
+			},
+			audio: false,
 		};
-
-		const start = async () => {
-			if ( ! window.isSecureContext ) {
-				setError(
-					__(
-						'The camera only works when the site uses HTTPS. You can still type codes or use a scanner.',
-						'stock-audit-for-woocommerce'
-					)
-				);
-				return;
-			}
-			const constraints = {
-				video: {
-					facingMode: { ideal: 'environment' },
-					width: { ideal: 1280 },
-				},
-				audio: false,
-			};
+		try {
 			const detector = await nativeDetector();
-			try {
-				if ( detector ) {
-					setEngine( 'native' );
-					stream =
-						await window.navigator.mediaDevices.getUserMedia(
-							constraints
-						);
-					if ( stopped ) {
-						return;
-					}
-					video.current.srcObject = stream;
-					await video.current.play();
-					let busy = false;
-					const tick = async () => {
-						if ( stopped ) {
-							return;
-						}
-						if ( ! busy && video.current.readyState >= 2 ) {
-							busy = true;
-							try {
-								const codes = await detector.detect(
-									video.current
-								);
-								if ( codes.length ) {
-									found( codes[ 0 ].rawValue );
-								}
-							} catch ( e ) {
-								// A frame that could not be read; try the next.
-							}
-							busy = false;
-						}
-						frame = window.requestAnimationFrame( tick );
-					};
-					tick();
-				} else {
-					setEngine( 'zxing' );
-					const { BrowserMultiFormatReader } = await import(
-						/* webpackChunkName: "count-zxing" */ '@zxing/browser'
+			if ( detector ) {
+				this.box.dataset.engine = 'native';
+				this.stream =
+					await window.navigator.mediaDevices.getUserMedia(
+						constraints
 					);
-					if ( stopped ) {
-						return;
-					}
-					const reader = new BrowserMultiFormatReader();
-					controls = await reader.decodeFromConstraints(
-						constraints,
-						video.current,
-						( result ) => {
-							if ( result ) {
-								found( result.getText() );
-							}
-						}
-					);
-					if ( stopped ) {
-						controls.stop();
-					}
+				if ( ! this.running ) {
+					this.stopStream();
+					return;
 				}
-			} catch ( e ) {
-				setError(
-					e && e.name === 'NotAllowedError'
-						? __(
-								'Camera access was refused. Allow the camera for this site in the browser settings, or type codes instead.',
-								'stock-audit-for-woocommerce'
-						  )
-						: __(
-								'The camera could not be started on this device.',
-								'stock-audit-for-woocommerce'
-						  )
+				this.video.srcObject = this.stream;
+				await this.video.play();
+				let busy = false;
+				const tick = async () => {
+					if ( ! this.running ) {
+						return;
+					}
+					if ( ! busy && this.video.readyState >= 2 ) {
+						busy = true;
+						try {
+							const codes = await detector.detect( this.video );
+							if ( codes.length ) {
+								this.found( codes[ 0 ].rawValue );
+							}
+						} catch ( e ) {
+							// A frame that could not be read; try the next.
+						}
+						busy = false;
+					}
+					this.frame = window.requestAnimationFrame( tick );
+				};
+				tick();
+			} else {
+				this.box.dataset.engine = 'zxing';
+				const { BrowserMultiFormatReader } = await import(
+					/* webpackChunkName: "count-zxing" */ '@zxing/browser'
 				);
+				if ( ! this.running ) {
+					return;
+				}
+				const reader = new BrowserMultiFormatReader();
+				this.controls = await reader.decodeFromConstraints(
+					constraints,
+					this.video,
+					( result ) => {
+						if ( result ) {
+							this.found( result.getText() );
+						}
+					}
+				);
+				if ( ! this.running ) {
+					this.controls.stop();
+				}
 			}
-		};
-		start();
+		} catch ( e ) {
+			this.fail(
+				e && e.name === 'NotAllowedError'
+					? __(
+							'Camera access was refused. Allow the camera for this site in the browser settings, or type codes instead.',
+							'stock-audit-for-woocommerce'
+					  )
+					: __(
+							'The camera could not be started on this device.',
+							'stock-audit-for-woocommerce'
+					  )
+			);
+		}
+	}
 
-		return () => {
-			stopped = true;
-			window.cancelAnimationFrame( frame );
-			if ( controls ) {
-				controls.stop();
-			}
-			if ( stream ) {
-				stream.getTracks().forEach( ( track ) => track.stop() );
-			}
-		};
-	}, [] );
+	/**
+	 * The camera did not start.
+	 *
+	 * @param {string} message Message.
+	 */
+	fail( message ) {
+		this.stop();
+		this.onFail( message );
+	}
 
-	return (
-		<div className="ext-sia-scanner" data-engine={ engine }>
-			{ error ? (
-				<p className="ext-sia-scanner__error">{ error }</p>
-			) : (
-				<div className="ext-sia-scanner__view">
-					<video ref={ video } muted playsInline />
-					<span className="ext-sia-scanner__aim" aria-hidden="true" />
-				</div>
-			) }
-			<Button
-				variant="secondary"
-				className="ext-sia-big-button"
-				onClick={ onClose }
-			>
-				{ __( 'Close camera', 'stock-audit-for-woocommerce' ) }
-			</Button>
-		</div>
-	);
+	/**
+	 * Stops the camera stream.
+	 */
+	stopStream() {
+		if ( this.stream ) {
+			this.stream.getTracks().forEach( ( track ) => track.stop() );
+			this.stream = null;
+		}
+	}
+
+	/**
+	 * Stops the camera.
+	 */
+	stop() {
+		this.running = false;
+		window.cancelAnimationFrame( this.frame );
+		if ( this.controls ) {
+			this.controls.stop();
+			this.controls = null;
+		}
+		this.stopStream();
+		if ( this.video ) {
+			this.video.srcObject = null;
+		}
+	}
 }

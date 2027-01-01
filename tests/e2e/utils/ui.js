@@ -17,10 +17,8 @@ async function openAdmin( page, slug, params = {} ) {
 		...params,
 	} );
 	await page.goto( `/wp-admin/admin.php?${ query.toString() }` );
-	// The React app replaces the "Loading…" text when it has mounted.
-	await page
-		.locator( '.ext-sia-app__loading' )
-		.waitFor( { state: 'detached' } );
+	// Pages are rendered on the server; wait for the page wrapper.
+	await page.locator( '.ext-sia-page' ).first().waitFor();
 }
 
 /**

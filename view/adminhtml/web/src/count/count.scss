@@ -1,432 +1,355 @@
-/* Count screen: wp-admin chrome hidden, large touch targets (SPEC 7.3). */
-body.ext-sia-count-screen {
-	background: #f6f7f7;
+/*
+ * Stock count page (SPEC 7.3): a normal wp-admin screen. Core admin styles
+ * do most of the work (.wrap, .postbox, .widefat, .button, .notice); this
+ * adds the scan box, the line table and larger touch targets on phones.
+ */
 
-	#adminmenumain,
-	#wpfooter,
-	#screen-meta-links,
-	.notice:not(.inline),
-	.update-nag {
-		display: none !important;
-	}
+.ext-sia-count {
 
-	#wpcontent {
-		margin-left: 0;
-		padding-left: 0;
-	}
-
-	#wpbody-content {
-		padding-bottom: 0;
-	}
-}
-
-@media (max-width: 782px) {
-	body.ext-sia-count-screen #wpadminbar {
-		display: none;
-	}
-
-	html.wp-toolbar:has(body.ext-sia-count-screen) {
-		padding-top: 0;
-	}
-}
-
-.ext-sia-count-shell {
-	max-width: 760px;
-	margin: 0 auto;
-	font-size: 16px;
-}
-
-.ext-sia-muted {
-	color: #50575e;
-}
-
-.ext-sia-error,
-.ext-sia-banner--error {
-	color: #8a2424;
-}
-
-.ext-sia-big-button.components-button {
-	min-height: 48px;
-	padding: 0 18px;
-	font-size: 16px;
-	justify-content: center;
-}
-
-.ext-sia-picker {
-	padding: 16px;
-
-	h1 {
-		margin: 8px 0;
-	}
-
-	&__list {
-		margin: 16px 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	&__item {
+	.ext-sia-count__meta {
 		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		width: 100%;
-		min-height: 64px;
-		margin-bottom: 10px;
-		padding: 14px 16px;
-		text-align: left;
-		font-size: 17px;
-		background: #fff;
-		border: 1px solid #c3c4c7;
-		border-radius: 8px;
-		cursor: pointer;
-
-		span {
-			font-size: 14px;
-			color: #50575e;
-		}
-	}
-
-	&__links {
-		display: flex;
-		gap: 20px;
-	}
-}
-
-.ext-sia-empty-big {
-	font-size: 18px;
-	padding: 24px 0;
-}
-
-.ext-sia-screen {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	padding: 8px 12px 96px;
-
-	&__head {
-		position: sticky;
-		top: 0;
-		z-index: 5;
-		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 8px;
-		padding: 8px 0;
-		background: #f6f7f7;
+		gap: 8px 12px;
+		margin: 8px 0 16px;
+		color: #50575e;
 	}
 
-	&__title {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
+	.ext-sia-sync {
+		margin-left: auto;
+		padding: 2px 8px;
+		border-radius: 2px;
+		background: #edfaef;
+		color: #00450c;
 
-		strong {
-			font-size: 17px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-
-		span {
-			font-size: 13px;
-			color: #50575e;
+		&.is-waiting {
+			background: #fcf9e8;
+			color: #614200;
 		}
 	}
 
-	&__foot {
-		position: fixed;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		z-index: 6;
-		display: flex;
-		gap: 10px;
-		justify-content: center;
-		padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-		background: #fff;
-		border-top: 1px solid #dcdcde;
-
-		.components-button {
-			flex: 1;
-			max-width: 360px;
-		}
+	.notice.inline {
+		margin: 0 0 16px;
 	}
 }
 
-.ext-sia-sync {
-	padding: 4px 10px;
-	font-size: 13px;
-	border-radius: 12px;
-	background: #e7f5ea;
-	color: #00450c;
-	white-space: nowrap;
+/* Status label, as on the Counts page. */
+.ext-sia-count-status {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	color: #2c3338;
+	font-weight: 500;
 
-	&.is-waiting {
-		background: #fcf0d4;
+	&--open,
+	&--counting {
+		background: #edfaef;
+		color: #00450c;
+	}
+
+	&--paused,
+	&--in_review {
+		background: #fcf9e8;
 		color: #614200;
 	}
+}
 
-	&.is-offline {
-		background: #fbe5e5;
-		color: #8a2424;
+/* List of counts. */
+.ext-sia-count-list {
+	margin-top: 8px;
+
+	.column-status {
+		width: 140px;
 	}
-}
 
-.ext-sia-banner {
-	margin: 0;
-	padding: 10px 12px;
-	background: #fcf0d4;
-	border-radius: 6px;
+	.column-progress {
+		width: 220px;
 
-	p {
-		margin: 0 0 8px;
-	}
-}
-
-.ext-sia-banner--error {
-	background: #fbe5e5;
-}
-
-.ext-sia-mode {
-	display: flex;
-	margin-bottom: 8px;
-	border: 1px solid #2271b1;
-	border-radius: 8px;
-	overflow: hidden;
-
-	button {
-		flex: 1;
-		min-height: 44px;
-		font-size: 15px;
-		background: #fff;
-		color: #2271b1;
-		border: 0;
-		cursor: pointer;
-
-		&.is-on {
-			background: #2271b1;
-			color: #fff;
+		progress {
+			display: block;
+			width: 100%;
+			max-width: 180px;
+			margin-bottom: 4px;
 		}
+	}
+
+	.column-actions {
+		width: 160px;
+		text-align: right;
+	}
+}
+
+/* Scan box. */
+.ext-sia-scan {
+	margin-bottom: 16px;
+
+	.postbox-header h2 {
+		padding: 8px 12px;
+		font-size: 14px;
+	}
+
+	.inside {
+		margin: 0;
+		padding: 12px;
+	}
+}
+
+.ext-sia-scan__modes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin-bottom: 12px;
+
+	label {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 24px;
 	}
 }
 
 .ext-sia-scan__form {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 
-	input {
-		flex: 1;
-		min-width: 0;
-		min-height: 48px;
-		padding: 0 12px;
-		font-size: 18px;
-		border: 2px solid #8c8f94;
-		border-radius: 8px;
-
-		&:focus {
-			border-color: #2271b1;
-			outline: none;
-			box-shadow: 0 0 0 1px #2271b1;
-		}
+	#ext-sia-code {
+		flex: 1 1 240px;
+		max-width: 420px;
+		min-height: 36px;
+		font-size: 16px; // No zoom on focus in Safari.
 	}
 }
 
 .ext-sia-scanner {
-	margin-top: 10px;
+	margin-top: 12px;
 
-	&__view {
-		position: relative;
-		overflow: hidden;
-		border-radius: 8px;
-		background: #000;
-
-		video {
-			display: block;
-			width: 100%;
-			max-height: 50vh;
-			object-fit: cover;
-		}
+	.notice.inline {
+		margin: 0;
 	}
+}
 
-	&__aim {
-		position: absolute;
-		top: 50%;
-		left: 10%;
-		right: 10%;
-		height: 2px;
-		background: rgba(214, 54, 56, 0.9);
-	}
+.ext-sia-scanner__view {
+	position: relative;
+	max-width: 480px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: #1d2327;
 
-	&__error {
-		padding: 12px;
-		background: #fbe5e5;
-		border-radius: 8px;
-	}
-
-	.components-button {
-		margin-top: 8px;
+	video {
+		display: block;
 		width: 100%;
+		max-height: 50vh;
+		object-fit: cover;
 	}
 }
 
-.ext-sia-last {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	padding: 12px 14px;
-	background: #e7f5ea;
-	border-left: 4px solid #00a32a;
-	border-radius: 6px;
-
-	strong {
-		font-size: 17px;
-	}
-
-	&--error {
-		background: #fbe5e5;
-		border-left-color: #d63638;
-	}
+.ext-sia-scanner__aim {
+	position: absolute;
+	top: 50%;
+	left: 10%;
+	right: 10%;
+	height: 30%;
+	transform: translateY(-50%);
+	border: 2px solid rgba(255, 255, 255, 0.8);
+	border-radius: 4px;
+	pointer-events: none;
 }
 
-.ext-sia-sheet {
-	position: fixed;
-	inset: 0;
-	z-index: 100000;
-	display: flex;
-	align-items: flex-end;
-	justify-content: center;
-	background: rgba(0, 0, 0, 0.45);
-
-	&__box {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		width: 100%;
-		max-width: 560px;
-		padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
-		background: #fff;
-		border-radius: 14px 14px 0 0;
-
-		strong {
-			font-size: 18px;
-		}
-
-		input {
-			min-height: 56px;
-			font-size: 28px;
-			text-align: center;
-			border: 2px solid #8c8f94;
-			border-radius: 8px;
-		}
-	}
-
-	&__actions {
-		display: flex;
-		gap: 10px;
-
-		.components-button {
-			flex: 1;
-		}
-	}
+.ext-sia-scan .ext-sia-last {
+	margin: 12px 0 0;
 }
 
-.ext-sia-tabs-small {
+/* Lines. */
+.ext-sia-lines-head {
 	display: flex;
-	gap: 6px;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
 
-	button {
-		flex: 1;
-		min-height: 42px;
-		font-size: 15px;
-		background: #fff;
-		border: 1px solid #c3c4c7;
-		border-radius: 8px;
-		cursor: pointer;
+	.subsubsub {
+		float: none;
+		margin: 0;
+	}
 
-		&.is-on {
-			border-color: #1e1e1e;
-			font-weight: 600;
-		}
+	.search-box {
+		float: none;
+		margin: 0;
 	}
 }
 
 .ext-sia-lines {
-	&__search {
-		width: 100%;
-		min-height: 44px;
-		margin: 8px 0;
-		padding: 0 12px;
-		font-size: 16px;
-		border: 1px solid #8c8f94;
-		border-radius: 8px;
+
+	.column-thumb {
+		width: 48px;
+		padding-right: 0;
+
+		img {
+			display: block;
+			width: 40px;
+			height: 40px;
+			object-fit: cover;
+			border-radius: 2px;
+		}
 	}
 
-	ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	.column-counted {
+		width: 110px;
+		text-align: right;
+
+		strong {
+			font-size: 16px;
+		}
+
+		small {
+			display: block;
+			color: #50575e;
+		}
 	}
 
-	li {
-		margin: 0 0 6px;
+	tbody tr {
+		cursor: pointer;
+	}
+
+	.ext-sia-line__name {
+		display: block;
+		min-height: 24px;
+		font-weight: 600;
+		text-align: left;
+		text-decoration: none;
+
+		&:disabled {
+			color: #1d2327;
+			cursor: default;
+		}
+	}
+
+	.ext-sia-line__meta {
+		display: block;
+		color: #50575e;
+		overflow-wrap: anywhere;
+	}
+
+	.ext-sia-line__pending {
+		color: #614200 !important;
 	}
 }
 
-.ext-sia-line {
+.ext-sia-line__noimg {
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: 2px;
+	background: #f0f0f1;
+}
+
+.ext-sia-lines-note {
+	margin: 12px 0;
+}
+
+.ext-sia-count__actions {
 	display: flex;
-	align-items: center;
-	gap: 10px;
-	width: 100%;
-	min-height: 60px;
-	padding: 8px 10px;
-	text-align: left;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 8px;
-	cursor: pointer;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 20px;
+}
 
-	img,
-	&__noimg {
-		flex: none;
-		width: 44px;
-		height: 44px;
-		object-fit: cover;
-		border-radius: 4px;
-		background: #f0f0f1;
+/* "How many?" dialog. */
+.ext-sia-qty {
+	width: min(420px, calc(100vw - 32px));
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.2);
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.35);
 	}
 
-	&__text {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-
-		strong {
-			font-size: 15px;
-		}
-
-		span {
-			font-size: 13px;
-			color: #50575e;
-		}
+	.ext-sia-qty__name {
+		margin: 0 0 4px;
+		font-size: 16px;
 	}
 
-	&__qty {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		font-size: 20px;
+	label {
+		display: block;
+		margin-bottom: 4px;
 		font-weight: 600;
+	}
 
-		small {
-			font-size: 12px;
-			font-weight: 400;
-			color: #50575e;
+	#ext-sia-amount {
+		width: 100%;
+		min-height: 40px;
+		font-size: 18px;
+	}
+}
+
+.ext-sia-qty__actions {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 0;
+}
+
+/* Phones: wp-admin already makes buttons and fields larger at this width. */
+@media screen and (max-width: 782px) {
+
+	.ext-sia-count .ext-sia-sync {
+		margin-left: 0;
+	}
+
+	.ext-sia-scan__form {
+
+		#ext-sia-code {
+			flex-basis: 100%;
+			max-width: none;
+		}
+
+		.button {
+			flex: 1 1 0;
+			justify-content: center;
+			text-align: center;
 		}
 	}
 
-	&:disabled {
-		cursor: default;
-		opacity: 0.8;
+	.ext-sia-lines-head .search-box {
+		width: 100%;
+
+		input[type="search"] {
+			width: 100%;
+		}
+	}
+
+	.ext-sia-lines .column-counted {
+		width: 80px;
+	}
+
+	.ext-sia-lines .ext-sia-line__name {
+		min-height: 32px;
+	}
+
+	.ext-sia-count__actions .button {
+		flex: 1 1 0;
+		text-align: center;
+	}
+
+	/* The list of counts as stacked rows. */
+	.ext-sia-count-list {
+
+		thead {
+			display: none;
+		}
+
+		tr,
+		td {
+			display: block;
+			width: auto !important;
+		}
+
+		td.column-actions {
+			text-align: left;
+		}
 	}
 }

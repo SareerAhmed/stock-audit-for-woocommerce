@@ -25,7 +25,7 @@ class Installer {
 	/**
 	 * Schema version. Bump when any createTable() changes.
 	 */
-	const DB_VERSION = '11';
+	const DB_VERSION = '12';
 
 	/**
 	 * Option holding the installed schema version.

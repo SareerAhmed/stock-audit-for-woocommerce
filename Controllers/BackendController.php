@@ -8,7 +8,6 @@
 namespace EXT_SIA\Controllers;
 
 use EXT_SIA\Core\Capabilities;
-use EXT_SIA\Core\View;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -28,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class BackendController {
 
 	/**
-	 * Admin page slug => array( title, menu title, capability, React page ).
+	 * Admin page slug => array( title, menu title, capability, page key ).
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -58,6 +57,12 @@ class BackendController {
 				'capability' => Capabilities::VIEW_LEDGER,
 				'page'       => 'reports',
 			),
+			'ext-sia-locations'   => array(
+				'title'      => __( 'Stock Locations', 'stock-audit-for-woocommerce' ),
+				'menu'       => __( 'Stock Locations', 'stock-audit-for-woocommerce' ),
+				'capability' => Capabilities::ADJUST_STOCK,
+				'page'       => 'locations',
+			),
 			'ext-sia-anomalies'   => array(
 				'title'      => __( 'Stock Anomalies', 'stock-audit-for-woocommerce' ),
 				'menu'       => __( 'Stock Anomalies', 'stock-audit-for-woocommerce' ),
@@ -74,21 +79,34 @@ class BackendController {
 	}
 
 	/**
-	 * Adds the submenus. Called from Plugin::onAdminMenu().
+	 * The capability WooCommerce gives its top-level menu (WC_Admin_Menus::admin_menu()).
+	 */
+	const WOO_MENU_CAP = 'edit_others_shop_orders';
+
+	/**
+	 * Adds the pages. Called from Plugin::onAdminMenu().
+	 *
+	 * They sit under WooCommerce. A user who cannot open the WooCommerce menu
+	 * (the Stock Clerk role) gets them under a "Stock Audit" menu of their
+	 * own instead: under WooCommerce, WordPress would make the first page the
+	 * menu's parent and WooCommerce would then remove it from the list
+	 * (WC_Admin_Menus::menu_order_count()), and WordPress 7.2 answered that
+	 * page with a 404 (VERIFY-NOTES 5.24).
 	 *
 	 * @return void
 	 */
 	public static function registerPages() {
+		$parent = self::menuParent();
 		foreach ( self::pages() as $slug => $page ) {
 			$hook = add_submenu_page(
-				'woocommerce',
+				$parent,
 				$page['title'],
 				$page['menu'],
 				$page['capability'],
 				$slug,
 				array( __CLASS__, 'renderPage' )
 			);
-			if ( $hook && function_exists( 'wc_admin_connect_page' ) ) {
+			if ( $hook && 'woocommerce' === $parent && function_exists( 'wc_admin_connect_page' ) ) {
 				wc_admin_connect_page(
 					array(
 						'id'        => $slug,
@@ -99,6 +117,34 @@ class BackendController {
 				);
 			}
 		}
+	}
+
+	/**
+	 * Where the pages go for the current user: the WooCommerce menu, or the
+	 * plugin's own top-level menu. That menu uses the slug of the first page
+	 * the user may see, as WordPress expects, so the page keeps one hook.
+	 *
+	 * @return string Parent menu slug.
+	 */
+	private static function menuParent() {
+		if ( current_user_can( self::WOO_MENU_CAP ) ) {
+			return 'woocommerce';
+		}
+		foreach ( self::pages() as $slug => $page ) {
+			if ( current_user_can( $page['capability'] ) ) {
+				add_menu_page(
+					__( 'Stock Audit', 'stock-audit-for-woocommerce' ),
+					__( 'Stock Audit', 'stock-audit-for-woocommerce' ),
+					$page['capability'],
+					$slug,
+					array( __CLASS__, 'renderPage' ),
+					'dashicons-clipboard',
+					55.7
+				);
+				return $slug;
+			}
+		}
+		return 'woocommerce';
 	}
 
 	/**
@@ -116,7 +162,7 @@ class BackendController {
 	}
 
 	/**
-	 * Renders a page's React mount point.
+	 * Renders the current plugin page.
 	 *
 	 * @return void
 	 */
@@ -125,31 +171,42 @@ class BackendController {
 		if ( ! $page || ! current_user_can( $page['capability'] ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'stock-audit-for-woocommerce' ) );
 		}
-		View::adminEcho(
-			'app.root',
-			array(
-				'page'  => $page['page'],
-				'title' => $page['title'],
-				'built' => file_exists( EXT_SIA_PLUGIN_DIR . 'view/adminhtml/web/build/admin-app.js' ),
-			)
-		);
+		$class = self::pageClass( $page['page'] );
+		if ( '' === $class ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'stock-audit-for-woocommerce' ) );
+		}
+		call_user_func( array( $class, 'render' ) );
 	}
 
 	/**
-	 * Boot data for the React app (`window.EXT_SIA_admin`).
+	 * Server-rendered page class of a page (BUILD-PLAN 5.21).
 	 *
-	 * @param string $page React page.
+	 * @param string $page Page key.
+	 * @return string Class name, or empty.
+	 */
+	public static function pageClass( $page ) {
+		$classes = array(
+			'ledger'      => Admin\LedgerPage::class,
+			'adjustments' => Admin\AdjustmentsPage::class,
+			'counts'      => Admin\CountsPage::class,
+			'reports'     => Admin\ReportsPage::class,
+			'locations'   => Admin\LocationsPage::class,
+			'anomalies'   => Admin\AnomaliesPage::class,
+			'tools'       => Admin\ToolsPage::class,
+		);
+		return isset( $classes[ $page ] ) ? $classes[ $page ] : '';
+	}
+
+	/**
+	 * Store settings for the admin scripts' number, money and date
+	 * formatting (`window.EXT_SIA_admin`).
+	 *
+	 * @param string $page Page key.
 	 * @return array<string, mixed>
 	 */
 	public static function bootData( $page ) {
-		$caps = array();
-		foreach ( Capabilities::all() as $cap ) {
-			$caps[ $cap ] = current_user_can( $cap );
-		}
 		return array(
 			'page'     => $page,
-			'adminUrl' => admin_url(),
-			'caps'     => $caps,
 			'currency' => array(
 				'symbol'    => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 				'position'  => get_option( 'woocommerce_currency_pos', 'left' ),
@@ -158,11 +215,7 @@ class BackendController {
 				'thousands' => wc_get_price_thousand_separator(),
 			),
 			'timezone' => wp_timezone_string(),
-			// Label sheet layouts (key => name) for the label print buttons.
-			'labels'   => \EXT_SIA\Services\Labels\LabelSheet::layoutOptions(),
 			'locale'   => str_replace( '_', '-', determine_locale() ),
-			// Role names for scheduled report recipients (Tools page only).
-			'roles'    => 'tools' === $page ? array_map( 'translate_user_role', wp_list_pluck( wp_roles()->roles, 'name' ) ) : array(),
 		);
 	}
 }

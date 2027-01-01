@@ -663,11 +663,32 @@ class ExportBuilder {
 			'product_id'   => (int) $row->product_id,
 			'sku'          => $product ? (string) $product->get_sku( 'edit' ) : '',
 			'field'        => Labels::priceField( $row->field ),
-			'old_value'    => null === $row->old_value ? '' : Labels::priceValue( $row->field, $row->old_value ),
-			'new_value'    => null === $row->new_value ? '' : Labels::priceValue( $row->field, $row->new_value ),
+			'old_value'    => self::priceCell( $row->field, $row->old_value ),
+			'new_value'    => self::priceCell( $row->field, $row->new_value ),
 			'user'         => $user ? $user->display_name : '',
-			'source'       => (string) $row->source,
+			'source'       => Labels::source( (string) $row->source ),
 		);
+	}
+
+	/**
+	 * A price history value for a file: prices as numbers (so a spreadsheet can
+	 * add them up), sale dates as Y-m-d in store time, '' when empty.
+	 *
+	 * @param string      $field Field.
+	 * @param string|null $value Stored value.
+	 * @return string|float
+	 */
+	private static function priceCell( $field, $value ) {
+		if ( null === $value || '' === $value ) {
+			return '';
+		}
+		if ( ! is_numeric( $value ) ) {
+			return (string) $value;
+		}
+		if ( in_array( $field, array( 'sale_from', 'sale_to' ), true ) ) {
+			return wp_date( 'Y-m-d', (int) $value );
+		}
+		return (float) $value;
 	}
 
 	/**

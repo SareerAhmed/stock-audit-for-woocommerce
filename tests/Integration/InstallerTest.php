@@ -28,18 +28,6 @@ class InstallerTest extends TestCase {
 	private $savedSettings;
 
 	/**
-	 * Site data moved aside while a test runs the real uninstaller, or null.
-	 *
-	 * @var array|null
-	 */
-	private $siteBackup = null;
-
-	/**
-	 * Suffix of the tables kept aside during a destructive test.
-	 */
-	const BACKUP_SUFFIX = '_siabak';
-
-	/**
 	 * Back up the settings option.
 	 *
 	 * @return void
@@ -63,103 +51,7 @@ class InstallerTest extends TestCase {
 		$_POST = array();
 		wp_set_current_user( 0 );
 		Installer::install();
-		if ( null !== $this->siteBackup ) {
-			$this->restoreSiteData();
-		}
 		parent::tear_down();
-	}
-
-	/**
-	 * Moves the site's plugin data aside before a test runs the real
-	 * uninstaller, so the dev site keeps its history (tables, ext_sia_ options,
-	 * saved views, fallback costs, capabilities). Tables are renamed, not
-	 * copied, so this is instant at any size; empty tables take their place.
-	 *
-	 * @return void
-	 */
-	private function protectSiteData() {
-		global $wpdb;
-		foreach ( Installer::models() as $model ) {
-			$backup = $model::tableName() . self::BACKUP_SUFFIX;
-			$found  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $backup ) ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			if ( $found ) {
-				$this->fail( "Backup table {$backup} is left from an interrupted run. Rename it back to " . $model::tableName() . ' (after dropping the empty one) before running this test.' );
-			}
-		}
-
-		$backup = array(
-			'tables'   => array(),
-			'options'  => $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value, autoload FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ext_sia_' ) . '%' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'usermeta' => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->usermeta} WHERE meta_key = %s", 'ext_sia_saved_views' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'postmeta' => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->postmeta} WHERE meta_key = %s", '_ext_sia_cost' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'roles'    => array(),
-			'counter'  => null,
-		);
-		foreach ( wp_roles()->roles as $name => $role ) {
-			$backup['roles'][ $name ] = array_intersect_key( (array) $role['capabilities'], array_flip( Capabilities::all() ) );
-		}
-		if ( isset( wp_roles()->roles[ Capabilities::COUNTER_ROLE ] ) ) {
-			$backup['counter'] = wp_roles()->roles[ Capabilities::COUNTER_ROLE ];
-		}
-
-		foreach ( Installer::models() as $model ) {
-			if ( $model::tableExists() ) {
-				$table = $model::tableName();
-				$wpdb->query( 'RENAME TABLE `' . esc_sql( $table ) . '` TO `' . esc_sql( $table . self::BACKUP_SUFFIX ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-				$backup['tables'][] = $table;
-			}
-		}
-		$this->siteBackup = $backup;
-		Installer::install();
-	}
-
-	/**
-	 * Puts back what protectSiteData() moved aside.
-	 *
-	 * @return void
-	 */
-	private function restoreSiteData() {
-		global $wpdb;
-		$backup = $this->siteBackup;
-
-		foreach ( $backup['tables'] as $table ) {
-			$wpdb->query( 'DROP TABLE IF EXISTS `' . esc_sql( $table ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			$wpdb->query( 'RENAME TABLE `' . esc_sql( $table . self::BACKUP_SUFFIX ) . '` TO `' . esc_sql( $table ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		}
-
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ext_sia_' ) . '%' ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		foreach ( $backup['options'] as $row ) {
-			$wpdb->insert( $wpdb->options, $row ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		}
-		foreach ( array(
-			'usermeta' => 'ext_sia_saved_views',
-			'postmeta' => '_ext_sia_cost',
-		) as $key => $meta_key ) {
-			$table = 'usermeta' === $key ? $wpdb->usermeta : $wpdb->postmeta;
-			$wpdb->delete( $table, array( 'meta_key' => $meta_key ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			foreach ( $backup[ $key ] as $row ) {
-				$wpdb->insert( $table, $row ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			}
-		}
-		wp_cache_flush();
-
-		if ( $backup['counter'] && ! get_role( Capabilities::COUNTER_ROLE ) ) {
-			add_role( Capabilities::COUNTER_ROLE, $backup['counter']['name'], $backup['counter']['capabilities'] );
-		}
-		foreach ( $backup['roles'] as $name => $caps ) {
-			$role = get_role( $name );
-			if ( ! $role ) {
-				continue;
-			}
-			foreach ( Capabilities::all() as $cap ) {
-				if ( array_key_exists( $cap, $caps ) ) {
-					$role->add_cap( $cap, (bool) $caps[ $cap ] );
-				} else {
-					$role->remove_cap( $cap );
-				}
-			}
-		}
-		$this->siteBackup = null;
 	}
 
 	/**
@@ -350,30 +242,161 @@ class InstallerTest extends TestCase {
 	}
 
 	/**
+	 * B10: values that cannot be used are refused with a message: a bad time
+	 * keeps the saved one, bad email addresses are dropped, and a number moved
+	 * to its lowest or highest allowed value says so.
+	 */
+	public function test_settings_save_reports_bad_values() {
+		if ( ! class_exists( 'WC_Admin_Settings' ) ) {
+			include_once WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
+		}
+		$errors = new \ReflectionProperty( 'WC_Admin_Settings', 'errors' );
+		$errors->setAccessible( true );
+		$errors->setValue( null, array() );
+		wp_set_current_user( $this->adminId() );
+
+		$_POST = array(
+			'ext_sia_settings_section' => 'alerts',
+			'alerts'                   => array(
+				'business_hours_from'   => '25:99',
+				'business_hours_to'     => '7:30',
+				'alert_emails'          => "not-an-email\nok@example.com",
+				'repeated_adjust_count' => '-5',
+				'repeated_adjust_hours' => '24',
+			),
+		);
+		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
+
+		$alerts = WooSettings::getSettings()['alerts'];
+		$this->assertMatchesRegularExpression( '/^\d{2}:\d{2}$/', $alerts['business_hours_from']['value'], 'The saved time was kept.' );
+		$this->assertNotSame( '25:99', $alerts['business_hours_from']['value'] );
+		$this->assertSame( '07:30', $alerts['business_hours_to']['value'], 'H:MM is accepted as HH:MM.' );
+		$this->assertSame( 'ok@example.com', $alerts['alert_emails']['value'] );
+		$this->assertSame( 2, $alerts['repeated_adjust_count']['value'] );
+
+		$messages = implode( "\n", (array) $errors->getValue() );
+		$this->assertStringContainsString( 'Business hours from', $messages );
+		$this->assertStringContainsString( 'not-an-email', $messages );
+		$this->assertStringContainsString( 'the lowest value allowed is 2', $messages );
+		$this->assertStringNotContainsString( 'Business hours to', $messages );
+
+		// Empty hours are not saved either.
+		$errors->setValue( null, array() );
+		$_POST['alerts']['business_hours_to'] = '';
+		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
+		$this->assertSame( '07:30', WooSettings::getSettings()['alerts']['business_hours_to']['value'] );
+		$this->assertStringContainsString( 'Business hours to', implode( "\n", (array) $errors->getValue() ) );
+		$errors->setValue( null, array() );
+	}
+
+	/**
 	 * Users without ext_sia_manage_settings cannot save.
 	 */
 	public function test_settings_save_needs_capability() {
 		wp_set_current_user( 0 );
 		update_option( Configs::EXT_SETTINGS_KEY, array() );
 		$_POST = array(
-			'ext_sia_settings_section' => 'uninstall',
-			'uninstall'                => array( 'remove_data' => '1' ),
+			'ext_sia_settings_section' => 'retention',
+			'retention'                => array( 'retention_months' => '24' ),
 		);
 		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
-		$this->assertFalse( Uninstaller::shouldRemoveData() );
+		$this->assertSame( array(), get_option( Configs::EXT_SETTINGS_KEY ) );
 	}
 
 	/**
-	 * Defaults: history is kept on uninstall.
+	 * The Stock Clerk role sees the ledger, changes stock and counts, but
+	 * cannot approve or change settings, and WooCommerce lets it into wp-admin.
 	 */
-	public function test_uninstall_keeps_history_by_default() {
-		delete_option( Configs::EXT_SETTINGS_KEY );
-		$this->assertFalse( Uninstaller::shouldRemoveData() );
+	public function test_stock_clerk_role() {
+		$role = get_role( Capabilities::CLERK_ROLE );
+		$this->assertNotNull( $role );
+		$this->assertSame( 'Stock Clerk', wp_roles()->role_names[ Capabilities::CLERK_ROLE ] );
+		$granted = array_keys( array_filter( $role->capabilities ) );
+		sort( $granted );
+		$expected = array( 'read', 'view_admin_dashboard', Capabilities::VIEW_LEDGER, Capabilities::ADJUST_STOCK, Capabilities::COUNT_STOCK );
+		sort( $expected );
+		$this->assertSame( $expected, $granted );
+
+		// A site that had only the Stock Counter role gets the clerk on upgrade.
+		remove_role( Capabilities::CLERK_ROLE );
+		Capabilities::add();
+		$this->assertNotNull( get_role( Capabilities::CLERK_ROLE ) );
+
+		$user = wp_insert_user(
+			array(
+				'user_login' => 'ext_sia_clerk_' . wp_generate_password( 6, false ),
+				'user_pass'  => wp_generate_password(),
+				'role'       => Capabilities::CLERK_ROLE,
+			)
+		);
+		$this->assertIsInt( $user );
+		$before = get_current_user_id();
+		wp_set_current_user( $user );
+		try {
+			$this->assertTrue( current_user_can( Capabilities::ADJUST_STOCK ) );
+			$this->assertFalse( current_user_can( Capabilities::APPROVE ) );
+			$this->assertFalse( current_user_can( Capabilities::MANAGE_SETTINGS ) );
+			$this->assertFalse( \EXT_SIA\Controllers\CountScreenController::countOnly( $user ) );
+			$approve = new \WP_REST_Request( 'POST', '/ext-sia/v1/adjustments/1/approve' );
+			$this->assertSame( 403, rest_do_request( $approve )->get_status() );
+
+			// After login the clerk starts on the ledger, not the profile screen.
+			$clerk = get_userdata( $user );
+			$this->assertSame( admin_url( 'admin.php?page=ext-sia-ledger' ), \EXT_SIA\Controllers\CountScreenController::loginRedirect( admin_url( 'profile.php' ), admin_url(), $clerk ) );
+			$this->assertSame( admin_url( 'admin.php?page=ext-sia-ledger' ), \EXT_SIA\Controllers\CountScreenController::wooLoginRedirect( wc_get_page_permalink( 'myaccount' ), $clerk ) );
+
+			// The clerk cannot open the WooCommerce menu, so the pages get a
+			// menu of their own that opens the ledger.
+			global $menu, $submenu, $admin_page_hooks, $_registered_pages;
+			$saved   = array( $menu, $submenu, $admin_page_hooks, $_registered_pages );
+			$menu    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			\EXT_SIA\Controllers\BackendController::registerPages();
+			$top = array_column( $menu, 2 );
+			$this->assertContains( 'ext-sia-ledger', $top );
+			$this->assertSame( array( 'ext-sia-ledger', 'ext-sia-adjustments', 'ext-sia-reports', 'ext-sia-locations', 'ext-sia-anomalies' ), array_column( $submenu['ext-sia-ledger'], 2 ) );
+			$this->assertArrayNotHasKey( 'woocommerce', $submenu );
+
+			// An administrator keeps them under WooCommerce.
+			$admins = get_users(
+				array(
+					'role'   => 'administrator',
+					'number' => 1,
+					'fields' => 'ID',
+				)
+			);
+			wp_set_current_user( (int) $admins[0] );
+			$menu    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			\EXT_SIA\Controllers\BackendController::registerPages();
+			$this->assertSame( array(), $menu );
+			$this->assertContains( 'ext-sia-ledger', array_column( $submenu['woocommerce'], 2 ) );
+			list( $menu, $submenu, $admin_page_hooks, $_registered_pages ) = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		} finally {
+			wp_set_current_user( $before );
+			require_once ABSPATH . 'wp-admin/includes/user.php';
+			wp_delete_user( $user );
+		}
+	}
+
+	/**
+	 * Uninstall always keeps the history, even when an old "Remove all data
+	 * on uninstall" choice is still stored.
+	 */
+	public function test_uninstall_keeps_history() {
+		update_option(
+			Configs::EXT_SETTINGS_KEY,
+			array( 'uninstall' => array( 'remove_data' => array( 'value' => true ) ) )
+		);
 		Uninstaller::cleanupSite();
+		$this->assertNotFalse( get_option( Configs::EXT_SETTINGS_KEY ) );
+		$this->assertNotFalse( get_option( Installer::OPTION_VERSION ) );
+		$this->assertTrue( get_role( 'administrator' )->has_cap( Capabilities::VIEW_LEDGER ) );
 		foreach ( Installer::models() as $model ) {
 			$this->assertTrue( $model::tableExists() );
 		}
 		$this->assertNotNull( get_role( Capabilities::COUNTER_ROLE ) );
+		$this->assertNotNull( get_role( Capabilities::CLERK_ROLE ) );
 	}
 
 	/**
@@ -419,32 +442,5 @@ class InstallerTest extends TestCase {
 			$wpdb->delete( \EXT_SIA\Models\Counts::tableName(), array( 'id' => $count ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
 			$wpdb->delete( \EXT_SIA\Models\Adjustments::tableName(), array( 'id' => $adjustment ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
 		}
-	}
-
-	/**
-	 * When chosen, uninstall removes tables, options, caps and the role.
-	 * The site's real data is moved aside first and put back in tear_down().
-	 */
-	public function test_uninstall_removes_everything_when_chosen() {
-		$this->protectSiteData();
-		update_option(
-			Configs::EXT_SETTINGS_KEY,
-			array( 'uninstall' => array( 'remove_data' => array( 'value' => true ) ) )
-		);
-		$exports = \EXT_SIA\Services\Export\ExportBuilder::dir();
-		// Any file name, a dot file and one starting with a comma or "!" included.
-		foreach ( array( 'test-export.csv', '.test-hidden', ',test-comma.csv', '!test-bang.csv' ) as $name ) {
-			file_put_contents( $exports . $name, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
-		}
-		Uninstaller::cleanupSite();
-		$this->assertDirectoryDoesNotExist( $exports, 'Export files go too.' );
-
-		foreach ( Installer::models() as $model ) {
-			$this->assertFalse( $model::tableExists(), $model::tableName() . ' still exists' );
-		}
-		$this->assertFalse( get_option( Configs::EXT_SETTINGS_KEY ) );
-		$this->assertFalse( get_option( Installer::OPTION_VERSION ) );
-		$this->assertNull( get_role( Capabilities::COUNTER_ROLE ) );
-		$this->assertFalse( get_role( 'administrator' )->has_cap( Capabilities::VIEW_LEDGER ) );
 	}
 }

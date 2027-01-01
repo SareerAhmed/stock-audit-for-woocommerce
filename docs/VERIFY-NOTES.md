@@ -143,3 +143,27 @@ Checked against the plugins' own code on this machine (read only).
 
 **Not on this machine (waiting for the user):** Product Bundles (code uses `wc_pb_get_bundled_order_item_container()` only if it exists — not yet checked) and the FmeAddons Barcode & QR Code plugin.
 
+## 5.21 — admin pages without React (2026-12-17)
+
+| Item | Finding | Source | Decision |
+|---|---|---|---|
+| Enhanced selects on our admin pages | WooCommerce registers the script handle `selectWoo` (also a dependency of `wc-enhanced-select`) and the style handle `woocommerce_admin_styles` (`assets/css/admin.css`, which styles `.select2`) for its admin screens. | `includes/admin/class-wc-admin-assets.php` lines 102, 336 (WooCommerce 11.3.2) | `Plugin::onAdminEnqueueScripts()` enqueues both on the plugin's pages; `behaviors.js` turns `select.ext-sia-select` and the product search into selectWoo boxes when it is loaded. |
+
+
+## 5.22 — QA findings B14 and B17 (2026-12-29)
+
+| Item | Finding | Source | Decision |
+|---|---|---|---|
+| `_stock` stored as `777.000000` after `wp ext-sia adjust --mode=set` (B14) | WooCommerce's own `wc_update_product_stock( $product, $qty, 'set' )` writes `number_format( $new_stock, WC_ROUNDING_PRECISION, '.', '' )` into `_stock`; `WC_ROUNDING_PRECISION` is 6. The product edit screen writes through `set_stock_quantity()` + `save()`, which stores `777`. WooCommerce reads both with `wc_stock_amount()`, so they are the same stock. | `includes/data-stores/class-wc-product-data-store-cpt.php` `update_product_stock()` ~1932; `includes/class-woocommerce.php` line 598 (WooCommerce 11.4.1) | No change. Stock is changed only through WooCommerce's function (SPEC rule); writing the meta ourselves would bypass it. |
+| Product save refused on the server shows "no message" (B17) | `WC_Admin_Meta_Boxes::add_error()` keeps the message and `append_to_error_store()` saves it on `shutdown`, which runs after our redirect's `exit`. The edit screen prints it in `#wp__notice-list`, which WooCommerce's admin script moves above the form after the page loads. The QA script read the notices before that move. | `includes/admin/class-wc-admin-meta-boxes.php` lines 64–65, 95–117 | Message works; it now starts "The product was not saved." The real B17 layout fault was `css/admin.css` still using the old `sia-` class prefix, so none of its rules applied (quick edit "Reason *" beside "Backorders"). |
+
+## 5.23 — help tips (2027-01-01, WooCommerce 11.4.2)
+
+- `wc_help_tip( $tip, $allow_html = false )` (`includes/wc-core-functions.php`) returns `<span class="woocommerce-help-tip" tabindex="0" aria-label="…" data-tip="…"></span>`, text escaped with `esc_attr()`, and runs the `wc_help_tip` filter. `AdminUi::tipHtml()` uses it (plain text only).
+- The tipTip script is registered in `includes/admin/class-wc-admin-assets.php` as `wc-jquery-tiptip`, with the old handle `jquery-tiptip` kept as `legacy_handle`. WooCommerce starts it (`$( '.tips, .help_tip, .woocommerce-help-tip' ).tipTip( { attribute: 'data-tip', … } )` in `assets/js/admin/woocommerce_admin.js`) only on `wc_get_screen_ids()` screens; the plugin pages are not on that list, so the plugin enqueues the handle itself and `tips.js` starts it. The settings, product and order screens are WooCommerce screens, so their tips start there. The icon style comes from `woocommerce_admin_styles`, already loaded on the plugin pages.
+
+## 5.24 — pages for users without the WooCommerce menu (2027-01-01, WordPress 7.2, WooCommerce 11.4.2)
+
+- `WC_Admin_Menus::admin_menu()` adds the WooCommerce top-level menu with `edit_others_shop_orders` (class-wc-admin-menus.php:97).
+- `WC_Admin::prevent_admin_access()` lets a user into wp-admin with `edit_posts`, `manage_woocommerce` or `view_admin_dashboard` (class-wc-admin.php:195), then the `woocommerce_prevent_admin_access` filter.
+- When the user cannot open a top-level menu, wp-admin/includes/menu.php makes its first allowed submenu the parent. `WC_Admin_Menus::menu_order_count()` then runs `unset( $submenu['woocommerce'][0] )` (line 303), which removed the Stock Ledger link, and `wp_admin_page_exists()` (new in WordPress 7.2, plugin.php:2202) computed `admin_page_ext-sia-ledger` instead of the registered `woocommerce_page_ext-sia-ledger` and answered 404. Hence the own "Stock Audit" menu for such users (BUILD-PLAN 5.25).

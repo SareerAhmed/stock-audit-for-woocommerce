@@ -203,6 +203,30 @@ class SecurityTest extends TestCase {
 	}
 
 	/**
+	 * WooCommerce keeps users without `edit_posts` or `manage_woocommerce` out
+	 * of wp-admin; the Stock Counter role is let in (to its count screen),
+	 * other such users are not. Logging in on My account sends a counter to
+	 * the count screen.
+	 *
+	 * @return void
+	 */
+	public function test_counter_may_enter_wp_admin() {
+		$counter  = $this->user( Capabilities::COUNTER_ROLE );
+		$customer = $this->user( 'customer' );
+		$screen   = admin_url( 'admin.php?page=' . \EXT_SIA\Controllers\CountScreenController::SLUG );
+
+		wp_set_current_user( $counter );
+		$this->assertFalse( apply_filters( 'woocommerce_prevent_admin_access', true ), 'A Stock Counter reaches wp-admin.' );
+		$this->assertSame( $screen, apply_filters( 'woocommerce_login_redirect', wc_get_page_permalink( 'myaccount' ), get_userdata( $counter ) ) );
+
+		wp_set_current_user( $customer );
+		$this->assertTrue( apply_filters( 'woocommerce_prevent_admin_access', true ), 'A customer is still kept out.' );
+		$this->assertSame( 'https://example.test/', apply_filters( 'woocommerce_login_redirect', 'https://example.test/', get_userdata( $customer ) ) );
+
+		wp_set_current_user( $this->adminId() );
+	}
+
+	/**
 	 * A counter cannot open, pause, resume or finish a count they cannot see
 	 * (another person's draft, or lines assigned only to someone else).
 	 *

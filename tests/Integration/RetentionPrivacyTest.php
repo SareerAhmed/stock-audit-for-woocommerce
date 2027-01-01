@@ -178,6 +178,14 @@ class RetentionPrivacyTest extends TestCase {
 		$this->assertGreaterThan( 0, (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . PeriodTotals::tableName() . ' WHERE product_id = %d', $p ) ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
 
 		$after = $this->snapshot( $months, $term, $p, $q );
+
+		// Before the first kept month, a product starts where that month
+		// opened (here 0), not at today's stock.
+		$early = StockAsOf::at( DateRange::endUtc( $start->modify( '-1 month' )->format( 'Y-m-t' ) ), true );
+		foreach ( array( $p, $q ) as $id ) {
+			$this->assertEqualsWithDelta( 0, $early[ $id . '|0' ]['qty'], 0.0001, 'Stock before the history began.' );
+		}
+
 		foreach ( $before as $label => $figures ) {
 			foreach ( $figures as $key => $value ) {
 				$this->assertEqualsWithDelta( $value, $after[ $label ][ $key ], 0.0001, $label . ' ' . $key );

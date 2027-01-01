@@ -28,6 +28,13 @@ class DemoSeederTest extends TestCase {
 	use VerifiesLedger;
 
 	/**
+	 * Whether this test seeded the demo store (and so may remove it).
+	 *
+	 * @var bool
+	 */
+	private $seeded = false;
+
+	/**
 	 * Quiet mail.
 	 *
 	 * @return void
@@ -44,7 +51,8 @@ class DemoSeederTest extends TestCase {
 	 * @return void
 	 */
 	protected function tear_down() {
-		if ( DemoSeeder::productIds() ) {
+		// Only what this test seeded: demo data the site had before is left alone.
+		if ( $this->seeded && DemoSeeder::productIds() ) {
 			DemoSeeder::remove();
 		}
 		EventGrouper::flush();
@@ -61,7 +69,8 @@ class DemoSeederTest extends TestCase {
 		global $wpdb;
 		$this->assertSame( array(), DemoSeeder::productIds(), 'The test site already has demo data; run wp ext-sia demo --remove first.' );
 
-		$summary = DemoSeeder::seed( $this->adminId() );
+		$summary      = DemoSeeder::seed( $this->adminId() );
+		$this->seeded = is_array( $summary );
 		$this->assertIsArray( $summary );
 		$this->assertSame( count( DemoSeeder::PRODUCTS ), $summary['products'] );
 		$this->assertGreaterThan( 0, $summary['orders'] );

@@ -421,7 +421,8 @@ class IntegrationsTest extends TestCase {
 		StockChanger::change( wc_get_product( $id ), 'decrease', 1 );
 		$this->assertEquals( 3, $this->stock( $id ) );
 		$this->assertEquals( 3, StockChanger::stockAt( $id, null ) );
-		if ( ! MultiLocations::active() ) {
+		// The site may have its own storage locations (the owner's "warehouse").
+		if ( ! MultiLocations::active() && array() === \EXT_SIA\Services\Locations\OwnLocations::all() ) {
 			$this->assertSame( array(), StockChanger::locations() );
 		}
 	}

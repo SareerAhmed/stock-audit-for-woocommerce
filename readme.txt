@@ -18,7 +18,7 @@ Count your stock, see what went missing and what it cost, and know the reason fo
 
 **Stock counts on a phone.** Full, partial, cycle and blind counts in the browser with the phone camera, a USB or Bluetooth scanner, or a printed sheet. Several people can count at once. Differences go to recount and approval, and an applied count can be undone.
 
-**A reason for every change.** Manual changes, bulk adjustments and goods received ask for a reason from your own list (damaged, theft, lost, count correction and more). Large changes can wait for approval. Every adjustment can be undone.
+**A reason for every change.** Manual changes, bulk adjustments and goods received ask for a reason from your own list (damaged, theft, lost, count correction and more). Large changes made by staff who may not approve wait for an approver; administrators and shop managers can approve, so their own changes apply at once. Every adjustment can be undone.
 
 **Shrinkage and variance in money.** The value of missing stock at cost and retail by reason, product, category, location and staff member, the shrinkage rate against sales, count accuracy, and the products that are often wrong. Every figure opens the ledger lines behind it.
 
@@ -72,11 +72,15 @@ Yes, with both the High-Performance Order Storage and the legacy posts storage, 
 
 = Is my stock history deleted when I delete the plugin? =
 
-No. History is kept unless you tick "Remove all data on uninstall" under WooCommerce → Settings → Stock Audit → Uninstall.
+No. Deleting the plugin never deletes the stock history. If you install it again, the same ledger continues.
 
 = Does it call outside servers? =
 
 No. Slack and webhook alerts go only to the URLs you enter.
+
+= Why did my large adjustment not wait for approval? =
+
+The approval thresholds hold adjustments made by people who may not approve. Administrators and shop managers have the "approve" permission, so their own adjustments apply at once. To make a staff member's large changes wait, give them a role with "adjust stock" but without "approve" (for example with a role editor plugin).
 
 == Changelog ==
 
@@ -85,7 +89,7 @@ No. Slack and webhook alerts go only to the URLs you enter.
 
 == Uninstall ==
 
-Deleting the plugin removes its scheduled background tasks. Stock history, counts, settings and the Stock Counter role are removed only when "Remove all data on uninstall" is ticked. Products, orders and stock levels are never changed.
+Deleting the plugin removes its scheduled background tasks only. Stock history, counts, settings and the Stock Counter and Stock Clerk roles are always kept, so the audit trail is never lost by accident. Products, orders and stock levels are never changed.
 
 == Privacy Policy ==
 

@@ -315,6 +315,36 @@ class ShrinkageTest extends TestCase {
 	}
 
 	/**
+	 * B16: an undo counts for the staff member whose change it reverses, not
+	 * for the person who pressed Undo (who showed a negative figure), and the
+	 * staff rows still equal their ledger views.
+	 */
+	public function test_undo_counts_for_the_person_who_made_the_change() {
+		$this->ledgerMayNotAddUp( 'Report fixture: made-up ledger lines with fixed dates and costs; stock is not changed.' );
+		list( $a, , $staff, $top ) = $this->scenario();
+		$undoer                    = $this->adminId();
+		$damaged                   = (int) ReasonRepository::findBySlug( 'damaged' )->id;
+
+		$x = $this->line( $a, 0, '2026-03-20', 'adjustment', -3, 4, 10, $damaged, $staff );
+		$this->line( $a, 0, '2026-03-21', 'adjustment_undo', 3, 4, 10, $damaged, $undoer, $x );
+
+		$report = ShrinkageReport::run( $this->input( $top ), 0 );
+		$users  = wp_list_pluck( $report['groups']['user'], 'cost', 'key' );
+		$this->assertEquals( 14, $users[ $staff ], 'The undone loss nets to 0 for the staff member.' );
+		$this->assertEquals( 22, $users[0] );
+		$this->assertTrue( ! isset( $users[ $undoer ] ) || 0.0 === (float) $users[ $undoer ], 'No negative shrinkage for the person who undid it.' );
+		$this->assertEquals( 36, $report['totals']['cost'], 'Totals unchanged.' );
+
+		foreach ( $report['groups']['user'] as $row ) {
+			wp_parse_str( (string) wp_parse_url( $row['ledger_url'], PHP_URL_QUERY ), $query );
+			$this->assertEqualsWithDelta( -$row['cost'], LedgerQuery::totals( $query )['value'], 0.0001, 'Staff row ' . $row['key'] );
+		}
+
+		$only = ShrinkageReport::run( array_merge( $this->input( $top ), array( 'user' => $undoer ) ) );
+		$this->assertEquals( 0, $only['totals']['cost'], 'Filtering by the person who undid it shows nothing.' );
+	}
+
+	/**
 	 * Ledger filters added for the dashboard.
 	 */
 	public function test_ledger_filters() {
