@@ -348,7 +348,7 @@ Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_st
 - Reason list, required reasons per role, approval thresholds, alert thresholds and business hours.
 - Direct database check interval.
 - Rebuild past history: on/off and how far back.
-- Uninstall choice: keep or remove the history; **default is keep**.
+- Uninstall always keeps the history (counts, settings and the Stock Counter role too); there is no option to remove it (owner's decision 2026-12-31, BUILD-PLAN 5.23).
 
 ### 7.12 Compatibility, performance and developer
 
@@ -532,7 +532,7 @@ Indexes: `(product_id, created_at)`, `(created_at)`, `(order_id)`, `(reason_id, 
 12. Rebuilt history from order notes.
 13. Exports (CSV, Excel, PDF), scheduled reports, background export jobs.
 14. Integrations: Multi Locations Inventory, Barcode and QR Code, Bundles, Composite, Subscriptions.
-15. Retention and period summarising, uninstall choice, privacy export/erase, multisite, Site Health/status report.
+15. Retention and period summarising, uninstall (keeps history), privacy export/erase, multisite, Site Health/status report.
 16. Translations, QIT, reviewer test flows, demo site with sample data.
 
 ---

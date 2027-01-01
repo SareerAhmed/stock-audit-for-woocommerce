@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T13:48:15+01:00\n"
+"POT-Creation-Date: 2026-12-31T14:36:43+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stock-audit-for-woocommerce\n"
@@ -918,210 +918,198 @@ msgstr ""
 msgid "Retention"
 msgstr ""
 
-#: Etc/Configs.php:45
-msgid "Uninstall"
-msgstr ""
-
-#: Etc/Configs.php:60
+#: Etc/Configs.php:59
 msgid "Reason required for"
 msgstr ""
 
-#: Etc/Configs.php:61
+#: Etc/Configs.php:60
 msgid "Users with these roles must pick a reason when they change stock by hand. Other users may add one."
 msgstr ""
 
-#: Etc/Configs.php:67
+#: Etc/Configs.php:66
 msgid "Approval above quantity"
 msgstr ""
 
-#: Etc/Configs.php:68
+#: Etc/Configs.php:67
 msgid "Adjustments that change more units than this wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:75
+#: Etc/Configs.php:74
 msgid "Approval above value"
 msgstr ""
 
-#: Etc/Configs.php:76
+#: Etc/Configs.php:75
 msgid "Adjustments worth more than this at cost wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:86
+#: Etc/Configs.php:85
 msgid "Ask for recounts"
 msgstr ""
 
-#: Etc/Configs.php:87
+#: Etc/Configs.php:86
 msgid "Request a recount when a counted line differs from the expected quantity by more than the tolerance."
 msgstr ""
 
-#: Etc/Configs.php:92
+#: Etc/Configs.php:91
 msgid "Recount tolerance (units)"
 msgstr ""
 
-#: Etc/Configs.php:99
+#: Etc/Configs.php:98
 msgid "Recount by a second counter"
 msgstr ""
 
-#: Etc/Configs.php:100
+#: Etc/Configs.php:99
 msgid "The recount must be done by a different staff member."
 msgstr ""
 
-#: Etc/Configs.php:105
+#: Etc/Configs.php:104
 msgid "Variance alert above value"
 msgstr ""
 
-#: Etc/Configs.php:106
+#: Etc/Configs.php:105
 msgid "Send an alert when a count differs by more than this value at cost. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:116
+#: Etc/Configs.php:115
 msgid "Flag adjustments above quantity"
 msgstr ""
 
-#: Etc/Configs.php:117
-#: Etc/Configs.php:125
+#: Etc/Configs.php:116
+#: Etc/Configs.php:124
 msgid "0 turns this check off."
 msgstr ""
 
-#: Etc/Configs.php:124
+#: Etc/Configs.php:123
 msgid "Flag adjustments above value"
 msgstr ""
 
-#: Etc/Configs.php:132
+#: Etc/Configs.php:131
 msgid "Business days"
 msgstr ""
 
-#: Etc/Configs.php:138
+#: Etc/Configs.php:137
 msgid "Business hours from"
 msgstr ""
 
-#: Etc/Configs.php:139
+#: Etc/Configs.php:138
 msgid "Store time, 24-hour format (HH:MM). Changes outside business hours are flagged."
 msgstr ""
 
-#: Etc/Configs.php:145
+#: Etc/Configs.php:144
 msgid "Business hours to"
 msgstr ""
 
-#: Etc/Configs.php:151
+#: Etc/Configs.php:150
 msgid "Repeated adjustments: count"
 msgstr ""
 
-#: Etc/Configs.php:152
+#: Etc/Configs.php:151
 msgid "Flag when one user adjusts the same product this many times within the window."
 msgstr ""
 
-#: Etc/Configs.php:158
+#: Etc/Configs.php:157
 msgid "Repeated adjustments: window (hours)"
 msgstr ""
 
-#: Etc/Configs.php:164
+#: Etc/Configs.php:163
 msgid "Send alerts"
 msgstr ""
 
-#: Etc/Configs.php:167
+#: Etc/Configs.php:166
 msgid "At once"
 msgstr ""
 
-#: Etc/Configs.php:168
+#: Etc/Configs.php:167
 msgid "Daily digest"
 msgstr ""
 
-#: Etc/Configs.php:169
+#: Etc/Configs.php:168
 msgid "Weekly digest"
 msgstr ""
 
-#: Etc/Configs.php:174
+#: Etc/Configs.php:173
 msgid "Alert email recipients"
 msgstr ""
 
-#: Etc/Configs.php:175
+#: Etc/Configs.php:174
 msgid "One address per line. Empty sends to the site admin email."
 msgstr ""
 
-#: Etc/Configs.php:181
+#: Etc/Configs.php:180
 msgid "Slack webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:182
+#: Etc/Configs.php:181
 msgid "Optional. Alerts are posted only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:187
+#: Etc/Configs.php:186
 msgid "Webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:188
+#: Etc/Configs.php:187
 msgid "Optional. Alerts are sent as JSON only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:196
+#: Etc/Configs.php:195
 #: Services/Status/StatusReport.php:93
 #: view/adminhtml/templates/admin/tools/page.php:55
 msgid "Direct database check"
 msgstr ""
 
-#: Etc/Configs.php:197
+#: Etc/Configs.php:196
 msgid "How often to compare live stock with the ledger to find changes made directly in the database."
 msgstr ""
 
-#: Etc/Configs.php:200
+#: Etc/Configs.php:199
 msgid "Off"
 msgstr ""
 
-#: Etc/Configs.php:201
+#: Etc/Configs.php:200
 msgid "Hourly"
 msgstr ""
 
-#: Etc/Configs.php:202
+#: Etc/Configs.php:201
 msgid "Twice a day"
 msgstr ""
 
-#: Etc/Configs.php:203
+#: Etc/Configs.php:202
 msgid "Daily"
 msgstr ""
 
-#: Etc/Configs.php:211
+#: Etc/Configs.php:210
 #: view/adminhtml/templates/admin/tools/page.php:30
 msgid "Rebuild past history"
 msgstr ""
 
-#: Etc/Configs.php:212
+#: Etc/Configs.php:211
 msgid "On activation, rebuild past sales and refunds from WooCommerce order notes in the background."
 msgstr ""
 
-#: Etc/Configs.php:217
+#: Etc/Configs.php:216
 msgid "Months to rebuild"
 msgstr ""
 
-#: Etc/Configs.php:227
+#: Etc/Configs.php:226
 msgid "Keep history"
 msgstr ""
 
 #. translators: %d: months
-#: Etc/Configs.php:230
+#: Etc/Configs.php:229
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
 msgstr ""
 
-#: Etc/Configs.php:231
+#: Etc/Configs.php:230
 msgid "For a set period"
 msgstr ""
 
-#: Etc/Configs.php:236
+#: Etc/Configs.php:235
 msgid "Keep detailed lines for (months)"
 msgstr ""
 
-#: Etc/Configs.php:237
+#: Etc/Configs.php:236
 msgid "Older lines are summarised into monthly totals so reports still work."
-msgstr ""
-
-#: Etc/Configs.php:246
-msgid "Remove all data on uninstall"
-msgstr ""
-
-#: Etc/Configs.php:247
-msgid "When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history."
 msgstr ""
 
 #: Plugin.php:124

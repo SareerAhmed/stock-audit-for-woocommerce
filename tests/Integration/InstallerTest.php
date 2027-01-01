@@ -28,18 +28,6 @@ class InstallerTest extends TestCase {
 	private $savedSettings;
 
 	/**
-	 * Site data moved aside while a test runs the real uninstaller, or null.
-	 *
-	 * @var array|null
-	 */
-	private $siteBackup = null;
-
-	/**
-	 * Suffix of the tables kept aside during a destructive test.
-	 */
-	const BACKUP_SUFFIX = '_siabak';
-
-	/**
 	 * Back up the settings option.
 	 *
 	 * @return void
@@ -63,103 +51,7 @@ class InstallerTest extends TestCase {
 		$_POST = array();
 		wp_set_current_user( 0 );
 		Installer::install();
-		if ( null !== $this->siteBackup ) {
-			$this->restoreSiteData();
-		}
 		parent::tear_down();
-	}
-
-	/**
-	 * Moves the site's plugin data aside before a test runs the real
-	 * uninstaller, so the dev site keeps its history (tables, ext_sia_ options,
-	 * saved views, fallback costs, capabilities). Tables are renamed, not
-	 * copied, so this is instant at any size; empty tables take their place.
-	 *
-	 * @return void
-	 */
-	private function protectSiteData() {
-		global $wpdb;
-		foreach ( Installer::models() as $model ) {
-			$backup = $model::tableName() . self::BACKUP_SUFFIX;
-			$found  = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $backup ) ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			if ( $found ) {
-				$this->fail( "Backup table {$backup} is left from an interrupted run. Rename it back to " . $model::tableName() . ' (after dropping the empty one) before running this test.' );
-			}
-		}
-
-		$backup = array(
-			'tables'   => array(),
-			'options'  => $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value, autoload FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ext_sia_' ) . '%' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'usermeta' => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->usermeta} WHERE meta_key = %s", 'ext_sia_saved_views' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'postmeta' => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->postmeta} WHERE meta_key = %s", '_ext_sia_cost' ), ARRAY_A ), // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			'roles'    => array(),
-			'counter'  => null,
-		);
-		foreach ( wp_roles()->roles as $name => $role ) {
-			$backup['roles'][ $name ] = array_intersect_key( (array) $role['capabilities'], array_flip( Capabilities::all() ) );
-		}
-		if ( isset( wp_roles()->roles[ Capabilities::COUNTER_ROLE ] ) ) {
-			$backup['counter'] = wp_roles()->roles[ Capabilities::COUNTER_ROLE ];
-		}
-
-		foreach ( Installer::models() as $model ) {
-			if ( $model::tableExists() ) {
-				$table = $model::tableName();
-				$wpdb->query( 'RENAME TABLE `' . esc_sql( $table ) . '` TO `' . esc_sql( $table . self::BACKUP_SUFFIX ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-				$backup['tables'][] = $table;
-			}
-		}
-		$this->siteBackup = $backup;
-		Installer::install();
-	}
-
-	/**
-	 * Puts back what protectSiteData() moved aside.
-	 *
-	 * @return void
-	 */
-	private function restoreSiteData() {
-		global $wpdb;
-		$backup = $this->siteBackup;
-
-		foreach ( $backup['tables'] as $table ) {
-			$wpdb->query( 'DROP TABLE IF EXISTS `' . esc_sql( $table ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			$wpdb->query( 'RENAME TABLE `' . esc_sql( $table . self::BACKUP_SUFFIX ) . '` TO `' . esc_sql( $table ) . '`' ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		}
-
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'ext_sia_' ) . '%' ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		foreach ( $backup['options'] as $row ) {
-			$wpdb->insert( $wpdb->options, $row ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-		}
-		foreach ( array(
-			'usermeta' => 'ext_sia_saved_views',
-			'postmeta' => '_ext_sia_cost',
-		) as $key => $meta_key ) {
-			$table = 'usermeta' === $key ? $wpdb->usermeta : $wpdb->postmeta;
-			$wpdb->delete( $table, array( 'meta_key' => $meta_key ) ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			foreach ( $backup[ $key ] as $row ) {
-				$wpdb->insert( $table, $row ); // phpcs:ignore WordPress.DB -- Test-only query on the test's own data.
-			}
-		}
-		wp_cache_flush();
-
-		if ( $backup['counter'] && ! get_role( Capabilities::COUNTER_ROLE ) ) {
-			add_role( Capabilities::COUNTER_ROLE, $backup['counter']['name'], $backup['counter']['capabilities'] );
-		}
-		foreach ( $backup['roles'] as $name => $caps ) {
-			$role = get_role( $name );
-			if ( ! $role ) {
-				continue;
-			}
-			foreach ( Capabilities::all() as $cap ) {
-				if ( array_key_exists( $cap, $caps ) ) {
-					$role->add_cap( $cap, (bool) $caps[ $cap ] );
-				} else {
-					$role->remove_cap( $cap );
-				}
-			}
-		}
-		$this->siteBackup = null;
 	}
 
 	/**
@@ -404,20 +296,26 @@ class InstallerTest extends TestCase {
 		wp_set_current_user( 0 );
 		update_option( Configs::EXT_SETTINGS_KEY, array() );
 		$_POST = array(
-			'ext_sia_settings_section' => 'uninstall',
-			'uninstall'                => array( 'remove_data' => '1' ),
+			'ext_sia_settings_section' => 'retention',
+			'retention'                => array( 'retention_months' => '24' ),
 		);
 		WooSettingsTab::init( \EXT_SIA\Plugin::SETTINGS_TAB, 'Stock Audit' )->save_settings();
-		$this->assertFalse( Uninstaller::shouldRemoveData() );
+		$this->assertSame( array(), get_option( Configs::EXT_SETTINGS_KEY ) );
 	}
 
 	/**
-	 * Defaults: history is kept on uninstall.
+	 * Uninstall always keeps the history, even when an old "Remove all data
+	 * on uninstall" choice is still stored.
 	 */
-	public function test_uninstall_keeps_history_by_default() {
-		delete_option( Configs::EXT_SETTINGS_KEY );
-		$this->assertFalse( Uninstaller::shouldRemoveData() );
+	public function test_uninstall_keeps_history() {
+		update_option(
+			Configs::EXT_SETTINGS_KEY,
+			array( 'uninstall' => array( 'remove_data' => array( 'value' => true ) ) )
+		);
 		Uninstaller::cleanupSite();
+		$this->assertNotFalse( get_option( Configs::EXT_SETTINGS_KEY ) );
+		$this->assertNotFalse( get_option( Installer::OPTION_VERSION ) );
+		$this->assertTrue( get_role( 'administrator' )->has_cap( Capabilities::VIEW_LEDGER ) );
 		foreach ( Installer::models() as $model ) {
 			$this->assertTrue( $model::tableExists() );
 		}
@@ -467,32 +365,5 @@ class InstallerTest extends TestCase {
 			$wpdb->delete( \EXT_SIA\Models\Counts::tableName(), array( 'id' => $count ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
 			$wpdb->delete( \EXT_SIA\Models\Adjustments::tableName(), array( 'id' => $adjustment ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test-only row.
 		}
-	}
-
-	/**
-	 * When chosen, uninstall removes tables, options, caps and the role.
-	 * The site's real data is moved aside first and put back in tear_down().
-	 */
-	public function test_uninstall_removes_everything_when_chosen() {
-		$this->protectSiteData();
-		update_option(
-			Configs::EXT_SETTINGS_KEY,
-			array( 'uninstall' => array( 'remove_data' => array( 'value' => true ) ) )
-		);
-		$exports = \EXT_SIA\Services\Export\ExportBuilder::dir();
-		// Any file name, a dot file and one starting with a comma or "!" included.
-		foreach ( array( 'test-export.csv', '.test-hidden', ',test-comma.csv', '!test-bang.csv' ) as $name ) {
-			file_put_contents( $exports . $name, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Test reads or writes a temporary file.
-		}
-		Uninstaller::cleanupSite();
-		$this->assertDirectoryDoesNotExist( $exports, 'Export files go too.' );
-
-		foreach ( Installer::models() as $model ) {
-			$this->assertFalse( $model::tableExists(), $model::tableName() . ' still exists' );
-		}
-		$this->assertFalse( get_option( Configs::EXT_SETTINGS_KEY ) );
-		$this->assertFalse( get_option( Installer::OPTION_VERSION ) );
-		$this->assertNull( get_role( Capabilities::COUNTER_ROLE ) );
-		$this->assertFalse( get_role( 'administrator' )->has_cap( Capabilities::VIEW_LEDGER ) );
 	}
 }

@@ -42,7 +42,6 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 			'background_checks'     => __( 'Background checks', 'stock-audit-for-woocommerce' ),
 			'history_rebuild'       => __( 'Past history', 'stock-audit-for-woocommerce' ),
 			'retention'             => __( 'Retention', 'stock-audit-for-woocommerce' ),
-			'uninstall'             => __( 'Uninstall', 'stock-audit-for-woocommerce' ),
 		);
 	}
 
@@ -237,15 +236,6 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 					'description' => __( 'Older lines are summarised into monthly totals so reports still work.', 'stock-audit-for-woocommerce' ),
 					'type'        => 'number',
 					'min'         => 12,
-				),
-			),
-
-			'uninstall'             => array(
-				'remove_data' => array(
-					'value'       => false,
-					'label'       => __( 'Remove all data on uninstall', 'stock-audit-for-woocommerce' ),
-					'description' => __( 'When ticked, deleting the plugin also deletes the stock history, counts, settings and the Stock Counter role. Leave unticked to keep the history.', 'stock-audit-for-woocommerce' ),
-					'type'        => 'checkbox',
 				),
 			),
 		);

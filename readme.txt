@@ -72,7 +72,7 @@ Yes, with both the High-Performance Order Storage and the legacy posts storage, 
 
 = Is my stock history deleted when I delete the plugin? =
 
-No. History is kept unless you tick "Remove all data on uninstall" under WooCommerce → Settings → Stock Audit → Uninstall.
+No. Deleting the plugin never deletes the stock history. If you install it again, the same ledger continues.
 
 = Does it call outside servers? =
 
@@ -89,7 +89,7 @@ The approval thresholds hold adjustments made by people who may not approve. Adm
 
 == Uninstall ==
 
-Deleting the plugin removes its scheduled background tasks. Stock history, counts, settings and the Stock Counter role are removed only when "Remove all data on uninstall" is ticked. Products, orders and stock levels are never changed.
+Deleting the plugin removes its scheduled background tasks only. Stock history, counts, settings and the Stock Counter role are always kept, so the audit trail is never lost by accident. Products, orders and stock levels are never changed.
 
 == Privacy Policy ==
 
