@@ -100,8 +100,16 @@ foreach ( $data['items'] as $ext_sia_item ) {
 				<td>
 					<?php echo esc_html( (string) $ext_sia_item['created_by'] ); ?>
 					<?php if ( ! empty( $ext_sia_item['approved_by'] ) && $ext_sia_item['approved_by'] !== $ext_sia_item['created_by'] ) : ?>
-						<?php /* translators: %s: user name */ ?>
-						<div class="ext-sia-muted"><?php echo esc_html( sprintf( __( 'Approved by %s', 'stock-audit-for-woocommerce' ), $ext_sia_item['approved_by'] ) ); ?></div>
+						<?php
+						if ( 'rejected' === $ext_sia_item['status'] ) {
+							/* translators: %s: user name */
+							$ext_sia_reviewed = __( 'Rejected by %s', 'stock-audit-for-woocommerce' );
+						} else {
+							/* translators: %s: user name */
+							$ext_sia_reviewed = __( 'Approved by %s', 'stock-audit-for-woocommerce' );
+						}
+						?>
+						<div class="ext-sia-muted"><?php echo esc_html( sprintf( $ext_sia_reviewed, $ext_sia_item['approved_by'] ) ); ?></div>
 					<?php endif; ?>
 				</td>
 				<td><span class="ext-sia-badge ext-sia-badge--<?php echo esc_attr( $ext_sia_item['status'] ); ?>"><?php echo esc_html( AdjustmentsPage::statusLabel( $ext_sia_item['status'] ) ); ?></span></td>

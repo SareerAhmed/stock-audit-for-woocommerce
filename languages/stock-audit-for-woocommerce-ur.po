@@ -1023,7 +1023,7 @@ msgstr ""
 #: Services/Reports/StockReportExport.php:396
 #: Services/Reports/VarianceExport.php:153
 #: view/adminhtml/templates/admin/adjustments/form.php:93
-#: view/adminhtml/templates/admin/adjustments/list.php:132
+#: view/adminhtml/templates/admin/adjustments/list.php:140
 #: view/adminhtml/templates/admin/adjustments/transfer.php:30
 #: view/adminhtml/templates/admin/counts/lines.php:27
 #: view/adminhtml/templates/admin/ledger/table.php:23
@@ -1179,7 +1179,7 @@ msgid "Rebuilt"
 msgstr "دوبارہ بنایا گیا"
 
 #: Services/Export/ExportBuilder.php:463
-#: view/adminhtml/templates/admin/adjustments/list.php:111
+#: view/adminhtml/templates/admin/adjustments/list.php:119
 #: view/adminhtml/templates/admin/locations/page.php:51
 #: view/adminhtml/templates/admin/locations/page.php:71
 msgid "Ledger"
@@ -1995,7 +1995,7 @@ msgid "Stock at the end of %s"
 msgstr ""
 
 #: Services/Reports/StockReportExport.php:290
-#: view/adminhtml/templates/admin/adjustments/list.php:134
+#: view/adminhtml/templates/admin/adjustments/list.php:142
 #: view/adminhtml/templates/admin/ledger/table.php:25
 #: view/adminhtml/templates/admin/reports/valuation.php:168
 #: view/adminhtml/templates/admin/reports/valuation.php:189
@@ -2075,7 +2075,7 @@ msgstr "عملے کے رکن کے لحاظ سے"
 #: Services/Reports/StockReportExport.php:380
 #: Services/Reports/VarianceExport.php:251
 #: Services/Reports/VarianceExport.php:273
-#: view/adminhtml/templates/admin/adjustments/list.php:109
+#: view/adminhtml/templates/admin/adjustments/list.php:117
 #: view/adminhtml/templates/admin/counts/detail.php:189
 #: view/adminhtml/templates/admin/counts/detail.php:224
 #: view/adminhtml/templates/admin/reports/variance.php:212
@@ -2994,7 +2994,7 @@ msgstr "واپس لیا گیا"
 
 #. translators: 1: adjustment id, 2: new status
 #. translators: 1: adjustment id, 2: status
-#: view/adminhtml/templates/admin/adjustments/list.php:116
+#: view/adminhtml/templates/admin/adjustments/list.php:124
 #: view/adminhtml/web/build/admin-app.js:6
 #, js-format,php-format
 msgid "Adjustment #%1$d: %2$s."
@@ -3030,44 +3030,44 @@ msgid "Nothing here yet."
 msgstr "یہاں ابھی کچھ نہیں۔"
 
 #. translators: %s: user name
-#: view/adminhtml/templates/admin/adjustments/list.php:104
+#: view/adminhtml/templates/admin/adjustments/list.php:109
 #, js-format,php-format
 msgid "Approved by %s"
 msgstr "%s نے منظور کیا"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:109
+#: view/adminhtml/templates/admin/adjustments/list.php:117
 msgid "Hide lines"
 msgstr "لائنیں چھپائیں"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:114
+#: view/adminhtml/templates/admin/adjustments/list.php:122
 msgid "Labels"
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/list.php:118
+#: view/adminhtml/templates/admin/adjustments/list.php:126
 msgid "Approve"
 msgstr "منظور کریں"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:119
+#: view/adminhtml/templates/admin/adjustments/list.php:127
 msgid "Reject this adjustment? No stock will change."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/list.php:119
+#: view/adminhtml/templates/admin/adjustments/list.php:127
 msgid "Reject"
 msgstr "مسترد کریں"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:122
+#: view/adminhtml/templates/admin/adjustments/list.php:130
 msgid "Undo this adjustment? Each product gets back the change this adjustment made; sales and receipts since then stay counted."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/list.php:122
+#: view/adminhtml/templates/admin/adjustments/list.php:130
 msgid "Undo"
 msgstr "واپس لیں"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:133
+#: view/adminhtml/templates/admin/adjustments/list.php:141
 msgid "Asked"
 msgstr "درخواست کردہ"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:135
+#: view/adminhtml/templates/admin/adjustments/list.php:143
 msgid "Result"
 msgstr "نتیجہ"
 
@@ -5120,11 +5120,11 @@ msgstr "ہلنے والے یونٹ ضرب ہر پروڈکٹ کی یونٹ لاگ
 msgid "Pending approval: waits for someone who may approve; no stock changed yet. Applied: stock changed. Undone: every product got its change back. Rejected: never applied."
 msgstr "Pending approval: منظوری دینے والے کا انتظار؛ ابھی اسٹاک نہیں بدلا۔ Applied: اسٹاک بدل گیا۔ Undone: ہر پروڈکٹ کو اس کی تبدیلی واپس مل گئی۔ Rejected: کبھی نہیں لگا۔"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:133
+#: view/adminhtml/templates/admin/adjustments/list.php:141
 msgid "What the adjustment asked for: set to, add or remove."
 msgstr "ایڈجسٹمنٹ نے کیا مانگا: set، add یا remove۔"
 
-#: view/adminhtml/templates/admin/adjustments/list.php:135
+#: view/adminhtml/templates/admin/adjustments/list.php:143
 msgid "What happened to this product when the adjustment was applied or undone."
 msgstr "ایڈجسٹمنٹ لگنے یا واپس ہونے پر اس پروڈکٹ کے ساتھ کیا ہوا۔"
 
@@ -5415,3 +5415,9 @@ msgstr "لیجر کی تفصیلی لائنیں کتنی دیر رکھی جائ�
 #: view/adminhtml/templates/admin/tools/page.php:23
 msgid "Jobs that run in the background and files you take out of the plugin: rebuild past history from your orders, check the database for stock changed outside WordPress, email reports on a schedule, and download your exports."
 msgstr "پس منظر میں چلنے والے کام اور پلگ ان سے نکالی جانے والی فائلیں: آرڈرز سے پرانی ہسٹری دوبارہ بنانا، WordPress سے باہر بدلے گئے اسٹاک کے لیے ڈیٹا بیس چیک کرنا، شیڈول پر رپورٹس ای میل کرنا، اور اپنی ایکسپورٹس ڈاؤن لوڈ کرنا۔"
+
+#. translators: %s: user name
+#: view/adminhtml/templates/admin/adjustments/list.php:106
+#, php-format
+msgid "Rejected by %s"
+msgstr "%s نے مسترد کیا"
