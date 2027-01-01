@@ -79,16 +79,23 @@ class CountScreenController {
 	}
 
 	/**
-	 * Lets count-only users into wp-admin. WooCommerce sends every user without
-	 * `edit_posts` or `manage_woocommerce` to My account, which would keep the
-	 * Stock Counter role away from the count screen.
+	 * Lets users with any Stock Audit capability into wp-admin. WooCommerce
+	 * sends every user without `edit_posts`, `manage_woocommerce` or
+	 * `view_admin_dashboard` to My account, which would keep the Stock Counter
+	 * role, or a role given a permission on the Roles settings, away from
+	 * the plugin's screens.
 	 *
 	 * @param bool $prevent Whether WooCommerce keeps the user out of wp-admin.
 	 * @return bool
 	 */
 	public static function allowAdminAccess( $prevent ) {
-		if ( $prevent && self::countOnly( wp_get_current_user() ) ) {
-			return false;
+		if ( ! $prevent ) {
+			return $prevent;
+		}
+		foreach ( Capabilities::all() as $cap ) {
+			if ( current_user_can( $cap ) ) {
+				return false;
+			}
 		}
 		return $prevent;
 	}
@@ -105,7 +112,23 @@ class CountScreenController {
 		if ( $user instanceof \WP_User && self::countOnly( $user ) ) {
 			return admin_url( 'admin.php?page=' . self::SLUG );
 		}
+		if ( $user instanceof \WP_User && self::ledgerStart( $user ) ) {
+			return admin_url( 'admin.php?page=ext-sia-ledger' );
+		}
 		return $redirect;
+	}
+
+	/**
+	 * Whether a user should start on the Stock Ledger after logging in: a
+	 * plugin role such as Stock Clerk, which may view the ledger but has no
+	 * `edit_posts`, so WordPress would open the profile screen and WooCommerce
+	 * My account.
+	 *
+	 * @param \WP_User $user User.
+	 * @return bool
+	 */
+	public static function ledgerStart( $user ) {
+		return $user->has_cap( Capabilities::VIEW_LEDGER ) && ! $user->has_cap( 'edit_posts' ) && ! $user->has_cap( 'manage_woocommerce' );
 	}
 
 	/**
@@ -164,6 +187,10 @@ class CountScreenController {
 	public static function loginRedirect( $redirect, $requested, $user ) {
 		if ( $user instanceof \WP_User && self::countOnly( $user ) && ( '' === $requested || ( false !== strpos( $requested, 'wp-admin' ) && false === strpos( $requested, self::SLUG ) ) ) ) {
 			return admin_url( 'admin.php?page=' . self::SLUG );
+		}
+		// WordPress sends users without edit_posts to their profile.
+		if ( $user instanceof \WP_User && self::ledgerStart( $user ) && ( '' === $requested || admin_url() === $requested || admin_url( 'profile.php' ) === $redirect ) ) {
+			return admin_url( 'admin.php?page=ext-sia-ledger' );
 		}
 		return $redirect;
 	}

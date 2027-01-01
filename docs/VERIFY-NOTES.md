@@ -161,3 +161,9 @@ Checked against the plugins' own code on this machine (read only).
 
 - `wc_help_tip( $tip, $allow_html = false )` (`includes/wc-core-functions.php`) returns `<span class="woocommerce-help-tip" tabindex="0" aria-label="…" data-tip="…"></span>`, text escaped with `esc_attr()`, and runs the `wc_help_tip` filter. `AdminUi::tipHtml()` uses it (plain text only).
 - The tipTip script is registered in `includes/admin/class-wc-admin-assets.php` as `wc-jquery-tiptip`, with the old handle `jquery-tiptip` kept as `legacy_handle`. WooCommerce starts it (`$( '.tips, .help_tip, .woocommerce-help-tip' ).tipTip( { attribute: 'data-tip', … } )` in `assets/js/admin/woocommerce_admin.js`) only on `wc_get_screen_ids()` screens; the plugin pages are not on that list, so the plugin enqueues the handle itself and `tips.js` starts it. The settings, product and order screens are WooCommerce screens, so their tips start there. The icon style comes from `woocommerce_admin_styles`, already loaded on the plugin pages.
+
+## 5.24 — pages for users without the WooCommerce menu (2027-01-01, WordPress 7.2, WooCommerce 11.4.2)
+
+- `WC_Admin_Menus::admin_menu()` adds the WooCommerce top-level menu with `edit_others_shop_orders` (class-wc-admin-menus.php:97).
+- `WC_Admin::prevent_admin_access()` lets a user into wp-admin with `edit_posts`, `manage_woocommerce` or `view_admin_dashboard` (class-wc-admin.php:195), then the `woocommerce_prevent_admin_access` filter.
+- When the user cannot open a top-level menu, wp-admin/includes/menu.php makes its first allowed submenu the parent. `WC_Admin_Menus::menu_order_count()` then runs `unset( $submenu['woocommerce'][0] )` (line 303), which removed the Stock Ledger link, and `wp_admin_page_exists()` (new in WordPress 7.2, plugin.php:2202) computed `admin_page_ext-sia-ledger` instead of the registered `woocommerce_page_ext-sia-ledger` and answered 404. Hence the own "Stock Audit" menu for such users (BUILD-PLAN 5.25).

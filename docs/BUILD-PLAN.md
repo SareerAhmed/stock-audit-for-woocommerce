@@ -751,6 +751,23 @@ The owner asked for tooltips ("implement tool tip"; scope chosen: the whole plug
 - **Where:** ledger filters, column headings and the correction dialog; adjustment form, preview columns, list columns and transfer fields; the location picker; count lines, list, plan and detail; report summary tiles, filters and columns (shrinkage, variance, valuation, period); Stock Locations; Tools; the anomaly review note; the product screen's default location. Form fields that already had a visible description kept it.
 - **Reference pattern:** the reference plugin's settings renderer has the `tooltip` key with WooCommerce's help tip; the same markup is used on the pages. No new pattern.
 
+### 5.25 Stock Clerk role (2027-01-01)
+
+Owner: "se default banalo take admin khud ye kise ko bhe assign kr sake" (a clerk role like the one in the demo, ready to assign). Beyond SPEC 7.10, which has only Stock Counter.
+
+- `Capabilities::roles()` creates `ext_sia_stock_clerk` "Stock Clerk" next to Stock Counter: `read`, `view_admin_dashboard` (WooCommerce's capability that lets a user without `edit_posts` into wp-admin), view ledger, adjust stock, count. No approve, no settings, so adjustments over the thresholds wait for a manager. DB version 12 so existing sites get the role on upgrade; uninstall keeps it (5.23).
+- Users who cannot open the WooCommerce menu (`edit_others_shop_orders`) get the plugin pages under a top-level "Stock Audit" menu whose slug is the first page they may see. Under WooCommerce, WordPress made that page the menu parent, WooCommerce's `menu_order_count()` removed it from the list, and WordPress 7.2's `wp_admin_page_exists()` answered it with 404 (VERIFY-NOTES 5.24). Administrators and shop managers keep the pages under WooCommerce.
+- After login a user with the ledger but without `edit_posts`/`manage_woocommerce` starts on the Stock Ledger instead of the profile screen or My account.
+
+### 5.26 Roles settings section (2027-01-01)
+
+Owner: "jo jo roles is plugin se related hen wo setting me", choice "Checkbox table".
+
+- WooCommerce › Settings › Stock Audit › Roles (`Controllers/Admin/RolesSettings.php`, `admin/settings/roles.php`): every role (the plugin's first, then WordPress's), its number of users, and a checkbox per capability (View ledger and reports, Change stock, Count stock, Approve, Settings and tools) with help tips. Rendered and saved inside WooCommerce's settings form (its nonce); `WooSettingsTab` hands the `roles` section to this class.
+- Stored on the roles (`add_cap` / `remove_cap`), not in the plugin settings. Saving needs `ext_sia_manage_settings` and `promote_users`; others see the table read-only. Administrators' boxes are fixed, and nobody can take "Settings and tools" from their own role.
+- After the first save the option `ext_sia_roles_edited` is set and `Capabilities::add()` no longer gives the default capabilities back on upgrade; a deleted plugin role is still created again.
+- `CountScreenController::allowAdminAccess()` now lets any user with a plugin capability into wp-admin (it was count-only users), so a role such as Customer given a permission here reaches the plugin's pages instead of My account.
+
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 
 - **Q1** Background exports need a job record (status, file path, owner, expiry). SPEC 11.2 has no table for it. Proposal: add `ext_sia_exports`.

@@ -79,21 +79,34 @@ class BackendController {
 	}
 
 	/**
-	 * Adds the submenus. Called from Plugin::onAdminMenu().
+	 * The capability WooCommerce gives its top-level menu (WC_Admin_Menus::admin_menu()).
+	 */
+	const WOO_MENU_CAP = 'edit_others_shop_orders';
+
+	/**
+	 * Adds the pages. Called from Plugin::onAdminMenu().
+	 *
+	 * They sit under WooCommerce. A user who cannot open the WooCommerce menu
+	 * (the Stock Clerk role) gets them under a "Stock Audit" menu of their
+	 * own instead: under WooCommerce, WordPress would make the first page the
+	 * menu's parent and WooCommerce would then remove it from the list
+	 * (WC_Admin_Menus::menu_order_count()), and WordPress 7.2 answered that
+	 * page with a 404 (VERIFY-NOTES 5.24).
 	 *
 	 * @return void
 	 */
 	public static function registerPages() {
+		$parent = self::menuParent();
 		foreach ( self::pages() as $slug => $page ) {
 			$hook = add_submenu_page(
-				'woocommerce',
+				$parent,
 				$page['title'],
 				$page['menu'],
 				$page['capability'],
 				$slug,
 				array( __CLASS__, 'renderPage' )
 			);
-			if ( $hook && function_exists( 'wc_admin_connect_page' ) ) {
+			if ( $hook && 'woocommerce' === $parent && function_exists( 'wc_admin_connect_page' ) ) {
 				wc_admin_connect_page(
 					array(
 						'id'        => $slug,
@@ -104,6 +117,34 @@ class BackendController {
 				);
 			}
 		}
+	}
+
+	/**
+	 * Where the pages go for the current user: the WooCommerce menu, or the
+	 * plugin's own top-level menu. That menu uses the slug of the first page
+	 * the user may see, as WordPress expects, so the page keeps one hook.
+	 *
+	 * @return string Parent menu slug.
+	 */
+	private static function menuParent() {
+		if ( current_user_can( self::WOO_MENU_CAP ) ) {
+			return 'woocommerce';
+		}
+		foreach ( self::pages() as $slug => $page ) {
+			if ( current_user_can( $page['capability'] ) ) {
+				add_menu_page(
+					__( 'Stock Audit', 'stock-audit-for-woocommerce' ),
+					__( 'Stock Audit', 'stock-audit-for-woocommerce' ),
+					$page['capability'],
+					$slug,
+					array( __CLASS__, 'renderPage' ),
+					'dashicons-clipboard',
+					55.7
+				);
+				return $slug;
+			}
+		}
+		return 'woocommerce';
 	}
 
 	/**

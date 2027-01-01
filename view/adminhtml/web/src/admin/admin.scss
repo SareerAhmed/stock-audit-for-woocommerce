@@ -1360,3 +1360,22 @@ $ext-sia-muted: #646970;
 	padding-top: 4px;
 	font-weight: 600;
 }
+
+// Roles settings section (BUILD-PLAN 5.26).
+.ext-sia-roles {
+	max-width: 1000px;
+	margin-top: 8px;
+
+	th[scope="row"] {
+		font-weight: 400;
+	}
+
+	.ext-sia-col-check {
+		text-align: center;
+		width: 14%;
+	}
+
+	thead .ext-sia-col-check {
+		vertical-align: bottom;
+	}
+}

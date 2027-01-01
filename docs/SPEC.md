@@ -338,6 +338,8 @@ Each module lists features, then **acceptance criteria** the build must meet.
 
 - Separate capabilities: view ledger, adjust stock, count, approve counts and adjustments, manage settings.
 - A "Stock Counter" role that sees only the count screen.
+- A "Stock Clerk" role that views the ledger and reports, changes stock and counts, but cannot approve or change settings (owner's decision 2027-01-01, BUILD-PLAN 5.25).
+- A Roles settings section: every role with a checkbox per plugin capability (owner's decision 2027-01-01, BUILD-PLAN 5.26).
 - Administrators and shop managers get full access on activation.
 
 Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_stock`, `sia_approve`, `sia_manage_settings`.
@@ -348,7 +350,7 @@ Suggested capability names: `sia_view_ledger`, `sia_adjust_stock`, `sia_count_st
 - Reason list, required reasons per role, approval thresholds, alert thresholds and business hours.
 - Direct database check interval.
 - Rebuild past history: on/off and how far back.
-- Uninstall always keeps the history (counts, settings and the Stock Counter role too); there is no option to remove it (owner's decision 2026-12-31, BUILD-PLAN 5.23).
+- Uninstall always keeps the history (counts, settings and the Stock Counter and Stock Clerk roles too); there is no option to remove it (owner's decision 2026-12-31, BUILD-PLAN 5.23).
 
 ### 7.12 Compatibility, performance and developer
 

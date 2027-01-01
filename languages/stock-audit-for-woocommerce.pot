@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-01T10:13:26+01:00\n"
+"POT-Creation-Date: 2027-01-01T12:54:12+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stock-audit-for-woocommerce\n"
@@ -154,21 +154,21 @@ msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:129
 #: Controllers/Admin/CountsPage.php:198
-#: Controllers/CountScreenController.php:234
+#: Controllers/CountScreenController.php:261
 #: view/adminhtml/web/build/admin-app.js:6
 msgid "Approved"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:130
 #: Controllers/Admin/CountsPage.php:199
-#: Controllers/CountScreenController.php:235
+#: Controllers/CountScreenController.php:262
 msgid "Applying…"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:131
 #: Controllers/Admin/AdjustmentsPage.php:147
 #: Controllers/Admin/CountsPage.php:200
-#: Controllers/CountScreenController.php:236
+#: Controllers/CountScreenController.php:263
 #: Services/Reports/VarianceExport.php:152
 #: view/adminhtml/web/build/admin-app.js:6
 msgid "Applied"
@@ -180,14 +180,14 @@ msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:133
 #: Controllers/Admin/CountsPage.php:201
-#: Controllers/CountScreenController.php:237
+#: Controllers/CountScreenController.php:264
 msgid "Undoing…"
 msgstr ""
 
 #: Controllers/Admin/AdjustmentsPage.php:134
 #: Controllers/Admin/AdjustmentsPage.php:150
 #: Controllers/Admin/CountsPage.php:202
-#: Controllers/CountScreenController.php:238
+#: Controllers/CountScreenController.php:265
 #: view/adminhtml/templates/admin/reports/variance-lines.php:54
 msgid "Undone"
 msgstr ""
@@ -295,8 +295,8 @@ msgid "Adjustment"
 msgstr ""
 
 #: Controllers/Admin/AdminUi.php:288
-#: Controllers/CountScreenController.php:118
-#: Controllers/CountScreenController.php:119
+#: Controllers/CountScreenController.php:141
+#: Controllers/CountScreenController.php:142
 #: Services/Ledger/Labels.php:49
 #: view/adminhtml/templates/count/list.php:15
 msgid "Stock count"
@@ -383,44 +383,44 @@ msgid "Cycle count plan"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:191
-#: Controllers/CountScreenController.php:227
+#: Controllers/CountScreenController.php:254
 msgid "Draft"
 msgstr ""
 
 #. translators: %d: open flags
 #: Controllers/Admin/CountsPage.php:192
-#: Controllers/CountScreenController.php:228
+#: Controllers/CountScreenController.php:255
 #: view/adminhtml/templates/admin/anomalies/page.php:21
 msgid "Open"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:193
-#: Controllers/CountScreenController.php:229
+#: Controllers/CountScreenController.php:256
 msgid "Counting"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:194
-#: Controllers/CountScreenController.php:230
+#: Controllers/CountScreenController.php:257
 msgid "Paused"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:195
-#: Controllers/CountScreenController.php:231
+#: Controllers/CountScreenController.php:258
 msgid "Finishing…"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:196
-#: Controllers/CountScreenController.php:232
+#: Controllers/CountScreenController.php:259
 msgid "Recounts"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:197
-#: Controllers/CountScreenController.php:233
+#: Controllers/CountScreenController.php:260
 msgid "Awaiting approval"
 msgstr ""
 
 #: Controllers/Admin/CountsPage.php:203
-#: Controllers/CountScreenController.php:239
+#: Controllers/CountScreenController.php:266
 msgid "Cancelled"
 msgstr ""
 
@@ -544,6 +544,55 @@ msgstr ""
 #: Services/Cost/PriceChart.php:134
 msgid "Today"
 msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:49
+msgid "View ledger and reports"
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:50
+msgid "Open the Stock Ledger, Stock Reports and Stock Anomalies pages."
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:53
+msgid "Change stock"
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:54
+msgid "Make adjustments, receive goods, transfer between locations and manage locations. Adjustments over the approval limits wait for approval."
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:57
+msgid "Count stock"
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:58
+msgid "Open the Stock count screen and count the counts they are given."
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:61
+#: view/adminhtml/templates/admin/adjustments/list.php:126
+msgid "Approve"
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:62
+msgid "Create and review counts, approve or reject adjustments and counts, and undo them. Their own adjustments never wait for approval."
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:65
+msgid "Settings and tools"
+msgstr ""
+
+#: Controllers/Admin/RolesSettings.php:66
+msgid "Change these settings and use Stock Audit Tools. The settings tab also needs WooCommerce's own \"Manage WooCommerce\" capability."
+msgstr ""
+
+#. translators: %d: number of permissions changed
+#: Controllers/Admin/RolesSettings.php:185
+#, php-format
+msgid "%d role permission changed."
+msgid_plural "%d role permissions changed."
+msgstr[0] ""
+msgstr[1] ""
 
 #: Controllers/Admin/ToolsPage.php:63
 msgid "Monthly (last month)"
@@ -684,9 +733,16 @@ msgstr ""
 msgid "Stock Audit Tools"
 msgstr ""
 
-#: Controllers/BackendController.php:131
-#: Controllers/BackendController.php:135
-#: Controllers/CountScreenController.php:251
+#: Controllers/BackendController.php:136
+#: Controllers/BackendController.php:137
+#: Plugin.php:124
+#: Services/Status/StatusReport.php:285
+msgid "Stock Audit"
+msgstr ""
+
+#: Controllers/BackendController.php:172
+#: Controllers/BackendController.php:176
+#: Controllers/CountScreenController.php:278
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
@@ -869,31 +925,31 @@ msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
 #. translators: 1: field label, 2: the value that was kept
-#: Core/Woo/WooSettingsTab.php:205
+#: Core/Woo/WooSettingsTab.php:215
 #, php-format
 msgid "%1$s: enter a time as HH:MM in 24-hour format, for example 09:00. The saved value %2$s was kept."
 msgstr ""
 
 #. translators: 1: field label, 2: comma-separated invalid addresses
-#: Core/Woo/WooSettingsTab.php:223
+#: Core/Woo/WooSettingsTab.php:233
 #, php-format
 msgid "%1$s: these are not valid email addresses and were removed: %2$s"
 msgstr ""
 
 #. translators: 1: field label, 2: the value that was kept
-#: Core/Woo/WooSettingsTab.php:233
+#: Core/Woo/WooSettingsTab.php:243
 #, php-format
 msgid "%1$s: enter a number. The saved value %2$s was kept."
 msgstr ""
 
 #. translators: 1: field label, 2: lowest value allowed
-#: Core/Woo/WooSettingsTab.php:240
+#: Core/Woo/WooSettingsTab.php:250
 #, php-format
 msgid "%1$s: the lowest value allowed is %2$s, so %2$s was saved."
 msgstr ""
 
 #. translators: 1: field label, 2: highest value allowed
-#: Core/Woo/WooSettingsTab.php:245
+#: Core/Woo/WooSettingsTab.php:255
 #, php-format
 msgid "%1$s: the highest value allowed is %2$s, so %2$s was saved."
 msgstr ""
@@ -918,227 +974,230 @@ msgstr ""
 msgid "Retention"
 msgstr ""
 
-#: Etc/Configs.php:55
-msgid "Decide who must give a reason when stock is changed by hand, and which adjustments wait for approval before stock changes. Every reason is saved on the ledger line."
+#: Etc/Configs.php:45
+msgid "Roles"
 msgstr ""
 
 #: Etc/Configs.php:56
-msgid "Rules for physical stock counts: when a counted line is sent for a recount, whether a second person must do the recount, and when a count with large differences sends an alert."
+msgid "Decide who must give a reason when stock is changed by hand, and which adjustments wait for approval before stock changes. Every reason is saved on the ledger line."
 msgstr ""
 
 #: Etc/Configs.php:57
-msgid "Which stock changes are flagged on the Stock Anomalies page, your business hours, and where alerts are sent: email, Slack or a webhook, at once or as a daily or weekly digest."
+msgid "Rules for physical stock counts: when a counted line is sent for a recount, whether a second person must do the recount, and when a count with large differences sends an alert."
 msgstr ""
 
 #: Etc/Configs.php:58
-msgid "How often live stock is compared with the ledger to find changes made straight in the database, outside WordPress. A change found is written to the ledger and flagged."
+msgid "Which stock changes are flagged on the Stock Anomalies page, your business hours, and where alerts are sent: email, Slack or a webhook, at once or as a daily or weekly digest."
 msgstr ""
 
 #: Etc/Configs.php:59
-msgid "When the plugin is activated, it can read your past orders and rebuild their sales and refunds, so reports have history from the first day. It runs in the background and never changes stock."
+msgid "How often live stock is compared with the ledger to find changes made straight in the database, outside WordPress. A change found is written to the ledger and flagged."
 msgstr ""
 
 #: Etc/Configs.php:60
+msgid "When the plugin is activated, it can read your past orders and rebuild their sales and refunds, so reports have history from the first day. It runs in the background and never changes stock."
+msgstr ""
+
+#: Etc/Configs.php:61
 msgid "How long detailed ledger lines are kept: forever, or for a set number of months. Older lines are then summarised into monthly totals, so reports, opening balances and stock as of a date keep working."
 msgstr ""
 
-#: Etc/Configs.php:75
+#: Etc/Configs.php:62
+msgid "What each user role may do in Stock Audit. Tick a box to give a role that permission; Stock Clerk and Stock Counter are the roles this plugin adds."
+msgstr ""
+
+#: Etc/Configs.php:77
 msgid "Reason required for"
 msgstr ""
 
-#: Etc/Configs.php:76
+#: Etc/Configs.php:78
 msgid "Users with these roles must pick a reason when they change stock by hand."
 msgstr ""
 
-#: Etc/Configs.php:82
+#: Etc/Configs.php:84
 msgid "Approval above quantity"
 msgstr ""
 
-#: Etc/Configs.php:83
+#: Etc/Configs.php:85
 msgid "Adjustments that change more units than this wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:90
+#: Etc/Configs.php:92
 msgid "Approval above value"
 msgstr ""
 
-#: Etc/Configs.php:91
+#: Etc/Configs.php:93
 msgid "Adjustments worth more than this at cost wait for approval. Users who may approve (administrators and shop managers by default) apply their own adjustments at once. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:101
+#: Etc/Configs.php:103
 msgid "Ask for recounts"
 msgstr ""
 
-#: Etc/Configs.php:102
+#: Etc/Configs.php:104
 msgid "Request a recount when a counted line differs from the expected quantity by more than the tolerance."
 msgstr ""
 
-#: Etc/Configs.php:107
+#: Etc/Configs.php:109
 msgid "Recount tolerance (units)"
 msgstr ""
 
-#: Etc/Configs.php:114
+#: Etc/Configs.php:116
 msgid "Recount by a second counter"
 msgstr ""
 
-#: Etc/Configs.php:115
+#: Etc/Configs.php:117
 msgid "The recount must be done by a different staff member."
 msgstr ""
 
-#: Etc/Configs.php:120
+#: Etc/Configs.php:122
 msgid "Variance alert above value"
 msgstr ""
 
-#: Etc/Configs.php:121
+#: Etc/Configs.php:123
 msgid "Send an alert when a count differs by more than this value at cost. 0 turns this off."
 msgstr ""
 
-#: Etc/Configs.php:131
+#: Etc/Configs.php:133
 msgid "Flag adjustments above quantity"
 msgstr ""
 
-#: Etc/Configs.php:132
-#: Etc/Configs.php:140
+#: Etc/Configs.php:134
+#: Etc/Configs.php:142
 msgid "0 turns this check off."
 msgstr ""
 
-#: Etc/Configs.php:139
+#: Etc/Configs.php:141
 msgid "Flag adjustments above value"
 msgstr ""
 
-#: Etc/Configs.php:147
+#: Etc/Configs.php:149
 msgid "Business days"
 msgstr ""
 
-#: Etc/Configs.php:153
+#: Etc/Configs.php:155
 msgid "Business hours from"
 msgstr ""
 
-#: Etc/Configs.php:154
+#: Etc/Configs.php:156
 msgid "Store time, 24-hour format (HH:MM). Changes outside business hours are flagged."
 msgstr ""
 
-#: Etc/Configs.php:160
+#: Etc/Configs.php:162
 msgid "Business hours to"
 msgstr ""
 
-#: Etc/Configs.php:166
+#: Etc/Configs.php:168
 msgid "Repeated adjustments: count"
 msgstr ""
 
-#: Etc/Configs.php:167
+#: Etc/Configs.php:169
 msgid "Flag when one user adjusts the same product this many times within the window."
 msgstr ""
 
-#: Etc/Configs.php:173
+#: Etc/Configs.php:175
 msgid "Repeated adjustments: window (hours)"
 msgstr ""
 
-#: Etc/Configs.php:179
+#: Etc/Configs.php:181
 msgid "Send alerts"
 msgstr ""
 
-#: Etc/Configs.php:182
+#: Etc/Configs.php:184
 msgid "At once"
 msgstr ""
 
-#: Etc/Configs.php:183
+#: Etc/Configs.php:185
 msgid "Daily digest"
 msgstr ""
 
-#: Etc/Configs.php:184
+#: Etc/Configs.php:186
 msgid "Weekly digest"
 msgstr ""
 
-#: Etc/Configs.php:189
+#: Etc/Configs.php:191
 msgid "Alert email recipients"
 msgstr ""
 
-#: Etc/Configs.php:190
+#: Etc/Configs.php:192
 msgid "One address per line. Empty sends to the site admin email."
 msgstr ""
 
-#: Etc/Configs.php:196
+#: Etc/Configs.php:198
 msgid "Slack webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:197
+#: Etc/Configs.php:199
 msgid "Optional. Alerts are posted only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:202
+#: Etc/Configs.php:204
 msgid "Webhook URL"
 msgstr ""
 
-#: Etc/Configs.php:203
+#: Etc/Configs.php:205
 msgid "Optional. Alerts are sent as JSON only to the URL you enter."
 msgstr ""
 
-#: Etc/Configs.php:211
+#: Etc/Configs.php:213
 #: Services/Status/StatusReport.php:93
 #: view/adminhtml/templates/admin/tools/page.php:56
 msgid "Direct database check"
 msgstr ""
 
-#: Etc/Configs.php:212
+#: Etc/Configs.php:214
 msgid "How often to compare live stock with the ledger to find changes made directly in the database."
 msgstr ""
 
-#: Etc/Configs.php:215
+#: Etc/Configs.php:217
 msgid "Off"
 msgstr ""
 
-#: Etc/Configs.php:216
+#: Etc/Configs.php:218
 msgid "Hourly"
 msgstr ""
 
-#: Etc/Configs.php:217
+#: Etc/Configs.php:219
 msgid "Twice a day"
 msgstr ""
 
-#: Etc/Configs.php:218
+#: Etc/Configs.php:220
 msgid "Daily"
 msgstr ""
 
-#: Etc/Configs.php:226
+#: Etc/Configs.php:228
 #: view/adminhtml/templates/admin/tools/page.php:31
 msgid "Rebuild past history"
 msgstr ""
 
-#: Etc/Configs.php:227
+#: Etc/Configs.php:229
 msgid "On activation, rebuild past sales and refunds from WooCommerce order notes in the background."
 msgstr ""
 
-#: Etc/Configs.php:232
+#: Etc/Configs.php:234
 msgid "Months to rebuild"
 msgstr ""
 
-#: Etc/Configs.php:242
+#: Etc/Configs.php:244
 msgid "Keep history"
 msgstr ""
 
 #. translators: %d: months
-#: Etc/Configs.php:245
+#: Etc/Configs.php:247
 #: Services/Status/StatusReport.php:91
 msgid "Forever"
 msgstr ""
 
-#: Etc/Configs.php:246
+#: Etc/Configs.php:248
 msgid "For a set period"
 msgstr ""
 
-#: Etc/Configs.php:251
+#: Etc/Configs.php:253
 msgid "Keep detailed lines for (months)"
 msgstr ""
 
-#: Etc/Configs.php:252
+#: Etc/Configs.php:254
 msgid "Older lines are summarised into monthly totals so reports still work."
-msgstr ""
-
-#: Plugin.php:124
-#: Services/Status/StatusReport.php:285
-msgid "Stock Audit"
 msgstr ""
 
 #: Plugin.php:197
@@ -3141,10 +3200,6 @@ msgstr ""
 msgid "Adjustment #%1$d: %2$s."
 msgstr ""
 
-#: view/adminhtml/templates/admin/adjustments/list.php:126
-msgid "Approve"
-msgstr ""
-
 #: view/adminhtml/templates/admin/adjustments/list.php:127
 msgid "Reject this adjustment? No stock will change."
 msgstr ""
@@ -3966,6 +4021,7 @@ msgid "Reasons"
 msgstr ""
 
 #: view/adminhtml/templates/admin/ledger/page.php:45
+#: view/adminhtml/templates/admin/settings/roles.php:58
 msgid "Users"
 msgstr ""
 
@@ -4786,6 +4842,36 @@ msgstr ""
 
 #: view/adminhtml/templates/admin/reports/variance.php:315
 msgid "Newest count"
+msgstr ""
+
+#: view/adminhtml/templates/admin/settings/roles.php:21
+msgid "You can see these permissions but not change them: changing them needs the \"Settings and tools\" permission and the right to change users' roles."
+msgstr ""
+
+#: view/adminhtml/templates/admin/settings/roles.php:26
+msgid "Role"
+msgstr ""
+
+#: view/adminhtml/templates/admin/settings/roles.php:38
+msgid "(Stock Audit)"
+msgstr ""
+
+#. translators: %d: number of users with this role
+#: view/adminhtml/templates/admin/settings/roles.php:41
+#, php-format
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: permission, 2: role name
+#: view/adminhtml/templates/admin/settings/roles.php:48
+#, php-format
+msgid "%1$s for %2$s"
+msgstr ""
+
+#: view/adminhtml/templates/admin/settings/roles.php:58
+msgid "Administrators always have every permission, and you cannot take \"Settings and tools\" away from your own role. Give a user a role on the Users screen."
 msgstr ""
 
 #: view/adminhtml/templates/admin/tools/page.php:23

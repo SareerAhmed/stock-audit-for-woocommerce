@@ -304,6 +304,82 @@ class InstallerTest extends TestCase {
 	}
 
 	/**
+	 * The Stock Clerk role sees the ledger, changes stock and counts, but
+	 * cannot approve or change settings, and WooCommerce lets it into wp-admin.
+	 */
+	public function test_stock_clerk_role() {
+		$role = get_role( Capabilities::CLERK_ROLE );
+		$this->assertNotNull( $role );
+		$this->assertSame( 'Stock Clerk', wp_roles()->role_names[ Capabilities::CLERK_ROLE ] );
+		$granted = array_keys( array_filter( $role->capabilities ) );
+		sort( $granted );
+		$expected = array( 'read', 'view_admin_dashboard', Capabilities::VIEW_LEDGER, Capabilities::ADJUST_STOCK, Capabilities::COUNT_STOCK );
+		sort( $expected );
+		$this->assertSame( $expected, $granted );
+
+		// A site that had only the Stock Counter role gets the clerk on upgrade.
+		remove_role( Capabilities::CLERK_ROLE );
+		Capabilities::add();
+		$this->assertNotNull( get_role( Capabilities::CLERK_ROLE ) );
+
+		$user = wp_insert_user(
+			array(
+				'user_login' => 'ext_sia_clerk_' . wp_generate_password( 6, false ),
+				'user_pass'  => wp_generate_password(),
+				'role'       => Capabilities::CLERK_ROLE,
+			)
+		);
+		$this->assertIsInt( $user );
+		$before = get_current_user_id();
+		wp_set_current_user( $user );
+		try {
+			$this->assertTrue( current_user_can( Capabilities::ADJUST_STOCK ) );
+			$this->assertFalse( current_user_can( Capabilities::APPROVE ) );
+			$this->assertFalse( current_user_can( Capabilities::MANAGE_SETTINGS ) );
+			$this->assertFalse( \EXT_SIA\Controllers\CountScreenController::countOnly( $user ) );
+			$approve = new \WP_REST_Request( 'POST', '/ext-sia/v1/adjustments/1/approve' );
+			$this->assertSame( 403, rest_do_request( $approve )->get_status() );
+
+			// After login the clerk starts on the ledger, not the profile screen.
+			$clerk = get_userdata( $user );
+			$this->assertSame( admin_url( 'admin.php?page=ext-sia-ledger' ), \EXT_SIA\Controllers\CountScreenController::loginRedirect( admin_url( 'profile.php' ), admin_url(), $clerk ) );
+			$this->assertSame( admin_url( 'admin.php?page=ext-sia-ledger' ), \EXT_SIA\Controllers\CountScreenController::wooLoginRedirect( wc_get_page_permalink( 'myaccount' ), $clerk ) );
+
+			// The clerk cannot open the WooCommerce menu, so the pages get a
+			// menu of their own that opens the ledger.
+			global $menu, $submenu, $admin_page_hooks, $_registered_pages;
+			$saved   = array( $menu, $submenu, $admin_page_hooks, $_registered_pages );
+			$menu    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			\EXT_SIA\Controllers\BackendController::registerPages();
+			$top = array_column( $menu, 2 );
+			$this->assertContains( 'ext-sia-ledger', $top );
+			$this->assertSame( array( 'ext-sia-ledger', 'ext-sia-adjustments', 'ext-sia-reports', 'ext-sia-locations', 'ext-sia-anomalies' ), array_column( $submenu['ext-sia-ledger'], 2 ) );
+			$this->assertArrayNotHasKey( 'woocommerce', $submenu );
+
+			// An administrator keeps them under WooCommerce.
+			$admins = get_users(
+				array(
+					'role'   => 'administrator',
+					'number' => 1,
+					'fields' => 'ID',
+				)
+			);
+			wp_set_current_user( (int) $admins[0] );
+			$menu    = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			$submenu = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			\EXT_SIA\Controllers\BackendController::registerPages();
+			$this->assertSame( array(), $menu );
+			$this->assertContains( 'ext-sia-ledger', array_column( $submenu['woocommerce'], 2 ) );
+			list( $menu, $submenu, $admin_page_hooks, $_registered_pages ) = $saved; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		} finally {
+			wp_set_current_user( $before );
+			require_once ABSPATH . 'wp-admin/includes/user.php';
+			wp_delete_user( $user );
+		}
+	}
+
+	/**
 	 * Uninstall always keeps the history, even when an old "Remove all data
 	 * on uninstall" choice is still stored.
 	 */
@@ -320,6 +396,7 @@ class InstallerTest extends TestCase {
 			$this->assertTrue( $model::tableExists() );
 		}
 		$this->assertNotNull( get_role( Capabilities::COUNTER_ROLE ) );
+		$this->assertNotNull( get_role( Capabilities::CLERK_ROLE ) );
 	}
 
 	/**

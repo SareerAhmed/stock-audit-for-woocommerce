@@ -42,6 +42,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 			'background_checks'     => __( 'Background checks', 'stock-audit-for-woocommerce' ),
 			'history_rebuild'       => __( 'Past history', 'stock-audit-for-woocommerce' ),
 			'retention'             => __( 'Retention', 'stock-audit-for-woocommerce' ),
+			'roles'                 => __( 'Roles', 'stock-audit-for-woocommerce' ),
 		);
 	}
 
@@ -58,6 +59,7 @@ class Configs implements \EXT_SIA\Core\Woo\IWooConfigs {
 			'background_checks'     => __( 'How often live stock is compared with the ledger to find changes made straight in the database, outside WordPress. A change found is written to the ledger and flagged.', 'stock-audit-for-woocommerce' ),
 			'history_rebuild'       => __( 'When the plugin is activated, it can read your past orders and rebuild their sales and refunds, so reports have history from the first day. It runs in the background and never changes stock.', 'stock-audit-for-woocommerce' ),
 			'retention'             => __( 'How long detailed ledger lines are kept: forever, or for a set number of months. Older lines are then summarised into monthly totals, so reports, opening balances and stock as of a date keep working.', 'stock-audit-for-woocommerce' ),
+			'roles'                 => __( 'What each user role may do in Stock Audit. Tick a box to give a role that permission; Stock Clerk and Stock Counter are the roles this plugin adds.', 'stock-audit-for-woocommerce' ),
 		);
 	}
 

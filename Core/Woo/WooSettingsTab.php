@@ -131,6 +131,11 @@ class WooSettingsTab {
 			echo '<div id="' . esc_attr( 'ext-sia-' . $current . '-description' ) . '"><p>' . esc_html( $descriptions[ $current ] ) . '</p></div>';
 		}
 
+		if ( \EXT_SIA\Controllers\Admin\RolesSettings::SECTION === $current ) {
+			\EXT_SIA\Controllers\Admin\RolesSettings::render();
+			return;
+		}
+
 		if ( isset( $renderable[ $current ] ) ) {
 			echo '<input type="hidden" name="ext_sia_settings_section" value="' . esc_attr( $current ) . '" />';
 			// Field classes escape every attribute and text node they output.
@@ -152,6 +157,11 @@ class WooSettingsTab {
 		$section = isset( $_POST['ext_sia_settings_section'] ) ? sanitize_key( wp_unslash( $_POST['ext_sia_settings_section'] ) ) : '';
 		$posted  = ( '' !== $section && isset( $_POST[ $section ] ) && is_array( $_POST[ $section ] ) ) ? wp_unslash( $_POST[ $section ] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each value is sanitised below by its field type.
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( \EXT_SIA\Controllers\Admin\RolesSettings::SECTION === $section ) {
+			\EXT_SIA\Controllers\Admin\RolesSettings::save( $posted );
+			return;
+		}
 
 		$definitions = \EXT_SIA\Etc\Configs::getDefaults();
 		if ( '' === $section || ! isset( $definitions[ $section ] ) ) {
