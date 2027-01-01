@@ -47,7 +47,7 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 			<input type="hidden" name="group" value="<?php echo esc_attr( $data['group'] ); ?>">
 		<?php endif; ?>
 		<p class="ext-sia-field">
-			<label for="ext-sia-report-after"><?php esc_html_e( 'Applied from', 'stock-audit-for-woocommerce' ); ?></label>
+			<label for="ext-sia-report-after"><?php esc_html_e( 'Applied from', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Counts applied between these dates.', 'stock-audit-for-woocommerce' ) ); ?></label>
 			<input type="date" id="ext-sia-report-after" name="after" value="<?php echo esc_attr( $ext_sia_filters['after'] ?? '' ); ?>">
 		</p>
 		<p class="ext-sia-field">
@@ -124,19 +124,19 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 	?>
 	<div class="ext-sia-tiles" aria-busy="false">
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Accuracy (lines)', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Accuracy (lines)', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Share of counted lines where the count matched the expected stock.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::percent( $ext_sia_totals['accuracy'] ) ); ?></strong>
 			<?php /* translators: 1: exact lines, 2: lines */ ?>
 			<small><?php echo esc_html( sprintf( __( '%1$d of %2$d lines had no difference', 'stock-audit-for-woocommerce' ), (int) $ext_sia_totals['exact'], (int) $ext_sia_totals['lines'] ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Accuracy (value)', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Accuracy (value)', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'One minus the value of all differences (found and missing) as a share of the expected stock value.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::percent( $ext_sia_totals['value_accuracy'] ) ); ?></strong>
 			<?php /* translators: %s: amount */ ?>
 			<small><?php echo esc_html( sprintf( __( '%s off, in either direction', 'stock-audit-for-woocommerce' ), AdminUi::money( $ext_sia_totals['cost_abs'] ) ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Net difference at cost', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Net difference at cost', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Units found extra minus units missing, valued at cost. Negative means stock was missing.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong class="<?php echo esc_attr( ReportsPage::signClass( $ext_sia_totals['cost'] ) ); ?>"><?php echo esc_html( AdminUi::money( $ext_sia_totals['cost'] ) ); ?></strong>
 			<?php /* translators: %s: amount */ ?>
 			<small><?php echo esc_html( sprintf( __( 'At retail: %s', 'stock-audit-for-woocommerce' ), AdminUi::money( $ext_sia_totals['retail'] ) ) ); ?></small>
@@ -210,7 +210,7 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 					<tr>
 						<td></td>
 						<th scope="col" class="num"><?php esc_html_e( 'Lines', 'stock-audit-for-woocommerce' ); ?></th>
-						<th scope="col" class="num"><?php esc_html_e( 'Accuracy', 'stock-audit-for-woocommerce' ); ?></th>
+						<th scope="col" class="num"><?php esc_html_e( 'Accuracy', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Share of counted lines with no difference.', 'stock-audit-for-woocommerce' ) ); ?></th>
 						<th scope="col" class="num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?></th>
 						<th scope="col" class="num"><?php esc_html_e( 'At cost', 'stock-audit-for-woocommerce' ); ?></th>
 						<th scope="col" class="num"><?php esc_html_e( 'At retail', 'stock-audit-for-woocommerce' ); ?></th>
@@ -247,7 +247,7 @@ $ext_sia_history = function ( $product_id ) use ( $ext_sia_link, $data ) {
 		</section>
 
 		<section class="ext-sia-panel-box">
-			<h3><?php esc_html_e( 'Often wrong', 'stock-audit-for-woocommerce' ); ?></h3>
+			<h3><?php esc_html_e( 'Often wrong', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Products whose count differed most often. Click one for its count history.', 'stock-audit-for-woocommerce' ) ); ?></h3>
 			<p class="ext-sia-muted"><?php esc_html_e( 'Products whose count differed most often. Click one for its count history.', 'stock-audit-for-woocommerce' ); ?></p>
 			<table class="widefat striped">
 				<thead>

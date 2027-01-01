@@ -88,23 +88,23 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 	?>
 	<div class="ext-sia-tiles" aria-busy="false">
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Opening stock', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Opening stock', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Stock just before the first day of the period starts.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::qty( $ext_sia_totals['opening'] ) ); ?></strong>
 			<small><?php echo esc_html( AdminUi::money( $ext_sia_totals['opening_value'] ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Movements', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Movements', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Everything that changed stock in the period: sales, refunds, receipts, adjustments, counts and transfers.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::qty( $ext_sia_in + $ext_sia_out, true ) ); ?></strong>
 			<?php /* translators: 1: units in, 2: units out */ ?>
 			<small><?php echo esc_html( sprintf( __( '%1$s in, %2$s out', 'stock-audit-for-woocommerce' ), AdminUi::qty( $ext_sia_in ), AdminUi::qty( -$ext_sia_out ) ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Closing stock', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Closing stock', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Stock at the end of the last day of the period.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::qty( $ext_sia_totals['closing'] ) ); ?></strong>
 			<small><?php echo esc_html( AdminUi::money( $ext_sia_totals['closing_value'] ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Not explained by the ledger', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Not explained by the ledger', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Closing stock that opening plus movements does not reach, for example a change the ledger did not see or a deleted product. It is shown so every row balances.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong class="<?php echo ! empty( $ext_sia_totals['unexplained'] ) ? 'ext-sia-diff ext-sia-diff--down' : ''; ?>"><?php echo esc_html( AdminUi::qty( $ext_sia_totals['unexplained'], true ) ); ?></strong>
 			<small><?php echo ! empty( $ext_sia_totals['unexplained'] ) ? esc_html( AdminUi::money( $ext_sia_totals['unexplained_value'] ) ) : esc_html__( 'Every change is in the ledger', 'stock-audit-for-woocommerce' ); ?></small>
 		</div>
@@ -262,7 +262,7 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 				<?php foreach ( $ext_sia_shown as $ext_sia_label ) : ?>
 					<th scope="col" class="num"><?php echo esc_html( $ext_sia_label ); ?></th>
 				<?php endforeach; ?>
-				<th scope="col" class="num"><?php esc_html_e( 'Not explained', 'stock-audit-for-woocommerce' ); ?></th>
+				<th scope="col" class="num"><?php esc_html_e( 'Not explained', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The part of this product\'s closing stock that opening plus movements does not explain.', 'stock-audit-for-woocommerce' ) ); ?></th>
 				<th scope="col" class="num"><?php esc_html_e( 'Closing', 'stock-audit-for-woocommerce' ); ?></th>
 				<th scope="col" class="num"><?php esc_html_e( 'Closing value', 'stock-audit-for-woocommerce' ); ?></th>
 			</tr>

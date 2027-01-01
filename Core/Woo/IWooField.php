@@ -34,7 +34,7 @@ abstract class IWooField {
 			$html .= '<label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label>';
 		}
 		if ( ! empty( $field['tooltip'] ) ) {
-			$html .= '<span class="woocommerce-help-tip" data-tip="' . esc_attr( $field['tooltip'] ) . '"></span>';
+			$html .= \EXT_SIA\Controllers\Admin\AdminUi::tipHtml( $field['tooltip'] );
 		}
 		$html .= '</th>';
 		$html .= '<td class="forminp forminp-' . esc_attr( $field['type'] ) . '">';

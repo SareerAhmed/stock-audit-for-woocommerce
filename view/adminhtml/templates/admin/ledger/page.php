@@ -48,6 +48,13 @@ $ext_sia_multi = array(
 foreach ( (array) ( $ext_sia_options['sources'] ?? array() ) as $ext_sia_source ) {
 	$ext_sia_multi['source'][1][ $ext_sia_source ] = $ext_sia_options['source_labels'][ $ext_sia_source ] ?? $ext_sia_source;
 }
+$ext_sia_tips     = array(
+	'type'     => __( 'What kind of change it was: sale, refund, adjustment, count, transfer, correction and so on.', 'stock-audit-for-woocommerce' ),
+	'source'   => __( 'Where the change came from: a screen, the checkout, the REST API, WP-CLI, another plugin or a direct database change.', 'stock-audit-for-woocommerce' ),
+	'reason'   => __( 'The reason chosen for a manual change, from your reasons list.', 'stock-audit-for-woocommerce' ),
+	'user'     => __( 'The person logged in when the change was made. Changes with no user were made by the system, the customer checkout or a background task.', 'stock-audit-for-woocommerce' ),
+	'location' => __( 'The stock location of the line. Lines with no location are the default location.', 'stock-audit-for-woocommerce' ),
+);
 $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 ?>
 <div class="wrap ext-sia-page ext-sia-ledger-page">
@@ -59,7 +66,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 	<?php endif; ?>
 
 	<form method="get" class="ext-sia-filter-box">
-		<h2 class="ext-sia-filter-box__title"><?php esc_html_e( 'Filter lines', 'stock-audit-for-woocommerce' ); ?></h2>
+		<h2 class="ext-sia-filter-box__title"><?php esc_html_e( 'Filter lines', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'Every filter narrows the list; several values in one filter mean any of them. The filters stay in the address, so the link can be shared or bookmarked.', 'stock-audit-for-woocommerce' ) ); ?></h2>
 		<input type="hidden" name="page" value="<?php echo esc_attr( LedgerPage::SLUG ); ?>">
 		<?php foreach ( array( 'line', 'shrinkage', 'no_user', 'no_location', 'staff', 'no_staff' ) as $ext_sia_hidden ) : ?>
 			<?php if ( ! empty( $ext_sia_f[ $ext_sia_hidden ] ) ) : ?>
@@ -86,7 +93,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 				}
 				?>
 				<p class="ext-sia-field">
-					<label for="ext-sia-f-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_field[0] ); ?></label>
+					<label for="ext-sia-f-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_field[0] ); ?></label><?php AdminUi::tip( $ext_sia_tips[ $ext_sia_key ] ?? '' ); ?>
 					<select id="ext-sia-f-<?php echo esc_attr( $ext_sia_key ); ?>" name="<?php echo esc_attr( $ext_sia_key ); ?>[]" multiple class="ext-sia-select">
 						<?php foreach ( $ext_sia_field[1] as $ext_sia_value => $ext_sia_label ) : ?>
 							<option value="<?php echo esc_attr( (string) $ext_sia_value ); ?>" <?php selected( in_array( (string) $ext_sia_value, array_map( 'strval', $ext_sia_list( $ext_sia_key ) ), true ) ); ?>><?php echo esc_html( (string) $ext_sia_label ); ?></option>
@@ -99,7 +106,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 				<input type="number" min="1" id="ext-sia-f-order" name="order" value="<?php echo esc_attr( (string) ( $ext_sia_f['order'] ?? '' ) ); ?>">
 			</p>
 			<p class="ext-sia-field">
-				<label for="ext-sia-f-event"><?php esc_html_e( 'Event', 'stock-audit-for-woocommerce' ); ?></label>
+				<label for="ext-sia-f-event"><?php esc_html_e( 'Event', 'stock-audit-for-woocommerce' ); ?></label><?php AdminUi::tip( __( 'An event groups the lines made by one action, such as one adjustment, one count or one transfer. Enter its number to see all of its lines.', 'stock-audit-for-woocommerce' ) ); ?>
 				<input type="number" min="1" id="ext-sia-f-event" name="event" value="<?php echo esc_attr( (string) ( $ext_sia_f['event'] ?? '' ) ); ?>">
 			</p>
 			<p class="ext-sia-field">
@@ -249,7 +256,7 @@ $ext_sia_filtered = (bool) AdminUi::clean( $ext_sia_f );
 				<p data-slot="summary"></p>
 				<div class="ext-sia-form-error"></div>
 				<p>
-					<label for="ext-sia-correct-qty"><?php esc_html_e( 'Quantity to add or remove', 'stock-audit-for-woocommerce' ); ?></label>
+					<label for="ext-sia-correct-qty"><?php esc_html_e( 'Quantity to add or remove', 'stock-audit-for-woocommerce' ); ?></label><?php AdminUi::tip( __( 'A correction never edits the original line. It adds a new line that points to it, so the history stays complete.', 'stock-audit-for-woocommerce' ) ); ?>
 					<input type="number" step="any" id="ext-sia-correct-qty" name="qty_change" data-type="number">
 					<span class="description"><?php esc_html_e( 'For example -2 removes two from stock now. Leave empty to correct only the reason or note.', 'stock-audit-for-woocommerce' ); ?></span>
 				</p>

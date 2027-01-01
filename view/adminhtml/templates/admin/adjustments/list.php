@@ -57,10 +57,10 @@ foreach ( $data['items'] as $ext_sia_item ) {
 			<th scope="col"><?php esc_html_e( 'Date', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col"><?php esc_html_e( 'What', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Products', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Value at cost', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Units moved by the adjustment, in and out added together.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Value at cost', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Units moved times the unit cost of each product.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<th scope="col"><?php esc_html_e( 'By', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Pending approval: waits for someone who may approve; no stock changed yet. Applied: stock changed. Undone: every product got its change back. Rejected: never applied.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<th scope="col" class="ext-sia-col-actions"><?php esc_html_e( 'Actions', 'stock-audit-for-woocommerce' ); ?></th>
 		</tr>
 	</thead>
@@ -130,9 +130,9 @@ foreach ( $data['items'] as $ext_sia_item ) {
 							<thead>
 								<tr>
 									<th scope="col"><?php esc_html_e( 'Product', 'stock-audit-for-woocommerce' ); ?></th>
-									<th scope="col"><?php esc_html_e( 'Asked', 'stock-audit-for-woocommerce' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Asked', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'What the adjustment asked for: set to, add or remove.', 'stock-audit-for-woocommerce' ) ); ?></th>
 									<th scope="col" class="ext-sia-num"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?></th>
-									<th scope="col"><?php esc_html_e( 'Result', 'stock-audit-for-woocommerce' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Result', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'What happened to this product when the adjustment was applied or undone.', 'stock-audit-for-woocommerce' ) ); ?></th>
 								</tr>
 							</thead>
 							<tbody>

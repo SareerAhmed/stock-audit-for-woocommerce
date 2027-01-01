@@ -21,13 +21,13 @@ $ext_sia_filters = (array) ( $data['filters'] ?? array() );
 		<tr>
 			<th scope="col" class="ext-sia-col-date"><?php esc_html_e( 'Date', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col" class="ext-sia-col-product"><?php esc_html_e( 'Product', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num ext-sia-col-change"><?php esc_html_e( 'Change', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num ext-sia-col-stock"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-source"><?php esc_html_e( 'Source', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-change"><?php esc_html_e( 'Change', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'Units added (+) or taken away (−) by this line.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-stock"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'The product\'s total stock before and after this line.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col" class="ext-sia-col-source"><?php esc_html_e( 'Source', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'Where the change came from and what kind of change it was.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<th scope="col" class="ext-sia-col-reason"><?php esc_html_e( 'Reason and note', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col" class="ext-sia-col-user"><?php esc_html_e( 'User', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-ref"><?php esc_html_e( 'Reference', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col" class="ext-sia-col-num ext-sia-col-cost"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col" class="ext-sia-col-ref"><?php esc_html_e( 'Reference', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'The order, adjustment, count or transfer behind the line. "Group of N lines" opens every line of the same action.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col" class="ext-sia-col-num ext-sia-col-cost"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?><?php AdminUi::tip( __( 'The unit cost saved with the line when it was written, so later cost changes do not change past reports.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<?php if ( $data['can_correct'] ) : ?>
 				<th scope="col" class="ext-sia-col-action"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'stock-audit-for-woocommerce' ); ?></span></th>
 			<?php endif; ?>

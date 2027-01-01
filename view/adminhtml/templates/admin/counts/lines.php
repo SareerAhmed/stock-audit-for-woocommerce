@@ -25,13 +25,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endif; ?>
 			<th scope="col"><?php esc_html_e( 'Line', 'stock-audit-for-woocommerce' ); ?></th>
 			<th scope="col"><?php esc_html_e( 'Product', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Section', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Expected', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Counted', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Difference', 'stock-audit-for-woocommerce' ); ?></th>
-			<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Section', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'A part of the store (aisle, shelf, room) given to the line so the count can be split between counters and printed by section.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Expected', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Stock the system expected when the line was counted: the live stock, or the stock at the count\'s location. Hidden from counters in a blind count.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Counted', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'What the counter found. A recount, when asked for, shows under it.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Difference', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Counted minus expected, in units and at cost. Applying the count changes stock by this amount.', 'stock-audit-for-woocommerce' ) ); ?></th>
+			<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'To count, counted, recount asked, recounted, accepted or not counted. A line that differs by more than the recount tolerance is sent for a recount.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<?php if ( $data['review'] ) : ?>
-				<th scope="col"><?php esc_html_e( 'Reason', 'stock-audit-for-woocommerce' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Reason', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Why the stock was different. Reasons marked as shrinkage count as loss in the shrinkage report.', 'stock-audit-for-woocommerce' ) ); ?></th>
 			<?php endif; ?>
 		</tr>
 	</thead>

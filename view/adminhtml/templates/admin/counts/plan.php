@@ -30,11 +30,11 @@ $ext_sia_c_share = max( 0, 100 - (int) $ext_sia_plan['a_share'] - (int) $ext_sia
 		<table class="widefat ext-sia-abc">
 			<thead>
 				<tr>
-					<th scope="col"><?php esc_html_e( 'Group', 'stock-audit-for-woocommerce' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Share of sales value', 'stock-audit-for-woocommerce' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Count every … days', 'stock-audit-for-woocommerce' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Group', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'A: the few products that make most of your sales. B: the next ones. C: the rest and products with no sales.', 'stock-audit-for-woocommerce' ) ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Share of sales value', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'How much of the sales value over the look-back period a group covers, starting with the best sellers.', 'stock-audit-for-woocommerce' ) ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Count every … days', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Days between two counts of the same product in this group.', 'stock-audit-for-woocommerce' ) ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Products', 'stock-audit-for-woocommerce' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Due now', 'stock-audit-for-woocommerce' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Due now', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Products in the group whose last count is older than its number of days. Products already in an open count are not due.', 'stock-audit-for-woocommerce' ) ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -68,11 +68,11 @@ $ext_sia_c_share = max( 0, 100 - (int) $ext_sia_plan['a_share'] - (int) $ext_sia
 		<table class="form-table" role="presentation">
 			<tbody>
 				<tr>
-					<th scope="row"><label for="ext-sia-plan-lookback"><?php esc_html_e( 'Sales look-back (days)', 'stock-audit-for-woocommerce' ); ?></label></th>
+					<th scope="row"><label for="ext-sia-plan-lookback"><?php esc_html_e( 'Sales look-back (days)', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Sales from this many past days decide which group each product is in.', 'stock-audit-for-woocommerce' ) ); ?></label></th>
 					<td><input type="number" min="1" class="small-text" id="ext-sia-plan-lookback" name="lookback_days" value="<?php echo (int) $ext_sia_plan['lookback_days']; ?>" data-type="int"></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="ext-sia-plan-max"><?php esc_html_e( 'Products per daily count', 'stock-audit-for-woocommerce' ); ?></label></th>
+					<th scope="row"><label for="ext-sia-plan-max"><?php esc_html_e( 'Products per daily count', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The most products the daily cycle count holds. Products due beyond this wait for the next day.', 'stock-audit-for-woocommerce' ) ); ?></label></th>
 					<td>
 						<input type="number" min="1" class="small-text" id="ext-sia-plan-max" name="max_lines" value="<?php echo (int) $ext_sia_plan['max_lines']; ?>" data-type="int" aria-describedby="ext-sia-plan-max-help">
 						<p class="description" id="ext-sia-plan-max-help"><?php esc_html_e( 'Products due beyond this wait for the next day.', 'stock-audit-for-woocommerce' ); ?></p>

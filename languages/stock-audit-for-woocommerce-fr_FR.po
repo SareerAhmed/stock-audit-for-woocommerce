@@ -128,7 +128,7 @@ msgstr ""
 
 #: Controllers/BackendController.php:37
 #: Controllers/BackendController.php:38
-#: view/adminhtml/templates/admin/ledger/page.php:54
+#: view/adminhtml/templates/admin/ledger/page.php:61
 msgid "Stock Ledger"
 msgstr "Registre des stocks"
 
@@ -172,7 +172,7 @@ msgstr "Outils d'audit de stock"
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Désolé, vous n'avez pas accès à cette page."
 
-#: Controllers/Admin/AdminUi.php:260
+#: Controllers/Admin/AdminUi.php:288
 #: Controllers/CountScreenController.php:118
 #: Controllers/CountScreenController.php:119
 #: Services/Ledger/Labels.php:49
@@ -1058,7 +1058,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:339
 #: Services/Reports/StockReportExport.php:398
 #: Services/Reports/VarianceExport.php:155
-#: view/adminhtml/templates/admin/ledger/page.php:79
+#: view/adminhtml/templates/admin/ledger/page.php:86
 #: view/adminhtml/templates/pdf/count-sheet.php:94
 msgid "SKU"
 msgstr "UGS"
@@ -1106,7 +1106,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/form.php:37
 #: view/adminhtml/templates/admin/counts/lines.php:34
 #: view/adminhtml/templates/admin/counts/lines.php:113
-#: view/adminhtml/templates/admin/ledger/page.php:257
+#: view/adminhtml/templates/admin/ledger/page.php:264
 #: view/adminhtml/templates/admin/reports/shrinkage.php:34
 #: view/adminhtml/templates/admin/reports/variance-lines.php:26
 #: view/adminhtml/templates/admin/reports/variance.php:82
@@ -1120,7 +1120,7 @@ msgstr "Motif"
 #: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/admin/adjustments/form.php:66
 #: view/adminhtml/templates/admin/adjustments/transfer.php:59
-#: view/adminhtml/templates/admin/ledger/page.php:268
+#: view/adminhtml/templates/admin/ledger/page.php:275
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
 msgid "Note"
@@ -1376,7 +1376,7 @@ msgstr ""
 msgid "Order #%1$d item #%2$d has %3$d sale lines and took %4$s units for %5$s ordered."
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:259
+#: Controllers/Admin/AdminUi.php:287
 #: Services/Ledger/IntegrityCheck.php:280
 #: Services/Ledger/Labels.php:48
 #: view/adminhtml/templates/admin/adjustments/list.php:81
@@ -1518,91 +1518,91 @@ msgstr ""
 msgid "Adjustment #%d has a reason that does not exist."
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:245
+#: Controllers/Admin/AdminUi.php:273
 #: Services/Ledger/Labels.php:34
 msgid "Sale"
 msgstr "Vente"
 
-#: Controllers/Admin/AdminUi.php:246
+#: Controllers/Admin/AdminUi.php:274
 #: Services/Ledger/Labels.php:35
 msgid "Cancelled order"
 msgstr "Commande annulée"
 
-#: Controllers/Admin/AdminUi.php:247
+#: Controllers/Admin/AdminUi.php:275
 #: Services/Ledger/Labels.php:36
 #: Services/Ledger/Labels.php:87
 msgid "Refund"
 msgstr "Remboursement"
 
-#: Controllers/Admin/AdminUi.php:248
+#: Controllers/Admin/AdminUi.php:276
 #: Services/Ledger/Labels.php:37
 msgid "Order edit"
 msgstr "Modification de commande"
 
-#: Controllers/Admin/AdminUi.php:249
+#: Controllers/Admin/AdminUi.php:277
 #: Services/Ledger/Labels.php:38
 msgid "Manual edit"
 msgstr "Modification manuelle"
 
-#: Controllers/Admin/AdminUi.php:250
+#: Controllers/Admin/AdminUi.php:278
 #: Services/Ledger/Labels.php:39
 msgid "API"
 msgstr "API"
 
-#: Controllers/Admin/AdminUi.php:251
+#: Controllers/Admin/AdminUi.php:279
 #: Services/Ledger/Labels.php:40
 msgid "CSV import"
 msgstr "Import CSV"
 
-#: Controllers/Admin/AdminUi.php:252
+#: Controllers/Admin/AdminUi.php:280
 #: Services/Ledger/Labels.php:41
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
-#: Controllers/Admin/AdminUi.php:253
+#: Controllers/Admin/AdminUi.php:281
 #: Services/Ledger/Labels.php:42
 #: Services/Ledger/Labels.php:85
 msgid "Scheduled task"
 msgstr "Tâche planifiée"
 
-#: Controllers/Admin/AdminUi.php:254
+#: Controllers/Admin/AdminUi.php:282
 #: Services/Ledger/Labels.php:43
 msgid "Plugin"
 msgstr "Extension"
 
-#: Controllers/Admin/AdminUi.php:255
+#: Controllers/Admin/AdminUi.php:283
 #: Services/Ledger/Labels.php:44
 msgid "Direct meta write"
 msgstr "Écriture directe de méta"
 
-#: Controllers/Admin/AdminUi.php:256
+#: Controllers/Admin/AdminUi.php:284
 #: Services/Ledger/Labels.php:45
 msgid "Direct database change"
 msgstr "Modification directe de la base de données"
 
-#: Controllers/Admin/AdminUi.php:257
+#: Controllers/Admin/AdminUi.php:285
 #: Services/Ledger/Labels.php:46
 msgid "Setting change"
 msgstr "Changement de réglage"
 
-#: Controllers/Admin/AdminUi.php:258
+#: Controllers/Admin/AdminUi.php:286
 #: Services/Ledger/Labels.php:47
 #: Services/Ledger/Labels.php:88
 msgid "Correction"
 msgstr "Correction"
 
-#: Controllers/Admin/AdminUi.php:265
+#: Controllers/Admin/AdminUi.php:293
 #: Services/Ledger/Labels.php:50
 msgid "Count undone"
 msgstr "Inventaire annulé"
 
-#: Controllers/Admin/AdminUi.php:266
+#: Controllers/Admin/AdminUi.php:294
 #: Services/Ledger/Labels.php:51
 msgid "Adjustment undone"
 msgstr "Ajustement annulé"
 
 #: Controllers/Admin/AdjustmentsPage.php:49
-#: Controllers/Admin/AdminUi.php:261
+#: Controllers/Admin/AdminUi.php:289
 #: Services/Ledger/Labels.php:52
 #: Services/Ledger/Labels.php:73
 #: Services/Reports/PeriodReport.php:192
@@ -1610,40 +1610,40 @@ msgstr "Ajustement annulé"
 msgid "Goods received"
 msgstr "Marchandise reçue"
 
-#: Controllers/Admin/AdminUi.php:262
+#: Controllers/Admin/AdminUi.php:290
 #: Services/Ledger/Labels.php:53
 msgid "Transfer in"
 msgstr "Transfert entrant"
 
-#: Controllers/Admin/AdminUi.php:263
+#: Controllers/Admin/AdminUi.php:291
 #: Services/Ledger/Labels.php:54
 msgid "Transfer out"
 msgstr "Transfert sortant"
 
-#: Controllers/Admin/AdminUi.php:264
+#: Controllers/Admin/AdminUi.php:292
 #: Services/Ledger/Labels.php:55
 msgid "Rebuilt opening balance"
 msgstr "Solde d'ouverture reconstruit"
 
-#: Controllers/Admin/AdminUi.php:278
+#: Controllers/Admin/AdminUi.php:306
 #: Services/Ledger/Labels.php:118
 #: view/adminhtml/templates/admin/counts/form.php:101
 #: view/adminhtml/templates/admin/counts/form.php:104
 msgid "Stock status"
 msgstr "État du stock"
 
-#: Controllers/Admin/AdminUi.php:279
+#: Controllers/Admin/AdminUi.php:307
 #: Services/Ledger/Labels.php:119
 msgid "Manage stock"
 msgstr "Gérer le stock"
 
-#: Controllers/Admin/AdminUi.php:280
+#: Controllers/Admin/AdminUi.php:308
 #: Services/Ledger/Labels.php:120
 msgid "Backorders"
 msgstr "Commandes en réapprovisionnement"
 
 #. translators: 1: setting name, 2: old value, 3: new value
-#: Controllers/Admin/AdminUi.php:287
+#: Controllers/Admin/AdminUi.php:315
 #: Services/Ledger/Labels.php:125
 #, js-format,php-format
 msgid "%1$s: %2$s → %3$s"
@@ -1850,7 +1850,7 @@ msgstr ""
 
 #: Services/Reports/ShrinkageReport.php:568
 #: Services/Reports/VarianceReport.php:523
-#: view/adminhtml/templates/admin/ledger/page.php:259
+#: view/adminhtml/templates/admin/ledger/page.php:266
 msgid "No reason"
 msgstr "Sans motif"
 
@@ -2039,7 +2039,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/list.php:59
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
-#: view/adminhtml/templates/admin/ledger/page.php:71
+#: view/adminhtml/templates/admin/ledger/page.php:78
 #: view/adminhtml/templates/admin/locations/page.php:41
 #: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
@@ -2689,29 +2689,29 @@ msgstr "Utilisateurs"
 msgid "Locations"
 msgstr "Emplacements"
 
-#: view/adminhtml/templates/admin/ledger/page.php:98
+#: view/adminhtml/templates/admin/ledger/page.php:105
 msgid "Order number"
 msgstr "Numéro de commande"
 
-#: view/adminhtml/templates/admin/ledger/page.php:102
+#: view/adminhtml/templates/admin/ledger/page.php:109
 msgid "Event"
 msgstr "Événement"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:36
-#: view/adminhtml/templates/admin/ledger/page.php:106
+#: view/adminhtml/templates/admin/ledger/page.php:113
 #: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr "Du"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:37
-#: view/adminhtml/templates/admin/ledger/page.php:110
+#: view/adminhtml/templates/admin/ledger/page.php:117
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
 #: view/adminhtml/templates/admin/tools/page.php:68
 msgid "To"
 msgstr "Au"
 
-#: view/adminhtml/templates/admin/ledger/page.php:114
+#: view/adminhtml/templates/admin/ledger/page.php:121
 #: view/adminhtml/templates/admin/reports/form-end.php:17
 msgid "Apply filters"
 msgstr "Appliquer les filtres"
@@ -2720,40 +2720,40 @@ msgstr "Appliquer les filtres"
 msgid "Clear"
 msgstr "Effacer"
 
-#: view/adminhtml/templates/admin/ledger/page.php:139
+#: view/adminhtml/templates/admin/ledger/page.php:146
 msgid "Saved views"
 msgstr "Vues enregistrées"
 
-#: view/adminhtml/templates/admin/ledger/page.php:141
+#: view/adminhtml/templates/admin/ledger/page.php:148
 msgid "Saved views…"
 msgstr "Vues enregistrées…"
 
-#: view/adminhtml/templates/admin/ledger/page.php:146
+#: view/adminhtml/templates/admin/ledger/page.php:153
 msgid "Save view"
 msgstr "Enregistrer la vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:148
+#: view/adminhtml/templates/admin/ledger/page.php:155
 msgid "Delete view"
 msgstr "Supprimer la vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:150
+#: view/adminhtml/templates/admin/ledger/page.php:157
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: view/adminhtml/templates/admin/ledger/page.php:230
+#: view/adminhtml/templates/admin/ledger/page.php:237
 msgid "Save this view"
 msgstr "Enregistrer cette vue"
 
-#: view/adminhtml/templates/admin/ledger/page.php:233
+#: view/adminhtml/templates/admin/ledger/page.php:240
 #: view/adminhtml/templates/admin/locations/page.php:60
 msgid "Name"
 msgstr "Nom"
 
-#: view/adminhtml/templates/admin/ledger/page.php:235
+#: view/adminhtml/templates/admin/ledger/page.php:242
 msgid "A view with the same name is replaced."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:240
+#: view/adminhtml/templates/admin/ledger/page.php:247
 #: view/adminhtml/templates/count/counting.php:189
 msgid "Save"
 msgstr "Enregistrer"
@@ -2812,22 +2812,22 @@ msgstr "Corriger la ligne n° %d"
 msgid "%1$s, change %2$s. The original line stays as it is; the correction is added as a new line that points to it."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:252
+#: view/adminhtml/templates/admin/ledger/page.php:259
 msgid "Quantity to add or remove"
 msgstr "Quantité à ajouter ou retirer"
 
-#: view/adminhtml/templates/admin/ledger/page.php:254
+#: view/adminhtml/templates/admin/ledger/page.php:261
 msgid "For example -2 removes two from stock now. Leave empty to correct only the reason or note."
 msgstr ""
 
 #: view/adminhtml/templates/admin/anomalies/page.php:199
-#: view/adminhtml/templates/admin/ledger/page.php:239
-#: view/adminhtml/templates/admin/ledger/page.php:272
+#: view/adminhtml/templates/admin/ledger/page.php:246
+#: view/adminhtml/templates/admin/ledger/page.php:279
 #: view/adminhtml/templates/count/counting.php:190
 msgid "Cancel"
 msgstr "Annuler"
 
-#: view/adminhtml/templates/admin/ledger/page.php:273
+#: view/adminhtml/templates/admin/ledger/page.php:280
 msgid "Add correction"
 msgstr "Ajouter une correction"
 
@@ -3814,6 +3814,7 @@ msgstr "Rien à afficher."
 msgid "Often wrong"
 msgstr "Souvent faux"
 
+#: view/adminhtml/templates/admin/reports/variance.php:250
 #: view/adminhtml/templates/admin/reports/variance.php:251
 msgid "Products whose count differed most often. Click one for its count history."
 msgstr ""
@@ -4234,7 +4235,7 @@ msgstr ""
 msgid "Not run yet."
 msgstr "Pas encore exécuté."
 
-#: view/adminhtml/templates/admin/ledger/page.php:56
+#: view/adminhtml/templates/admin/ledger/page.php:63
 msgid "Every stock change, newest first. Lines cannot be edited or deleted; use Correct to add a linked correction."
 msgstr ""
 
@@ -4242,7 +4243,7 @@ msgstr ""
 msgid "Shrinkage lines only"
 msgstr "Seulement les lignes de démarque"
 
-#: view/adminhtml/templates/admin/ledger/page.php:132
+#: view/adminhtml/templates/admin/ledger/page.php:139
 msgid "Remove this filter"
 msgstr "Retirer ce filtre"
 
@@ -4251,7 +4252,7 @@ msgid "Link copied."
 msgstr "Lien copié."
 
 #. translators: 1: number of lines, 2: net quantity change
-#: view/adminhtml/templates/admin/ledger/page.php:159
+#: view/adminhtml/templates/admin/ledger/page.php:166
 #, js-format,php-format
 msgid "%1$s line, net change %2$s"
 msgid_plural "%1$s lines, net change %2$s"
@@ -4259,21 +4260,21 @@ msgstr[0] "%1$s ligne, variation nette %2$s"
 msgstr[1] "%1$s lignes, variation nette %2$s"
 
 #. translators: 1: value at cost, 2: value at retail
-#: view/adminhtml/templates/admin/ledger/page.php:168
+#: view/adminhtml/templates/admin/ledger/page.php:175
 #, js-format,php-format
 msgid "%1$s at cost, %2$s at retail"
 msgstr "%1$s au coût, %2$s au prix de vente"
 
-#: view/adminhtml/templates/admin/ledger/page.php:200
+#: view/adminhtml/templates/admin/ledger/page.php:207
 msgid "No stock changes match these filters."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:202
+#: view/adminhtml/templates/admin/ledger/page.php:209
 msgid "No stock changes recorded yet. They appear here as soon as stock changes."
 msgstr ""
 
 #. translators: %d: ledger line id
-#: view/adminhtml/templates/admin/ledger/page.php:247
+#: view/adminhtml/templates/admin/ledger/page.php:254
 #, js-format,php-format
 msgid "Correction added as line #%d."
 msgstr "Correction ajoutée en ligne n° %d."
@@ -4637,12 +4638,12 @@ msgid "Something went wrong."
 msgstr ""
 
 #. translators: %s: percentage
-#: Controllers/Admin/AdminUi.php:183
+#: Controllers/Admin/AdminUi.php:211
 #, php-format
 msgid "%s%%"
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:333
+#: Controllers/Admin/AdminUi.php:361
 msgid "This report"
 msgstr ""
 
@@ -4669,27 +4670,27 @@ msgstr ""
 msgid "The cycle count plan could not be loaded."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:62
+#: view/adminhtml/templates/admin/ledger/page.php:69
 msgid "Filter lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:116
+#: view/adminhtml/templates/admin/ledger/page.php:123
 msgid "Clear filters"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:183
+#: view/adminhtml/templates/admin/ledger/page.php:190
 msgid "These lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:188
+#: view/adminhtml/templates/admin/ledger/page.php:195
 msgid "Price and cost history (same products and dates)"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:221
+#: view/adminhtml/templates/admin/ledger/page.php:228
 msgid "« Newest lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:224
+#: view/adminhtml/templates/admin/ledger/page.php:231
 msgid "Older lines ›"
 msgstr ""
 
@@ -5086,3 +5087,303 @@ msgstr ""
 msgctxt "post type singular name"
 msgid "Stock location"
 msgstr ""
+
+#: view/adminhtml/templates/admin/adjustments/form.php:28
+msgid "Set: the new stock you counted. Add: units coming in. Remove: units going out. One choice for the whole adjustment; a line can still have its own."
+msgstr "Définir : le nouveau stock compté. Ajouter : unités qui entrent. Retirer : unités qui sortent. Un choix pour tout l’ajustement ; une ligne peut avoir le sien."
+
+#: view/adminhtml/templates/admin/adjustments/form.php:37
+msgid "Why stock changes, from your reasons list. Reasons marked as shrinkage count as loss in the shrinkage report."
+msgstr "Pourquoi le stock change, d’après votre liste de motifs. Les motifs marqués comme démarque comptent comme perte dans le rapport de démarque."
+
+#: view/adminhtml/templates/admin/adjustments/form.php:56
+msgid "Who sent the goods. Shown on the ledger lines and in exports."
+msgstr "Qui a envoyé la marchandise. Affiché sur les lignes du registre et dans les exports."
+
+#: view/adminhtml/templates/admin/adjustments/form.php:60
+msgid "The delivery note, invoice or purchase order number, so the receipt can be matched to paperwork."
+msgstr "Le numéro de bon de livraison, de facture ou de commande, pour rapprocher la réception des documents."
+
+#: view/adminhtml/templates/admin/adjustments/form.php:94
+msgid "Stock before this adjustment: the total, or the stock at the chosen location."
+msgstr "Stock avant cet ajustement : le total, ou le stock à l’emplacement choisi."
+
+#: view/adminhtml/templates/admin/adjustments/form.php:99
+msgid "Stock once the adjustment is applied. Preview changes works it out before anything is saved."
+msgstr "Stock une fois l’ajustement appliqué. « Prévisualiser » le calcule avant tout enregistrement."
+
+#: view/adminhtml/templates/admin/adjustments/list.php:60
+msgid "Units moved by the adjustment, in and out added together."
+msgstr "Unités déplacées par l’ajustement, entrées et sorties additionnées."
+
+#: view/adminhtml/templates/admin/adjustments/list.php:61
+msgid "Units moved times the unit cost of each product."
+msgstr "Unités déplacées multipliées par le coût unitaire de chaque produit."
+
+#: view/adminhtml/templates/admin/adjustments/list.php:63
+msgid "Pending approval: waits for someone who may approve; no stock changed yet. Applied: stock changed. Undone: every product got its change back. Rejected: never applied."
+msgstr "En attente d’approbation : attend une personne habilitée ; aucun stock modifié. Appliqué : stock modifié. Annulé : chaque produit a récupéré sa variation. Rejeté : jamais appliqué."
+
+#: view/adminhtml/templates/admin/adjustments/list.php:133
+msgid "What the adjustment asked for: set to, add or remove."
+msgstr "Ce que l’ajustement demandait : définir, ajouter ou retirer."
+
+#: view/adminhtml/templates/admin/adjustments/list.php:135
+msgid "What happened to this product when the adjustment was applied or undone."
+msgstr "Ce qui est arrivé à ce produit lors de l’application ou de l’annulation."
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:41
+msgid "Where the stock is now. The number in brackets is the stock there."
+msgstr "Où se trouve le stock maintenant. Le nombre entre parenthèses est le stock à cet endroit."
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:41
+msgid "Where the stock goes. Default location is the stock that is not at any other location."
+msgstr "Où va le stock. L’emplacement par défaut est le stock qui n’est à aucun autre emplacement."
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:54
+msgid "Units to move. It cannot be more than the stock at the From location."
+msgstr "Unités à déplacer. Pas plus que le stock de l’emplacement de départ."
+
+#: view/adminhtml/templates/admin/anomalies/page.php:194
+msgid "Your note is kept with the flag, with your name and the time, so others can see it was checked."
+msgstr "Votre note est conservée avec l’alerte, avec votre nom et l’heure, pour montrer qu’elle a été vérifiée."
+
+#: view/adminhtml/templates/admin/counts/detail.php:159
+msgid "The label paper you print on. Each label has the product name, SKU and a barcode that scans into the count."
+msgstr "Le papier d’étiquettes utilisé. Chaque étiquette porte le nom, le SKU et un code-barres qui se scanne dans l’inventaire."
+
+#: view/adminhtml/templates/admin/counts/detail.php:166
+msgid "Labels to skip at the top of a part-used sheet."
+msgstr "Étiquettes à sauter en haut d’une feuille déjà entamée."
+
+#: view/adminhtml/templates/admin/counts/detail.php:182
+msgid "The staff member who counts these lines. Nobody means anyone who may count can do them."
+msgstr "Le membre du personnel qui compte ces lignes. « Personne » signifie que toute personne habilitée peut les compter."
+
+#: view/adminhtml/templates/admin/counts/detail.php:205
+msgid "The reason saved on every accepted line that has a difference and no reason of its own."
+msgstr "Le motif enregistré sur chaque ligne acceptée qui a un écart et pas de motif propre."
+
+#: view/adminhtml/templates/admin/counts/lines.php:28
+msgid "A part of the store (aisle, shelf, room) given to the line so the count can be split between counters and printed by section."
+msgstr "Une partie du magasin (allée, étagère, pièce) attribuée à la ligne, pour répartir l’inventaire entre compteurs et l’imprimer par section."
+
+#: view/adminhtml/templates/admin/counts/lines.php:29
+msgid "Stock the system expected when the line was counted: the live stock, or the stock at the count's location. Hidden from counters in a blind count."
+msgstr "Stock attendu par le système au moment du comptage : le stock réel, ou celui de l’emplacement de l’inventaire. Masqué aux compteurs dans un inventaire à l’aveugle."
+
+#: view/adminhtml/templates/admin/counts/lines.php:30
+msgid "What the counter found. A recount, when asked for, shows under it."
+msgstr "Ce que le compteur a trouvé. Un recomptage, s’il est demandé, apparaît en dessous."
+
+#: view/adminhtml/templates/admin/counts/lines.php:31
+msgid "Counted minus expected, in units and at cost. Applying the count changes stock by this amount."
+msgstr "Compté moins attendu, en unités et au coût. Appliquer l’inventaire modifie le stock de ce montant."
+
+#: view/adminhtml/templates/admin/counts/lines.php:32
+msgid "To count, counted, recount asked, recounted, accepted or not counted. A line that differs by more than the recount tolerance is sent for a recount."
+msgstr "À compter, compté, recomptage demandé, recompté, accepté ou non compté. Une ligne dont l’écart dépasse la tolérance est envoyée en recomptage."
+
+#: view/adminhtml/templates/admin/counts/lines.php:34
+msgid "Why the stock was different. Reasons marked as shrinkage count as loss in the shrinkage report."
+msgstr "Pourquoi le stock était différent. Les motifs marqués comme démarque comptent comme perte dans le rapport de démarque."
+
+#: view/adminhtml/templates/admin/counts/list.php:45
+msgid "Draft, open, counting, paused, recounts, awaiting approval, approved, applied, undone or cancelled. Stock changes only when the count is applied, and an applied count can be undone."
+msgstr "Brouillon, ouvert, en cours, en pause, recomptages, en attente d’approbation, approuvé, appliqué, annulé ou abandonné. Le stock ne change qu’à l’application, et un inventaire appliqué peut être annulé."
+
+#: view/adminhtml/templates/admin/counts/list.php:46
+msgid "Lines counted out of all lines of the count."
+msgstr "Lignes comptées sur l’ensemble des lignes de l’inventaire."
+
+#: view/adminhtml/templates/admin/counts/plan.php:33
+msgid "A: the few products that make most of your sales. B: the next ones. C: the rest and products with no sales."
+msgstr "A : les quelques produits qui font l’essentiel des ventes. B : les suivants. C : le reste et les produits sans vente."
+
+#: view/adminhtml/templates/admin/counts/plan.php:34
+msgid "How much of the sales value over the look-back period a group covers, starting with the best sellers."
+msgstr "La part de la valeur des ventes sur la période d’analyse couverte par un groupe, en commençant par les meilleures ventes."
+
+#: view/adminhtml/templates/admin/counts/plan.php:35
+msgid "Days between two counts of the same product in this group."
+msgstr "Jours entre deux comptages du même produit dans ce groupe."
+
+#: view/adminhtml/templates/admin/counts/plan.php:37
+msgid "Products in the group whose last count is older than its number of days. Products already in an open count are not due."
+msgstr "Produits du groupe dont le dernier comptage dépasse son nombre de jours. Les produits déjà dans un inventaire ouvert ne sont pas dus."
+
+#: view/adminhtml/templates/admin/counts/plan.php:71
+msgid "Sales from this many past days decide which group each product is in."
+msgstr "Les ventes de ce nombre de jours passés décident du groupe de chaque produit."
+
+#: view/adminhtml/templates/admin/counts/plan.php:75
+msgid "The most products the daily cycle count holds. Products due beyond this wait for the next day."
+msgstr "Le nombre maximum de produits de l’inventaire tournant quotidien. Les produits dus au-delà attendent le lendemain."
+
+#: view/adminhtml/templates/admin/ledger/page.php:52
+msgid "What kind of change it was: sale, refund, adjustment, count, transfer, correction and so on."
+msgstr "Le type de changement : vente, remboursement, ajustement, inventaire, transfert, correction, etc."
+
+#: view/adminhtml/templates/admin/ledger/page.php:53
+msgid "Where the change came from: a screen, the checkout, the REST API, WP-CLI, another plugin or a direct database change."
+msgstr "D’où vient le changement : un écran, la caisse, l’API REST, WP-CLI, une autre extension ou une modification directe de la base."
+
+#: view/adminhtml/templates/admin/ledger/page.php:54
+msgid "The reason chosen for a manual change, from your reasons list."
+msgstr "Le motif choisi pour un changement manuel, d’après votre liste de motifs."
+
+#: view/adminhtml/templates/admin/ledger/page.php:55
+msgid "The person logged in when the change was made. Changes with no user were made by the system, the customer checkout or a background task."
+msgstr "La personne connectée lors du changement. Les changements sans utilisateur viennent du système, de la caisse client ou d’une tâche de fond."
+
+#: view/adminhtml/templates/admin/ledger/page.php:56
+msgid "The stock location of the line. Lines with no location are the default location."
+msgstr "L’emplacement de stock de la ligne. Les lignes sans emplacement sont l’emplacement par défaut."
+
+#: view/adminhtml/templates/admin/ledger/page.php:69
+msgid "Every filter narrows the list; several values in one filter mean any of them. The filters stay in the address, so the link can be shared or bookmarked."
+msgstr "Chaque filtre réduit la liste ; plusieurs valeurs dans un filtre signifient n’importe laquelle. Les filtres restent dans l’adresse : le lien peut être partagé ou mis en favori."
+
+#: view/adminhtml/templates/admin/ledger/page.php:109
+msgid "An event groups the lines made by one action, such as one adjustment, one count or one transfer. Enter its number to see all of its lines."
+msgstr "Un événement regroupe les lignes d’une même action, comme un ajustement, un inventaire ou un transfert. Saisissez son numéro pour voir toutes ses lignes."
+
+#: view/adminhtml/templates/admin/ledger/page.php:259
+msgid "A correction never edits the original line. It adds a new line that points to it, so the history stays complete."
+msgstr "Une correction ne modifie jamais la ligne d’origine. Elle ajoute une nouvelle ligne qui y renvoie, pour garder un historique complet."
+
+#: view/adminhtml/templates/admin/ledger/table.php:24
+msgid "Units added (+) or taken away (−) by this line."
+msgstr "Unités ajoutées (+) ou retirées (−) par cette ligne."
+
+#: view/adminhtml/templates/admin/ledger/table.php:25
+msgid "The product's total stock before and after this line."
+msgstr "Le stock total du produit avant et après cette ligne."
+
+#: view/adminhtml/templates/admin/ledger/table.php:26
+msgid "Where the change came from and what kind of change it was."
+msgstr "D’où vient le changement et de quel type il est."
+
+#: view/adminhtml/templates/admin/ledger/table.php:29
+msgid "The order, adjustment, count or transfer behind the line. \"Group of N lines\" opens every line of the same action."
+msgstr "La commande, l’ajustement, l’inventaire ou le transfert à l’origine de la ligne. « Groupe de N lignes » ouvre toutes les lignes de la même action."
+
+#: view/adminhtml/templates/admin/ledger/table.php:30
+msgid "The unit cost saved with the line when it was written, so later cost changes do not change past reports."
+msgstr "Le coût unitaire enregistré avec la ligne, pour que les changements de coût ultérieurs ne modifient pas les rapports passés."
+
+#: view/adminhtml/templates/admin/locations/page.php:29
+msgid "A place where stock is kept, such as a warehouse or a store room. Names must be different from each other and from \"Default location\"."
+msgstr "Un lieu où le stock est conservé, comme un entrepôt ou une réserve. Les noms doivent être différents entre eux et de « Emplacement par défaut »."
+
+#: view/adminhtml/templates/admin/locations/page.php:41
+msgid "Products that have stock at this location, or had it."
+msgstr "Produits qui ont, ou ont eu, du stock à cet emplacement."
+
+#: view/adminhtml/templates/admin/locations/page.php:42
+msgid "Units of all products at this location now."
+msgstr "Unités de tous les produits à cet emplacement actuellement."
+
+#: view/adminhtml/templates/admin/parts/location-select.php:19
+msgid "Where the change happens. Each product's default location is the stock that is not at any other location."
+msgstr "Où a lieu le changement. L’emplacement par défaut de chaque produit est le stock qui n’est à aucun autre emplacement."
+
+#: view/adminhtml/templates/admin/reports/period.php:91
+msgid "Stock just before the first day of the period starts."
+msgstr "Stock juste avant le début du premier jour de la période."
+
+#: view/adminhtml/templates/admin/reports/period.php:96
+msgid "Everything that changed stock in the period: sales, refunds, receipts, adjustments, counts and transfers."
+msgstr "Tout ce qui a modifié le stock sur la période : ventes, remboursements, réceptions, ajustements, inventaires et transferts."
+
+#: view/adminhtml/templates/admin/reports/period.php:102
+msgid "Stock at the end of the last day of the period."
+msgstr "Stock à la fin du dernier jour de la période."
+
+#: view/adminhtml/templates/admin/reports/period.php:107
+msgid "Closing stock that opening plus movements does not reach, for example a change the ledger did not see or a deleted product. It is shown so every row balances."
+msgstr "Stock de clôture que l’ouverture plus les mouvements n’atteint pas, par exemple un changement non vu par le registre ou un produit supprimé. Il est affiché pour que chaque ligne s’équilibre."
+
+#: view/adminhtml/templates/admin/reports/period.php:265
+msgid "The part of this product's closing stock that opening plus movements does not explain."
+msgstr "La part du stock de clôture de ce produit que l’ouverture plus les mouvements n’explique pas."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:43
+msgid "Whose changes caused the loss. An undo counts for the person whose change it reverses."
+msgstr "À qui sont dus les changements qui ont causé la perte. Une annulation compte pour la personne dont elle inverse le changement."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:90
+msgid "Missing stock valued at its unit cost: every unit taken away with a reason marked as shrinkage, count corrections included, less anything undone."
+msgstr "Stock manquant valorisé au coût unitaire : chaque unité retirée avec un motif de démarque, corrections d’inventaire comprises, moins ce qui a été annulé."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:96
+msgid "The same missing stock valued at its selling price."
+msgstr "Le même stock manquant valorisé à son prix de vente."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:107
+msgid "Loss at cost in the period of the same length just before, to compare."
+msgstr "Perte au coût sur la période de même durée juste avant, pour comparer."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:141
+msgid "Loss at retail as a share of that month's net sales."
+msgstr "Perte au prix de vente en part des ventes nettes du mois."
+
+#: view/adminhtml/templates/admin/reports/valuation.php:38
+msgid "The stock of each product at the end of this day, worked out from the ledger. Today shows stock now."
+msgstr "Le stock de chaque produit à la fin de ce jour, calculé depuis le registre. Aujourd’hui affiche le stock actuel."
+
+#: view/adminhtml/templates/admin/reports/valuation.php:94
+msgid "Products with no unit cost. They are valued at their selling price so the total is not too low."
+msgstr "Produits sans coût unitaire. Ils sont valorisés à leur prix de vente pour que le total ne soit pas trop bas."
+
+#: view/adminhtml/templates/admin/reports/valuation.php:190
+msgid "The unit cost saved on the product's last ledger line up to that day."
+msgstr "Le coût unitaire enregistré sur la dernière ligne du registre du produit jusqu’à ce jour."
+
+#: view/adminhtml/templates/admin/reports/valuation.php:191
+msgid "The selling price saved on the product's last ledger line up to that day."
+msgstr "Le prix de vente enregistré sur la dernière ligne du registre du produit jusqu’à ce jour."
+
+#: view/adminhtml/templates/admin/reports/variance.php:50
+msgid "Counts applied between these dates."
+msgstr "Inventaires appliqués entre ces dates."
+
+#: view/adminhtml/templates/admin/reports/variance.php:127
+msgid "Share of counted lines where the count matched the expected stock."
+msgstr "Part des lignes comptées où le comptage correspondait au stock attendu."
+
+#: view/adminhtml/templates/admin/reports/variance.php:133
+msgid "One minus the value of all differences (found and missing) as a share of the expected stock value."
+msgstr "Un moins la valeur de tous les écarts (trouvés et manquants) en part de la valeur du stock attendu."
+
+#: view/adminhtml/templates/admin/reports/variance.php:139
+msgid "Units found extra minus units missing, valued at cost. Negative means stock was missing."
+msgstr "Unités trouvées en plus moins unités manquantes, valorisées au coût. Négatif : du stock manquait."
+
+#: view/adminhtml/templates/admin/reports/variance.php:213
+msgid "Share of counted lines with no difference."
+msgstr "Part des lignes comptées sans écart."
+
+#: view/adminhtml/templates/admin/tools/page.php:45
+msgid "How many months of past orders to read. More months take longer; it runs in the background."
+msgstr "Combien de mois de commandes passées lire. Plus de mois prend plus de temps ; cela tourne en arrière-plan."
+
+#: view/adminhtml/templates/admin/tools/page.php:69
+msgid "When the report is sent next, and when it was last sent."
+msgstr "Quand le rapport sera envoyé la prochaine fois, et quand il l’a été la dernière fois."
+
+#: view/adminhtml/templates/admin/tools/page.php:140
+msgid "One per line or separated by commas. The report file is attached to the email."
+msgstr "Une par ligne ou séparées par des virgules. Le fichier du rapport est joint à l’e-mail."
+
+#: view/adminhtml/templates/admin/tools/page.php:156
+msgid "Files you exported in the last 7 days. Older files are deleted on their own."
+msgstr "Fichiers exportés ces 7 derniers jours. Les fichiers plus anciens sont supprimés automatiquement."
+
+#: view/adminhtml/templates/product/location-fields.php:25
+msgid "Stock that is not at any other location. Sales, refunds and changes made outside Stock Audit go here."
+msgstr "Stock qui n’est à aucun autre emplacement. Les ventes, remboursements et changements faits hors de Stock Audit arrivent ici."
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:102
+msgid "Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates."
+msgstr "Perte au prix de vente en part des ventes nettes (ventes moins annulations et remboursements) sur les mêmes dates."

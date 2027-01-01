@@ -191,7 +191,7 @@ $ext_sia_views      = array(
 				<p data-slot="text"></p>
 				<div class="ext-sia-form-error"></div>
 				<p>
-					<label for="ext-sia-review-note"><?php esc_html_e( 'What did you find?', 'stock-audit-for-woocommerce' ); ?></label>
+					<label for="ext-sia-review-note"><?php esc_html_e( 'What did you find?', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Your note is kept with the flag, with your name and the time, so others can see it was checked.', 'stock-audit-for-woocommerce' ) ); ?></label>
 					<textarea id="ext-sia-review-note" name="note" rows="4" class="large-text" required aria-describedby="ext-sia-review-note-help"></textarea>
 					<span class="description" id="ext-sia-review-note-help"><?php esc_html_e( 'Required. Kept with the flag.', 'stock-audit-for-woocommerce' ); ?></span>
 				</p>

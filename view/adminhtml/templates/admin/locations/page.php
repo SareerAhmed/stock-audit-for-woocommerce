@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="ext-sia-form-error"></div>
 			<div class="ext-sia-form-row">
 				<p class="ext-sia-field">
-					<label for="ext-sia-location-name"><?php esc_html_e( 'New location', 'stock-audit-for-woocommerce' ); ?></label>
+					<label for="ext-sia-location-name"><?php esc_html_e( 'New location', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'A place where stock is kept, such as a warehouse or a store room. Names must be different from each other and from "Default location".', 'stock-audit-for-woocommerce' ) ); ?></label>
 					<input type="text" id="ext-sia-location-name" name="name" class="regular-text" maxlength="100" required placeholder="<?php esc_attr_e( 'e.g. Warehouse', 'stock-audit-for-woocommerce' ); ?>">
 				</p>
 				<p class="ext-sia-form-actions"><button type="submit" class="button button-primary"><?php esc_html_e( 'Add location', 'stock-audit-for-woocommerce' ); ?></button></p>
@@ -38,8 +38,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<thead>
 			<tr>
 				<th scope="col"><?php esc_html_e( 'Location', 'stock-audit-for-woocommerce' ); ?></th>
-				<th scope="col" class="num"><?php esc_html_e( 'Products', 'stock-audit-for-woocommerce' ); ?></th>
-				<th scope="col" class="num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?></th>
+				<th scope="col" class="num"><?php esc_html_e( 'Products', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Products that have stock at this location, or had it.', 'stock-audit-for-woocommerce' ) ); ?></th>
+				<th scope="col" class="num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Units of all products at this location now.', 'stock-audit-for-woocommerce' ) ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Actions', 'stock-audit-for-woocommerce' ); ?></th>
 			</tr>
 		</thead>

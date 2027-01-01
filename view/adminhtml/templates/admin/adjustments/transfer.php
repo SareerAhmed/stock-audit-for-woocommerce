@@ -38,7 +38,7 @@ endif;
 		) as $ext_sia_key => $ext_sia_label ) :
 			?>
 			<p class="ext-sia-field">
-				<label for="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_label ); ?></label>
+				<label for="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>"><?php echo esc_html( $ext_sia_label ); ?></label><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( 'from' === $ext_sia_key ? __( 'Where the stock is now. The number in brackets is the stock there.', 'stock-audit-for-woocommerce' ) : __( 'Where the stock goes. Default location is the stock that is not at any other location.', 'stock-audit-for-woocommerce' ) ); ?>
 				<select id="ext-sia-transfer-<?php echo esc_attr( $ext_sia_key ); ?>" name="<?php echo esc_attr( $ext_sia_key ); ?>" data-type="int" required>
 					<option value=""><?php esc_html_e( 'Choose…', 'stock-audit-for-woocommerce' ); ?></option>
 					<?php if ( \EXT_SIA\Services\Locations\OwnLocations::active() ) : ?>
@@ -51,7 +51,7 @@ endif;
 			</p>
 		<?php endforeach; ?>
 		<p class="ext-sia-field">
-			<label for="ext-sia-transfer-qty"><?php esc_html_e( 'Quantity', 'stock-audit-for-woocommerce' ); ?></label>
+			<label for="ext-sia-transfer-qty"><?php esc_html_e( 'Quantity', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Units to move. It cannot be more than the stock at the From location.', 'stock-audit-for-woocommerce' ) ); ?></label>
 			<input type="number" min="1" step="any" id="ext-sia-transfer-qty" name="qty" data-type="number" required>
 		</p>
 	</div>

@@ -741,6 +741,16 @@ The owner asked to remove the Uninstall setting ("mujhe ye feature nhe chahiye")
 - **Why it is safe:** SPEC's own rule "never lose history on uninstall"; reinstalling continues the same ledger. A store that really wants the data gone drops the `{prefix}ext_sia_*` tables and `ext_sia_*` options itself.
 - **Files:** `Etc/Configs.php` (section and field removed), `Core/Uninstaller.php` (delete path removed), `uninstall.php`, `readme.txt`, `InstallerTest` (`test_uninstall_keeps_history` replaces the removal test and its table backup helpers).
 
+### 5.24 Help tips across the plugin (2027-01-01)
+
+The owner asked for tooltips ("implement tool tip"; scope chosen: the whole plugin).
+
+- **Markup:** WooCommerce's own help tip, `wc_help_tip()` (a "?" icon; the text shows on hover and on keyboard focus; `aria-label` for screen readers). `AdminUi::tip()` / `tipHtml()` wrap it; templates call `\EXT_SIA\Controllers\Admin\AdminUi::tip( __( '…' ) )`.
+- **Script:** plugin pages enqueue WooCommerce's tipTip (`wc-jquery-tiptip`, else `jquery-tiptip`) and `src/admin/tips.js` starts it (VERIFY-NOTES 5.23). Settings, product and order screens use WooCommerce's own start.
+- **Settings:** every field's help text moved from a paragraph under the field to a tip next to the label (`'tooltip'` in `Etc/Configs.php`; the renderer already supported it). This also removes the cut-off description seen at about 1440 px.
+- **Where:** ledger filters, column headings and the correction dialog; adjustment form, preview columns, list columns and transfer fields; the location picker; count lines, list, plan and detail; report summary tiles, filters and columns (shrinkage, variance, valuation, period); Stock Locations; Tools; the anomaly review note; the product screen's default location. Form fields that already had a visible description kept it.
+- **Reference pattern:** the reference plugin's settings renderer has the `tooltip` key with WooCommerce's help tip; the same markup is used on the pages. No new pattern.
+
 ## 6. Open questions (gaps in SPEC, not reference conflicts) — all decided, see 5.1
 
 - **Q1** Background exports need a job record (status, file path, owner, expiry). SPEC 11.2 has no table for it. Proposal: add `ext_sia_exports`.

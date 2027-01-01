@@ -40,7 +40,7 @@ $ext_sia_drill   = __( 'Open these ledger lines', 'stock-audit-for-woocommerce' 
 			</select>
 		</p>
 		<p class="ext-sia-field">
-			<label for="ext-sia-report-user"><?php esc_html_e( 'Staff member', 'stock-audit-for-woocommerce' ); ?></label>
+			<label for="ext-sia-report-user"><?php esc_html_e( 'Staff member', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Whose changes caused the loss. An undo counts for the person whose change it reverses.', 'stock-audit-for-woocommerce' ) ); ?></label>
 			<select id="ext-sia-report-user" name="user" data-submit>
 				<option value=""><?php esc_html_e( 'Everyone', 'stock-audit-for-woocommerce' ); ?></option>
 				<?php foreach ( (array) ( $ext_sia_groups['user'] ?? array() ) as $ext_sia_user ) : ?>
@@ -87,24 +87,24 @@ $ext_sia_drill   = __( 'Open these ledger lines', 'stock-audit-for-woocommerce' 
 	?>
 	<div class="ext-sia-tiles" aria-busy="false">
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Loss at cost', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Loss at cost', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Missing stock valued at its unit cost: every unit taken away with a reason marked as shrinkage, count corrections included, less anything undone.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><a class="ext-sia-drill" href="<?php echo esc_url( $ext_sia_totals['ledger_url'] ); ?>" title="<?php echo esc_attr( $ext_sia_drill ); ?>"><?php echo esc_html( AdminUi::money( $ext_sia_totals['cost'] ) ); ?></a></strong>
 			<?php /* translators: %s: units */ ?>
 			<small><?php echo esc_html( sprintf( __( '%s units', 'stock-audit-for-woocommerce' ), AdminUi::qty( $ext_sia_totals['units'] ) ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Loss at retail', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Loss at retail', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The same missing stock valued at its selling price.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><a class="ext-sia-drill" href="<?php echo esc_url( $ext_sia_totals['ledger_url'] ); ?>" title="<?php echo esc_attr( $ext_sia_drill ); ?>"><?php echo esc_html( AdminUi::money( $ext_sia_totals['retail'] ) ); ?></a></strong>
 			<?php /* translators: %d: ledger lines */ ?>
 			<small><?php echo esc_html( sprintf( __( '%d ledger lines', 'stock-audit-for-woocommerce' ), (int) $ext_sia_totals['lines'] ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Shrinkage rate', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Shrinkage rate', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><?php echo esc_html( AdminUi::percent( $ext_sia_report['rate'] ) ); ?></strong>
 			<small><?php esc_html_e( 'of net sales', 'stock-audit-for-woocommerce' ); ?> <a class="ext-sia-drill" href="<?php echo esc_url( $ext_sia_report['sales']['ledger_url'] ); ?>" title="<?php echo esc_attr( $ext_sia_drill ); ?>"><?php echo esc_html( AdminUi::money( $ext_sia_report['sales']['retail'] ) ); ?></a></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Previous period', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Previous period', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Loss at cost in the period of the same length just before, to compare.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong><a class="ext-sia-drill" href="<?php echo esc_url( $ext_sia_previous['totals']['ledger_url'] ); ?>" title="<?php echo esc_attr( $ext_sia_drill ); ?>"><?php echo esc_html( AdminUi::money( $ext_sia_previous['totals']['cost'] ) ); ?></a></strong>
 			<small><?php echo esc_html( $ext_sia_previous_text ); ?></small>
 		</div>
@@ -138,7 +138,7 @@ $ext_sia_drill   = __( 'Open these ledger lines', 'stock-audit-for-woocommerce' 
 						<th scope="col" class="num"><?php esc_html_e( 'Units', 'stock-audit-for-woocommerce' ); ?></th>
 						<th scope="col" class="num"><?php esc_html_e( 'At cost', 'stock-audit-for-woocommerce' ); ?></th>
 						<th scope="col" class="num"><?php esc_html_e( 'At retail', 'stock-audit-for-woocommerce' ); ?></th>
-						<th scope="col" class="num"><?php esc_html_e( 'Rate of sales', 'stock-audit-for-woocommerce' ); ?></th>
+						<th scope="col" class="num"><?php esc_html_e( 'Rate of sales', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Loss at retail as a share of that month\'s net sales.', 'stock-audit-for-woocommerce' ) ); ?></th>
 					</tr>
 				</thead>
 				<tbody>

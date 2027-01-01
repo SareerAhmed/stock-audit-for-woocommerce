@@ -156,14 +156,14 @@ $ext_sia_back  = CountsPage::link();
 								</select>
 							<?php endif; ?>
 							<?php if ( $data['layouts'] ) : ?>
-								<label for="ext-sia-labels-layout"><?php esc_html_e( 'Label sheet', 'stock-audit-for-woocommerce' ); ?></label>
+								<label for="ext-sia-labels-layout"><?php esc_html_e( 'Label sheet', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The label paper you print on. Each label has the product name, SKU and a barcode that scans into the count.', 'stock-audit-for-woocommerce' ) ); ?></label>
 								<select id="ext-sia-labels-layout" data-param="layout">
 									<?php foreach ( $data['layouts'] as $ext_sia_value => $ext_sia_label ) : ?>
 										<option value="<?php echo esc_attr( $ext_sia_value ); ?>"><?php echo esc_html( $ext_sia_label ); ?></option>
 									<?php endforeach; ?>
 								</select>
 							<?php endif; ?>
-							<label for="ext-sia-labels-skip"><?php esc_html_e( 'Labels already used on the sheet', 'stock-audit-for-woocommerce' ); ?></label>
+							<label for="ext-sia-labels-skip"><?php esc_html_e( 'Labels already used on the sheet', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Labels to skip at the top of a part-used sheet.', 'stock-audit-for-woocommerce' ) ); ?></label>
 							<input type="number" min="0" id="ext-sia-labels-skip" class="small-text" data-param="skip">
 							<a class="button" href="<?php echo esc_url( $ext_sia_count['labels_url'] ); ?>" data-url-base="<?php echo esc_url( $ext_sia_count['labels_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Print barcode labels (PDF)', 'stock-audit-for-woocommerce' ); ?></a>
 						</div>
@@ -179,7 +179,7 @@ $ext_sia_back  = CountsPage::link();
 				<div class="ext-sia-panel-box">
 					<h3><?php esc_html_e( 'Assign staff', 'stock-audit-for-woocommerce' ); ?></h3>
 					<div class="ext-sia-inline-fields">
-						<label for="ext-sia-assign-user"><?php esc_html_e( 'Counter', 'stock-audit-for-woocommerce' ); ?></label>
+						<label for="ext-sia-assign-user"><?php esc_html_e( 'Counter', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The staff member who counts these lines. Nobody means anyone who may count can do them.', 'stock-audit-for-woocommerce' ) ); ?></label>
 						<select id="ext-sia-assign-user" data-ext-sia-assign-user>
 							<option value="0"><?php esc_html_e( 'Nobody (anyone can count)', 'stock-audit-for-woocommerce' ); ?></option>
 							<?php foreach ( $ext_sia_names as $ext_sia_user => $ext_sia_name ) : ?>
@@ -202,7 +202,7 @@ $ext_sia_back  = CountsPage::link();
 
 		<?php if ( $ext_sia_review ) : ?>
 			<div class="ext-sia-panel-box ext-sia-review-bar">
-				<label for="ext-sia-review-reason"><?php esc_html_e( 'Reason for differences', 'stock-audit-for-woocommerce' ); ?></label>
+				<label for="ext-sia-review-reason"><?php esc_html_e( 'Reason for differences', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The reason saved on every accepted line that has a difference and no reason of its own.', 'stock-audit-for-woocommerce' ) ); ?></label>
 				<select id="ext-sia-review-reason" data-ext-sia-review-reason>
 					<?php foreach ( $data['reasons'] as $ext_sia_reason ) : ?>
 						<option value="<?php echo esc_attr( $ext_sia_reason['slug'] ); ?>" <?php selected( 'count-correction', $ext_sia_reason['slug'] ); ?>><?php echo esc_html( $ext_sia_reason['label'] ); ?></option>

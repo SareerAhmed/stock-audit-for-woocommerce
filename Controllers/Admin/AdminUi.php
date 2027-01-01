@@ -119,6 +119,34 @@ class AdminUi {
 	}
 
 	/**
+	 * Prints a help tip ("?" icon; the text shows on hover or keyboard focus),
+	 * WooCommerce's own markup from wc_help_tip(). tips.js starts it.
+	 *
+	 * @param string $text Plain text (escaped here).
+	 * @return void
+	 */
+	public static function tip( $text ) {
+		echo self::tipHtml( $text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tipHtml() escapes.
+	}
+
+	/**
+	 * Help tip markup.
+	 *
+	 * @param string $text Plain text.
+	 * @return string
+	 */
+	public static function tipHtml( $text ) {
+		$text = wp_strip_all_tags( (string) $text );
+		if ( '' === $text ) {
+			return '';
+		}
+		if ( function_exists( 'wc_help_tip' ) ) {
+			return ' ' . wc_help_tip( $text );
+		}
+		return sprintf( ' <span class="woocommerce-help-tip" tabindex="0" aria-label="%1$s" data-tip="%1$s"></span>', esc_attr( $text ) );
+	}
+
+	/**
 	 * Admin URL of a plugin page.
 	 *
 	 * @param string               $page Page slug.

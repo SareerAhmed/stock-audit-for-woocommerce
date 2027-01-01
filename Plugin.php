@@ -210,6 +210,8 @@ class Plugin extends \EXT_SIA\Core\BasePlugin {
 			$assetManager->setLocalizedData( 'admin', \EXT_SIA\Controllers\BackendController::bootData( $page['page'] ) );
 			// WooCommerce's own enhanced selects (selectWoo) and admin styles, as on its screens (VERIFY-NOTES).
 			wp_enqueue_script( 'selectWoo' );
+			// WooCommerce's tipTip for the help tips (handle renamed in WooCommerce 10.x; the old one stays as an alias).
+			wp_enqueue_script( wp_script_is( 'wc-jquery-tiptip', 'registered' ) ? 'wc-jquery-tiptip' : 'jquery-tiptip' );
 			wp_enqueue_style( 'woocommerce_admin_styles' );
 		}
 		if ( 'count' === $context ) {

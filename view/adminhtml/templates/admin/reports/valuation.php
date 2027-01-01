@@ -35,7 +35,7 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 			<input type="hidden" name="group" value="location">
 		<?php endif; ?>
 		<p class="ext-sia-field">
-			<label for="ext-sia-report-date"><?php esc_html_e( 'Stock at the end of', 'stock-audit-for-woocommerce' ); ?></label>
+			<label for="ext-sia-report-date"><?php esc_html_e( 'Stock at the end of', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The stock of each product at the end of this day, worked out from the ledger. Today shows stock now.', 'stock-audit-for-woocommerce' ) ); ?></label>
 			<input type="date" id="ext-sia-report-date" name="date" value="<?php echo esc_attr( $ext_sia_filters['date'] ?? '' ); ?>" aria-describedby="ext-sia-report-date-help">
 			<?php if ( empty( $ext_sia_filters['date'] ) ) : ?>
 				<span class="description" id="ext-sia-report-date-help"><?php esc_html_e( 'Empty: now', 'stock-audit-for-woocommerce' ); ?></span>
@@ -91,7 +91,7 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 			<small><?php echo esc_html( sprintf( _n( '%d product', '%d products', (int) $ext_sia_totals['products'], 'stock-audit-for-woocommerce' ), (int) $ext_sia_totals['products'] ) ); ?></small>
 		</div>
 		<div class="ext-sia-tile">
-			<span><?php esc_html_e( 'Without a cost', 'stock-audit-for-woocommerce' ); ?></span>
+			<span><?php esc_html_e( 'Without a cost', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Products with no unit cost. They are valued at their selling price so the total is not too low.', 'stock-audit-for-woocommerce' ) ); ?></span>
 			<strong class="<?php echo ! empty( $ext_sia_totals['cost_gaps'] ) ? 'ext-sia-diff ext-sia-diff--down' : ''; ?>"><?php echo esc_html( AdminUi::qty( $ext_sia_totals['cost_gaps'] ) ); ?></strong>
 			<?php /* translators: %s: amount */ ?>
 			<small><?php echo esc_html( ! empty( $ext_sia_totals['cost_gaps'] ) ? sprintf( __( '%s of the value is at selling price', 'stock-audit-for-woocommerce' ), AdminUi::money( $ext_sia_totals['gap_value'] ) ) : __( 'Every product has a cost', 'stock-audit-for-woocommerce' ) ); ?></small>
@@ -187,8 +187,8 @@ $ext_sia_link    = function ( array $changes ) use ( $ext_sia_filters, $ext_sia_
 			<tr>
 				<th scope="col"><?php esc_html_e( 'Product', 'stock-audit-for-woocommerce' ); ?></th>
 				<th scope="col" class="num"><?php esc_html_e( 'Stock', 'stock-audit-for-woocommerce' ); ?></th>
-				<th scope="col" class="num"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?></th>
-				<th scope="col" class="num"><?php esc_html_e( 'Unit price', 'stock-audit-for-woocommerce' ); ?></th>
+				<th scope="col" class="num"><?php esc_html_e( 'Unit cost', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The unit cost saved on the product\'s last ledger line up to that day.', 'stock-audit-for-woocommerce' ) ); ?></th>
+				<th scope="col" class="num"><?php esc_html_e( 'Unit price', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'The selling price saved on the product\'s last ledger line up to that day.', 'stock-audit-for-woocommerce' ) ); ?></th>
 				<th scope="col" class="num"><?php esc_html_e( 'Value at cost', 'stock-audit-for-woocommerce' ); ?></th>
 				<th scope="col" class="num"><?php esc_html_e( 'Value at retail', 'stock-audit-for-woocommerce' ); ?></th>
 			</tr>

@@ -58,6 +58,27 @@ class AdminPagesTest extends TestCase {
 	}
 
 	/**
+	 * Help tips: WooCommerce markup, escaped, keyboard reachable; settings
+	 * fields show their help as a tip, not as a paragraph.
+	 *
+	 * @return void
+	 */
+	public function test_help_tips() {
+		$html = \EXT_SIA\Controllers\Admin\AdminUi::tipHtml( 'Stock <b>"now"</b>' );
+		$this->assertStringContainsString( 'class="woocommerce-help-tip"', $html );
+		$this->assertStringContainsString( 'tabindex="0"', $html );
+		$this->assertStringContainsString( 'data-tip="Stock &quot;now&quot;"', $html );
+		$this->assertStringNotContainsString( '<b>', $html );
+		$this->assertSame( '', \EXT_SIA\Controllers\Admin\AdminUi::tipHtml( '' ) );
+
+		$renderer = \EXT_SIA\Core\Woo\WooSettingsRenderer::getInstance();
+		$field    = \EXT_SIA\Etc\Configs::getDefaults()['retention']['retention_months'];
+		$row      = $renderer->getField( $field['type'] )->renderFieldRow( 'retention', 'retention_months', $field );
+		$this->assertStringContainsString( 'woocommerce-help-tip', $row );
+		$this->assertStringNotContainsString( '<p class="description">', $row );
+	}
+
+	/**
 	 * B13: the history rebuild status uses singular and plural forms and
 	 * does not show "Reading orders: 0 of N" before the first batch.
 	 *

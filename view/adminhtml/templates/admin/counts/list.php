@@ -42,8 +42,8 @@ $ext_sia_groups = array(
 				<tr>
 					<th scope="col" class="ext-sia-col-id">#</th>
 					<th scope="col"><?php esc_html_e( 'Count', 'stock-audit-for-woocommerce' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Progress', 'stock-audit-for-woocommerce' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Status', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Draft, open, counting, paused, recounts, awaiting approval, approved, applied, undone or cancelled. Stock changes only when the count is applied, and an applied count can be undone.', 'stock-audit-for-woocommerce' ) ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Progress', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Lines counted out of all lines of the count.', 'stock-audit-for-woocommerce' ) ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Created', 'stock-audit-for-woocommerce' ); ?></th>
 				</tr>
 			</thead>

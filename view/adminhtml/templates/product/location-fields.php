@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</span>
 	</p>
 	<p class="form-field">
-		<label><?php echo esc_html( $data['default'] ); ?></label>
+		<label><?php echo esc_html( $data['default'] ); ?><?php echo \EXT_SIA\Controllers\Admin\AdminUi::tipHtml( __( 'Stock that is not at any other location. Sales, refunds and changes made outside Stock Audit go here.', 'stock-audit-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tipHtml() escapes. ?></label>
 		<span class="ext-sia-location-default"><?php echo esc_html( wc_format_decimal( $data['default_qty'], false, true ) ); ?></span>
 	</p>
 	<?php foreach ( $data['rows'] as $ext_sia_row ) : ?>

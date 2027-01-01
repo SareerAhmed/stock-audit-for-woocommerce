@@ -128,7 +128,7 @@ msgstr ""
 
 #: Controllers/BackendController.php:37
 #: Controllers/BackendController.php:38
-#: view/adminhtml/templates/admin/ledger/page.php:54
+#: view/adminhtml/templates/admin/ledger/page.php:61
 msgid "Stock Ledger"
 msgstr "اسٹاک لیجر"
 
@@ -172,7 +172,7 @@ msgstr "اسٹاک آڈٹ ٹولز"
 msgid "Sorry, you are not allowed to access this page."
 msgstr "معذرت، آپ کو اس صفحے تک رسائی کی اجازت نہیں ہے۔"
 
-#: Controllers/Admin/AdminUi.php:260
+#: Controllers/Admin/AdminUi.php:288
 #: Controllers/CountScreenController.php:118
 #: Controllers/CountScreenController.php:119
 #: Services/Ledger/Labels.php:49
@@ -1058,7 +1058,7 @@ msgstr ""
 #: Services/Export/ExportBuilder.php:339
 #: Services/Reports/StockReportExport.php:398
 #: Services/Reports/VarianceExport.php:155
-#: view/adminhtml/templates/admin/ledger/page.php:79
+#: view/adminhtml/templates/admin/ledger/page.php:86
 #: view/adminhtml/templates/pdf/count-sheet.php:94
 msgid "SKU"
 msgstr "SKU"
@@ -1106,7 +1106,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/form.php:37
 #: view/adminhtml/templates/admin/counts/lines.php:34
 #: view/adminhtml/templates/admin/counts/lines.php:113
-#: view/adminhtml/templates/admin/ledger/page.php:257
+#: view/adminhtml/templates/admin/ledger/page.php:264
 #: view/adminhtml/templates/admin/reports/shrinkage.php:34
 #: view/adminhtml/templates/admin/reports/variance-lines.php:26
 #: view/adminhtml/templates/admin/reports/variance.php:82
@@ -1120,7 +1120,7 @@ msgstr "وجہ"
 #: Services/Privacy/PrivacyService.php:303
 #: view/adminhtml/templates/admin/adjustments/form.php:66
 #: view/adminhtml/templates/admin/adjustments/transfer.php:59
-#: view/adminhtml/templates/admin/ledger/page.php:268
+#: view/adminhtml/templates/admin/ledger/page.php:275
 #: view/adminhtml/templates/product/reason-fields-inline.php:30
 #: view/adminhtml/templates/product/reason-fields.php:36
 msgid "Note"
@@ -1376,7 +1376,7 @@ msgstr ""
 msgid "Order #%1$d item #%2$d has %3$d sale lines and took %4$s units for %5$s ordered."
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:259
+#: Controllers/Admin/AdminUi.php:287
 #: Services/Ledger/IntegrityCheck.php:280
 #: Services/Ledger/Labels.php:48
 #: view/adminhtml/templates/admin/adjustments/list.php:81
@@ -1518,91 +1518,91 @@ msgstr ""
 msgid "Adjustment #%d has a reason that does not exist."
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:245
+#: Controllers/Admin/AdminUi.php:273
 #: Services/Ledger/Labels.php:34
 msgid "Sale"
 msgstr "فروخت"
 
-#: Controllers/Admin/AdminUi.php:246
+#: Controllers/Admin/AdminUi.php:274
 #: Services/Ledger/Labels.php:35
 msgid "Cancelled order"
 msgstr "منسوخ آرڈر"
 
-#: Controllers/Admin/AdminUi.php:247
+#: Controllers/Admin/AdminUi.php:275
 #: Services/Ledger/Labels.php:36
 #: Services/Ledger/Labels.php:87
 msgid "Refund"
 msgstr "رقم کی واپسی"
 
-#: Controllers/Admin/AdminUi.php:248
+#: Controllers/Admin/AdminUi.php:276
 #: Services/Ledger/Labels.php:37
 msgid "Order edit"
 msgstr "آرڈر میں ترمیم"
 
-#: Controllers/Admin/AdminUi.php:249
+#: Controllers/Admin/AdminUi.php:277
 #: Services/Ledger/Labels.php:38
 msgid "Manual edit"
 msgstr "دستی ترمیم"
 
-#: Controllers/Admin/AdminUi.php:250
+#: Controllers/Admin/AdminUi.php:278
 #: Services/Ledger/Labels.php:39
 msgid "API"
 msgstr "API"
 
-#: Controllers/Admin/AdminUi.php:251
+#: Controllers/Admin/AdminUi.php:279
 #: Services/Ledger/Labels.php:40
 msgid "CSV import"
 msgstr "CSV امپورٹ"
 
-#: Controllers/Admin/AdminUi.php:252
+#: Controllers/Admin/AdminUi.php:280
 #: Services/Ledger/Labels.php:41
 msgid "WP-CLI"
 msgstr "WP-CLI"
 
-#: Controllers/Admin/AdminUi.php:253
+#: Controllers/Admin/AdminUi.php:281
 #: Services/Ledger/Labels.php:42
 #: Services/Ledger/Labels.php:85
 msgid "Scheduled task"
 msgstr "شیڈول شدہ کام"
 
-#: Controllers/Admin/AdminUi.php:254
+#: Controllers/Admin/AdminUi.php:282
 #: Services/Ledger/Labels.php:43
 msgid "Plugin"
 msgstr "پلگ اِن"
 
-#: Controllers/Admin/AdminUi.php:255
+#: Controllers/Admin/AdminUi.php:283
 #: Services/Ledger/Labels.php:44
 msgid "Direct meta write"
 msgstr "براہ راست میٹا تبدیلی"
 
-#: Controllers/Admin/AdminUi.php:256
+#: Controllers/Admin/AdminUi.php:284
 #: Services/Ledger/Labels.php:45
 msgid "Direct database change"
 msgstr "ڈیٹا بیس میں براہ راست تبدیلی"
 
-#: Controllers/Admin/AdminUi.php:257
+#: Controllers/Admin/AdminUi.php:285
 #: Services/Ledger/Labels.php:46
 msgid "Setting change"
 msgstr "سیٹنگ میں تبدیلی"
 
-#: Controllers/Admin/AdminUi.php:258
+#: Controllers/Admin/AdminUi.php:286
 #: Services/Ledger/Labels.php:47
 #: Services/Ledger/Labels.php:88
 msgid "Correction"
 msgstr "درستگی"
 
-#: Controllers/Admin/AdminUi.php:265
+#: Controllers/Admin/AdminUi.php:293
 #: Services/Ledger/Labels.php:50
 msgid "Count undone"
 msgstr "گنتی واپس لی گئی"
 
-#: Controllers/Admin/AdminUi.php:266
+#: Controllers/Admin/AdminUi.php:294
 #: Services/Ledger/Labels.php:51
 msgid "Adjustment undone"
 msgstr "ایڈجسٹمنٹ واپس لی گئی"
 
 #: Controllers/Admin/AdjustmentsPage.php:49
-#: Controllers/Admin/AdminUi.php:261
+#: Controllers/Admin/AdminUi.php:289
 #: Services/Ledger/Labels.php:52
 #: Services/Ledger/Labels.php:73
 #: Services/Reports/PeriodReport.php:192
@@ -1610,40 +1610,40 @@ msgstr "ایڈجسٹمنٹ واپس لی گئی"
 msgid "Goods received"
 msgstr "موصول شدہ مال"
 
-#: Controllers/Admin/AdminUi.php:262
+#: Controllers/Admin/AdminUi.php:290
 #: Services/Ledger/Labels.php:53
 msgid "Transfer in"
 msgstr "منتقلی (آمد)"
 
-#: Controllers/Admin/AdminUi.php:263
+#: Controllers/Admin/AdminUi.php:291
 #: Services/Ledger/Labels.php:54
 msgid "Transfer out"
 msgstr "منتقلی (روانگی)"
 
-#: Controllers/Admin/AdminUi.php:264
+#: Controllers/Admin/AdminUi.php:292
 #: Services/Ledger/Labels.php:55
 msgid "Rebuilt opening balance"
 msgstr "دوبارہ بنایا گیا ابتدائی بیلنس"
 
-#: Controllers/Admin/AdminUi.php:278
+#: Controllers/Admin/AdminUi.php:306
 #: Services/Ledger/Labels.php:118
 #: view/adminhtml/templates/admin/counts/form.php:101
 #: view/adminhtml/templates/admin/counts/form.php:104
 msgid "Stock status"
 msgstr "اسٹاک کی حالت"
 
-#: Controllers/Admin/AdminUi.php:279
+#: Controllers/Admin/AdminUi.php:307
 #: Services/Ledger/Labels.php:119
 msgid "Manage stock"
 msgstr "اسٹاک کا انتظام"
 
-#: Controllers/Admin/AdminUi.php:280
+#: Controllers/Admin/AdminUi.php:308
 #: Services/Ledger/Labels.php:120
 msgid "Backorders"
 msgstr "بیک آرڈرز"
 
 #. translators: 1: setting name, 2: old value, 3: new value
-#: Controllers/Admin/AdminUi.php:287
+#: Controllers/Admin/AdminUi.php:315
 #: Services/Ledger/Labels.php:125
 #, js-format,php-format
 msgid "%1$s: %2$s → %3$s"
@@ -1850,7 +1850,7 @@ msgstr ""
 
 #: Services/Reports/ShrinkageReport.php:568
 #: Services/Reports/VarianceReport.php:523
-#: view/adminhtml/templates/admin/ledger/page.php:259
+#: view/adminhtml/templates/admin/ledger/page.php:266
 msgid "No reason"
 msgstr "کوئی وجہ نہیں"
 
@@ -2039,7 +2039,7 @@ msgstr ""
 #: view/adminhtml/templates/admin/adjustments/list.php:59
 #: view/adminhtml/templates/admin/counts/form.php:120
 #: view/adminhtml/templates/admin/counts/plan.php:36
-#: view/adminhtml/templates/admin/ledger/page.php:71
+#: view/adminhtml/templates/admin/ledger/page.php:78
 #: view/adminhtml/templates/admin/locations/page.php:41
 #: view/adminhtml/templates/admin/reports/valuation.php:132
 #: view/adminhtml/templates/pdf/stock-report.php:101
@@ -2689,29 +2689,29 @@ msgstr "صارفین"
 msgid "Locations"
 msgstr "مقامات"
 
-#: view/adminhtml/templates/admin/ledger/page.php:98
+#: view/adminhtml/templates/admin/ledger/page.php:105
 msgid "Order number"
 msgstr "آرڈر نمبر"
 
-#: view/adminhtml/templates/admin/ledger/page.php:102
+#: view/adminhtml/templates/admin/ledger/page.php:109
 msgid "Event"
 msgstr "واقعہ"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:36
-#: view/adminhtml/templates/admin/ledger/page.php:106
+#: view/adminhtml/templates/admin/ledger/page.php:113
 #: view/adminhtml/templates/admin/reports/period-fields.php:52
 msgid "From"
 msgstr "سے"
 
 #: view/adminhtml/templates/admin/adjustments/transfer.php:37
-#: view/adminhtml/templates/admin/ledger/page.php:110
+#: view/adminhtml/templates/admin/ledger/page.php:117
 #: view/adminhtml/templates/admin/reports/period-fields.php:56
 #: view/adminhtml/templates/admin/reports/variance.php:54
 #: view/adminhtml/templates/admin/tools/page.php:68
 msgid "To"
 msgstr "تک"
 
-#: view/adminhtml/templates/admin/ledger/page.php:114
+#: view/adminhtml/templates/admin/ledger/page.php:121
 #: view/adminhtml/templates/admin/reports/form-end.php:17
 msgid "Apply filters"
 msgstr "فلٹر لگائیں"
@@ -2720,40 +2720,40 @@ msgstr "فلٹر لگائیں"
 msgid "Clear"
 msgstr "صاف کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:139
+#: view/adminhtml/templates/admin/ledger/page.php:146
 msgid "Saved views"
 msgstr "محفوظ ویوز"
 
-#: view/adminhtml/templates/admin/ledger/page.php:141
+#: view/adminhtml/templates/admin/ledger/page.php:148
 msgid "Saved views…"
 msgstr "محفوظ ویوز…"
 
-#: view/adminhtml/templates/admin/ledger/page.php:146
+#: view/adminhtml/templates/admin/ledger/page.php:153
 msgid "Save view"
 msgstr "ویو محفوظ کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:148
+#: view/adminhtml/templates/admin/ledger/page.php:155
 msgid "Delete view"
 msgstr "ویو حذف کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:150
+#: view/adminhtml/templates/admin/ledger/page.php:157
 msgid "Copy link"
 msgstr "لنک کاپی کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:230
+#: view/adminhtml/templates/admin/ledger/page.php:237
 msgid "Save this view"
 msgstr "یہ ویو محفوظ کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:233
+#: view/adminhtml/templates/admin/ledger/page.php:240
 #: view/adminhtml/templates/admin/locations/page.php:60
 msgid "Name"
 msgstr "نام"
 
-#: view/adminhtml/templates/admin/ledger/page.php:235
+#: view/adminhtml/templates/admin/ledger/page.php:242
 msgid "A view with the same name is replaced."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:240
+#: view/adminhtml/templates/admin/ledger/page.php:247
 #: view/adminhtml/templates/count/counting.php:189
 msgid "Save"
 msgstr "محفوظ کریں"
@@ -2812,22 +2812,22 @@ msgstr "لائن نمبر %d درست کریں"
 msgid "%1$s, change %2$s. The original line stays as it is; the correction is added as a new line that points to it."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:252
+#: view/adminhtml/templates/admin/ledger/page.php:259
 msgid "Quantity to add or remove"
 msgstr "شامل یا کم کرنے والی مقدار"
 
-#: view/adminhtml/templates/admin/ledger/page.php:254
+#: view/adminhtml/templates/admin/ledger/page.php:261
 msgid "For example -2 removes two from stock now. Leave empty to correct only the reason or note."
 msgstr ""
 
 #: view/adminhtml/templates/admin/anomalies/page.php:199
-#: view/adminhtml/templates/admin/ledger/page.php:239
-#: view/adminhtml/templates/admin/ledger/page.php:272
+#: view/adminhtml/templates/admin/ledger/page.php:246
+#: view/adminhtml/templates/admin/ledger/page.php:279
 #: view/adminhtml/templates/count/counting.php:190
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:273
+#: view/adminhtml/templates/admin/ledger/page.php:280
 msgid "Add correction"
 msgstr "درستگی شامل کریں"
 
@@ -3814,6 +3814,7 @@ msgstr "دکھانے کو کچھ نہیں۔"
 msgid "Often wrong"
 msgstr "اکثر غلط"
 
+#: view/adminhtml/templates/admin/reports/variance.php:250
 #: view/adminhtml/templates/admin/reports/variance.php:251
 msgid "Products whose count differed most often. Click one for its count history."
 msgstr ""
@@ -4234,7 +4235,7 @@ msgstr ""
 msgid "Not run yet."
 msgstr "ابھی نہیں چلایا گیا۔"
 
-#: view/adminhtml/templates/admin/ledger/page.php:56
+#: view/adminhtml/templates/admin/ledger/page.php:63
 msgid "Every stock change, newest first. Lines cannot be edited or deleted; use Correct to add a linked correction."
 msgstr ""
 
@@ -4242,7 +4243,7 @@ msgstr ""
 msgid "Shrinkage lines only"
 msgstr "صرف نقصان والی لائنیں"
 
-#: view/adminhtml/templates/admin/ledger/page.php:132
+#: view/adminhtml/templates/admin/ledger/page.php:139
 msgid "Remove this filter"
 msgstr "یہ فلٹر ہٹائیں"
 
@@ -4251,7 +4252,7 @@ msgid "Link copied."
 msgstr "لنک کاپی ہو گیا۔"
 
 #. translators: 1: number of lines, 2: net quantity change
-#: view/adminhtml/templates/admin/ledger/page.php:159
+#: view/adminhtml/templates/admin/ledger/page.php:166
 #, js-format,php-format
 msgid "%1$s line, net change %2$s"
 msgid_plural "%1$s lines, net change %2$s"
@@ -4259,21 +4260,21 @@ msgstr[0] "%1$s لائن، خالص تبدیلی %2$s"
 msgstr[1] "%1$s لائنیں، خالص تبدیلی %2$s"
 
 #. translators: 1: value at cost, 2: value at retail
-#: view/adminhtml/templates/admin/ledger/page.php:168
+#: view/adminhtml/templates/admin/ledger/page.php:175
 #, js-format,php-format
 msgid "%1$s at cost, %2$s at retail"
 msgstr "لاگت پر %1$s، فروخت قیمت پر %2$s"
 
-#: view/adminhtml/templates/admin/ledger/page.php:200
+#: view/adminhtml/templates/admin/ledger/page.php:207
 msgid "No stock changes match these filters."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:202
+#: view/adminhtml/templates/admin/ledger/page.php:209
 msgid "No stock changes recorded yet. They appear here as soon as stock changes."
 msgstr ""
 
 #. translators: %d: ledger line id
-#: view/adminhtml/templates/admin/ledger/page.php:247
+#: view/adminhtml/templates/admin/ledger/page.php:254
 #, js-format,php-format
 msgid "Correction added as line #%d."
 msgstr "درستگی لائن نمبر %d کے طور پر شامل ہو گئی۔"
@@ -4637,12 +4638,12 @@ msgid "Something went wrong."
 msgstr ""
 
 #. translators: %s: percentage
-#: Controllers/Admin/AdminUi.php:183
+#: Controllers/Admin/AdminUi.php:211
 #, php-format
 msgid "%s%%"
 msgstr ""
 
-#: Controllers/Admin/AdminUi.php:333
+#: Controllers/Admin/AdminUi.php:361
 msgid "This report"
 msgstr ""
 
@@ -4669,27 +4670,27 @@ msgstr ""
 msgid "The cycle count plan could not be loaded."
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:62
+#: view/adminhtml/templates/admin/ledger/page.php:69
 msgid "Filter lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:116
+#: view/adminhtml/templates/admin/ledger/page.php:123
 msgid "Clear filters"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:183
+#: view/adminhtml/templates/admin/ledger/page.php:190
 msgid "These lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:188
+#: view/adminhtml/templates/admin/ledger/page.php:195
 msgid "Price and cost history (same products and dates)"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:221
+#: view/adminhtml/templates/admin/ledger/page.php:228
 msgid "« Newest lines"
 msgstr ""
 
-#: view/adminhtml/templates/admin/ledger/page.php:224
+#: view/adminhtml/templates/admin/ledger/page.php:231
 msgid "Older lines ›"
 msgstr ""
 
@@ -5086,3 +5087,303 @@ msgstr ""
 msgctxt "post type singular name"
 msgid "Stock location"
 msgstr ""
+
+#: view/adminhtml/templates/admin/adjustments/form.php:28
+msgid "Set: the new stock you counted. Add: units coming in. Remove: units going out. One choice for the whole adjustment; a line can still have its own."
+msgstr "Set: گنا ہوا نیا اسٹاک۔ Add: آنے والے یونٹ۔ Remove: جانے والے یونٹ۔ پورے ایڈجسٹمنٹ کے لیے ایک انتخاب؛ کسی لائن کا اپنا بھی ہو سکتا ہے۔"
+
+#: view/adminhtml/templates/admin/adjustments/form.php:37
+msgid "Why stock changes, from your reasons list. Reasons marked as shrinkage count as loss in the shrinkage report."
+msgstr "اسٹاک کیوں بدلا، آپ کی وجوہات کی فہرست سے۔ شرنکیج والی وجوہات شرنکیج رپورٹ میں نقصان شمار ہوتی ہیں۔"
+
+#: view/adminhtml/templates/admin/adjustments/form.php:56
+msgid "Who sent the goods. Shown on the ledger lines and in exports."
+msgstr "مال کس نے بھیجا۔ لیجر لائنوں اور ایکسپورٹ میں دکھایا جاتا ہے۔"
+
+#: view/adminhtml/templates/admin/adjustments/form.php:60
+msgid "The delivery note, invoice or purchase order number, so the receipt can be matched to paperwork."
+msgstr "ڈیلیوری نوٹ، انوائس یا پرچیز آرڈر نمبر، تاکہ وصولی کو کاغذات سے ملایا جا سکے۔"
+
+#: view/adminhtml/templates/admin/adjustments/form.php:94
+msgid "Stock before this adjustment: the total, or the stock at the chosen location."
+msgstr "اس ایڈجسٹمنٹ سے پہلے کا اسٹاک: کل، یا چنی گئی جگہ کا اسٹاک۔"
+
+#: view/adminhtml/templates/admin/adjustments/form.php:99
+msgid "Stock once the adjustment is applied. Preview changes works it out before anything is saved."
+msgstr "ایڈجسٹمنٹ لگنے کے بعد کا اسٹاک۔ Preview changes محفوظ کرنے سے پہلے اس کا حساب کرتا ہے۔"
+
+#: view/adminhtml/templates/admin/adjustments/list.php:60
+msgid "Units moved by the adjustment, in and out added together."
+msgstr "ایڈجسٹمنٹ سے ہلنے والے یونٹ، آنے اور جانے والے ملا کر۔"
+
+#: view/adminhtml/templates/admin/adjustments/list.php:61
+msgid "Units moved times the unit cost of each product."
+msgstr "ہلنے والے یونٹ ضرب ہر پروڈکٹ کی یونٹ لاگت۔"
+
+#: view/adminhtml/templates/admin/adjustments/list.php:63
+msgid "Pending approval: waits for someone who may approve; no stock changed yet. Applied: stock changed. Undone: every product got its change back. Rejected: never applied."
+msgstr "Pending approval: منظوری دینے والے کا انتظار؛ ابھی اسٹاک نہیں بدلا۔ Applied: اسٹاک بدل گیا۔ Undone: ہر پروڈکٹ کو اس کی تبدیلی واپس مل گئی۔ Rejected: کبھی نہیں لگا۔"
+
+#: view/adminhtml/templates/admin/adjustments/list.php:133
+msgid "What the adjustment asked for: set to, add or remove."
+msgstr "ایڈجسٹمنٹ نے کیا مانگا: set، add یا remove۔"
+
+#: view/adminhtml/templates/admin/adjustments/list.php:135
+msgid "What happened to this product when the adjustment was applied or undone."
+msgstr "ایڈجسٹمنٹ لگنے یا واپس ہونے پر اس پروڈکٹ کے ساتھ کیا ہوا۔"
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:41
+msgid "Where the stock is now. The number in brackets is the stock there."
+msgstr "اسٹاک ابھی کہاں ہے۔ بریکٹ میں وہاں کا اسٹاک ہے۔"
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:41
+msgid "Where the stock goes. Default location is the stock that is not at any other location."
+msgstr "اسٹاک کہاں جائے گا۔ ڈیفالٹ جگہ وہ اسٹاک ہے جو کسی اور جگہ پر نہیں۔"
+
+#: view/adminhtml/templates/admin/adjustments/transfer.php:54
+msgid "Units to move. It cannot be more than the stock at the From location."
+msgstr "منتقل کرنے والے یونٹ۔ From جگہ کے اسٹاک سے زیادہ نہیں ہو سکتے۔"
+
+#: view/adminhtml/templates/admin/anomalies/page.php:194
+msgid "Your note is kept with the flag, with your name and the time, so others can see it was checked."
+msgstr "آپ کا نوٹ آپ کے نام اور وقت کے ساتھ فلیگ پر محفوظ رہتا ہے، تاکہ دوسرے دیکھ سکیں کہ اسے جانچا گیا۔"
+
+#: view/adminhtml/templates/admin/counts/detail.php:159
+msgid "The label paper you print on. Each label has the product name, SKU and a barcode that scans into the count."
+msgstr "جس لیبل کاغذ پر پرنٹ کرتے ہیں۔ ہر لیبل پر پروڈکٹ کا نام، SKU اور بارکوڈ ہوتا ہے جو گنتی میں اسکین ہوتا ہے۔"
+
+#: view/adminhtml/templates/admin/counts/detail.php:166
+msgid "Labels to skip at the top of a part-used sheet."
+msgstr "آدھی استعمال شدہ شیٹ کے اوپر چھوڑنے والے لیبل۔"
+
+#: view/adminhtml/templates/admin/counts/detail.php:182
+msgid "The staff member who counts these lines. Nobody means anyone who may count can do them."
+msgstr "وہ اسٹاف ممبر جو یہ لائنیں گنے گا۔ Nobody کا مطلب ہے کوئی بھی گننے والا گن سکتا ہے۔"
+
+#: view/adminhtml/templates/admin/counts/detail.php:205
+msgid "The reason saved on every accepted line that has a difference and no reason of its own."
+msgstr "وہ وجہ جو ہر منظور شدہ فرق والی لائن پر محفوظ ہوتی ہے جس کی اپنی وجہ نہ ہو۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:28
+msgid "A part of the store (aisle, shelf, room) given to the line so the count can be split between counters and printed by section."
+msgstr "دکان کا ایک حصہ (گلیارہ، شیلف، کمرہ) جو لائن کو دیا جاتا ہے تاکہ گنتی گننے والوں میں بانٹی اور حصے کے حساب سے پرنٹ کی جا سکے۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:29
+msgid "Stock the system expected when the line was counted: the live stock, or the stock at the count's location. Hidden from counters in a blind count."
+msgstr "لائن گنتے وقت سسٹم کا متوقع اسٹاک: لائیو اسٹاک، یا گنتی کی جگہ کا اسٹاک۔ بلائنڈ گنتی میں گننے والوں سے چھپا رہتا ہے۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:30
+msgid "What the counter found. A recount, when asked for, shows under it."
+msgstr "گننے والے کو کیا ملا۔ اگر دوبارہ گنتی مانگی گئی تو وہ نیچے دکھتی ہے۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:31
+msgid "Counted minus expected, in units and at cost. Applying the count changes stock by this amount."
+msgstr "گنا ہوا منفی متوقع، یونٹس اور لاگت میں۔ گنتی لگانے سے اسٹاک اتنا بدلتا ہے۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:32
+msgid "To count, counted, recount asked, recounted, accepted or not counted. A line that differs by more than the recount tolerance is sent for a recount."
+msgstr "گننا ہے، گن لیا، دوبارہ گنتی مانگی، دوبارہ گنا، منظور یا نہیں گنا۔ جو لائن ٹالرنس سے زیادہ مختلف ہو اسے دوبارہ گنتی کے لیے بھیجا جاتا ہے۔"
+
+#: view/adminhtml/templates/admin/counts/lines.php:34
+msgid "Why the stock was different. Reasons marked as shrinkage count as loss in the shrinkage report."
+msgstr "اسٹاک مختلف کیوں تھا۔ شرنکیج والی وجوہات شرنکیج رپورٹ میں نقصان شمار ہوتی ہیں۔"
+
+#: view/adminhtml/templates/admin/counts/list.php:45
+msgid "Draft, open, counting, paused, recounts, awaiting approval, approved, applied, undone or cancelled. Stock changes only when the count is applied, and an applied count can be undone."
+msgstr "ڈرافٹ، کھلی، گنتی جاری، رکی ہوئی، دوبارہ گنتی، منظوری کا انتظار، منظور، لاگو، واپس یا منسوخ۔ اسٹاک صرف گنتی لاگو ہونے پر بدلتا ہے، اور لاگو گنتی واپس ہو سکتی ہے۔"
+
+#: view/adminhtml/templates/admin/counts/list.php:46
+msgid "Lines counted out of all lines of the count."
+msgstr "گنتی کی کل لائنوں میں سے گنی گئی لائنیں۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:33
+msgid "A: the few products that make most of your sales. B: the next ones. C: the rest and products with no sales."
+msgstr "A: چند پروڈکٹس جو زیادہ تر فروخت لاتی ہیں۔ B: ان کے بعد والی۔ C: باقی اور بغیر فروخت والی۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:34
+msgid "How much of the sales value over the look-back period a group covers, starting with the best sellers."
+msgstr "پیچھے دیکھنے کی مدت میں فروخت کی قیمت کا کتنا حصہ ایک گروپ میں آتا ہے، سب سے زیادہ بکنے والی سے شروع کر کے۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:35
+msgid "Days between two counts of the same product in this group."
+msgstr "اس گروپ میں ایک ہی پروڈکٹ کی دو گنتیوں کے درمیان دن۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:37
+msgid "Products in the group whose last count is older than its number of days. Products already in an open count are not due."
+msgstr "گروپ کی وہ پروڈکٹس جن کی آخری گنتی اس کے دنوں سے پرانی ہے۔ جو پہلے سے کھلی گنتی میں ہیں وہ due نہیں۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:71
+msgid "Sales from this many past days decide which group each product is in."
+msgstr "اتنے پچھلے دنوں کی فروخت طے کرتی ہے کہ ہر پروڈکٹ کس گروپ میں ہے۔"
+
+#: view/adminhtml/templates/admin/counts/plan.php:75
+msgid "The most products the daily cycle count holds. Products due beyond this wait for the next day."
+msgstr "روزانہ سائیکل گنتی میں زیادہ سے زیادہ پروڈکٹس۔ اس سے زیادہ due پروڈکٹس اگلے دن کا انتظار کرتی ہیں۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:52
+msgid "What kind of change it was: sale, refund, adjustment, count, transfer, correction and so on."
+msgstr "تبدیلی کس قسم کی تھی: فروخت، ریفنڈ، ایڈجسٹمنٹ، گنتی، منتقلی، تصحیح وغیرہ۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:53
+msgid "Where the change came from: a screen, the checkout, the REST API, WP-CLI, another plugin or a direct database change."
+msgstr "تبدیلی کہاں سے آئی: کوئی اسکرین، چیک آؤٹ، REST API، WP-CLI، کوئی اور پلگ ان یا ڈیٹا بیس میں براہ راست تبدیلی۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:54
+msgid "The reason chosen for a manual change, from your reasons list."
+msgstr "ہاتھ سے کی گئی تبدیلی کے لیے چنی گئی وجہ، آپ کی فہرست سے۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:55
+msgid "The person logged in when the change was made. Changes with no user were made by the system, the customer checkout or a background task."
+msgstr "تبدیلی کے وقت لاگ ان شخص۔ بغیر صارف والی تبدیلیاں سسٹم، کسٹمر چیک آؤٹ یا پس منظر کے کام سے ہوئیں۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:56
+msgid "The stock location of the line. Lines with no location are the default location."
+msgstr "لائن کی اسٹاک جگہ۔ بغیر جگہ والی لائنیں ڈیفالٹ جگہ کی ہیں۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:69
+msgid "Every filter narrows the list; several values in one filter mean any of them. The filters stay in the address, so the link can be shared or bookmarked."
+msgstr "ہر فلٹر فہرست کو چھوٹا کرتا ہے؛ ایک فلٹر میں کئی ویلیوز کا مطلب ان میں سے کوئی بھی۔ فلٹر ایڈریس میں رہتے ہیں، اس لیے لنک شیئر یا بک مارک ہو سکتا ہے۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:109
+msgid "An event groups the lines made by one action, such as one adjustment, one count or one transfer. Enter its number to see all of its lines."
+msgstr "ایونٹ ایک کام کی لائنوں کو اکٹھا کرتا ہے، جیسے ایک ایڈجسٹمنٹ، ایک گنتی یا ایک منتقلی۔ اس کی تمام لائنیں دیکھنے کے لیے نمبر لکھیں۔"
+
+#: view/adminhtml/templates/admin/ledger/page.php:259
+msgid "A correction never edits the original line. It adds a new line that points to it, so the history stays complete."
+msgstr "تصحیح اصل لائن کبھی نہیں بدلتی۔ یہ ایک نئی لائن بناتی ہے جو اس کی طرف اشارہ کرتی ہے، تاکہ ہسٹری مکمل رہے۔"
+
+#: view/adminhtml/templates/admin/ledger/table.php:24
+msgid "Units added (+) or taken away (−) by this line."
+msgstr "اس لائن سے شامل (+) یا کم (−) ہونے والے یونٹ۔"
+
+#: view/adminhtml/templates/admin/ledger/table.php:25
+msgid "The product's total stock before and after this line."
+msgstr "اس لائن سے پہلے اور بعد پروڈکٹ کا کل اسٹاک۔"
+
+#: view/adminhtml/templates/admin/ledger/table.php:26
+msgid "Where the change came from and what kind of change it was."
+msgstr "تبدیلی کہاں سے آئی اور کس قسم کی تھی۔"
+
+#: view/adminhtml/templates/admin/ledger/table.php:29
+msgid "The order, adjustment, count or transfer behind the line. \"Group of N lines\" opens every line of the same action."
+msgstr "لائن کے پیچھے آرڈر، ایڈجسٹمنٹ، گنتی یا منتقلی۔ \"Group of N lines\" اسی کام کی تمام لائنیں کھولتا ہے۔"
+
+#: view/adminhtml/templates/admin/ledger/table.php:30
+msgid "The unit cost saved with the line when it was written, so later cost changes do not change past reports."
+msgstr "لائن لکھتے وقت محفوظ کی گئی یونٹ لاگت، تاکہ بعد میں لاگت بدلنے سے پرانی رپورٹس نہ بدلیں۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:29
+msgid "A place where stock is kept, such as a warehouse or a store room. Names must be different from each other and from \"Default location\"."
+msgstr "وہ جگہ جہاں اسٹاک رکھا جاتا ہے، جیسے گودام یا اسٹور روم۔ نام ایک دوسرے سے اور \"Default location\" سے مختلف ہونے چاہئیں۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:41
+msgid "Products that have stock at this location, or had it."
+msgstr "وہ پروڈکٹس جن کا اس جگہ پر اسٹاک ہے یا تھا۔"
+
+#: view/adminhtml/templates/admin/locations/page.php:42
+msgid "Units of all products at this location now."
+msgstr "اس جگہ پر ابھی تمام پروڈکٹس کے یونٹ۔"
+
+#: view/adminhtml/templates/admin/parts/location-select.php:19
+msgid "Where the change happens. Each product's default location is the stock that is not at any other location."
+msgstr "تبدیلی کہاں ہوتی ہے۔ ہر پروڈکٹ کی ڈیفالٹ جگہ وہ اسٹاک ہے جو کسی اور جگہ پر نہیں۔"
+
+#: view/adminhtml/templates/admin/reports/period.php:91
+msgid "Stock just before the first day of the period starts."
+msgstr "مدت کا پہلا دن شروع ہونے سے ذرا پہلے کا اسٹاک۔"
+
+#: view/adminhtml/templates/admin/reports/period.php:96
+msgid "Everything that changed stock in the period: sales, refunds, receipts, adjustments, counts and transfers."
+msgstr "مدت میں اسٹاک بدلنے والی ہر چیز: فروخت، ریفنڈ، وصولی، ایڈجسٹمنٹ، گنتیاں اور منتقلیاں۔"
+
+#: view/adminhtml/templates/admin/reports/period.php:102
+msgid "Stock at the end of the last day of the period."
+msgstr "مدت کے آخری دن کے اختتام پر اسٹاک۔"
+
+#: view/adminhtml/templates/admin/reports/period.php:107
+msgid "Closing stock that opening plus movements does not reach, for example a change the ledger did not see or a deleted product. It is shown so every row balances."
+msgstr "اختتامی اسٹاک کا وہ حصہ جہاں ابتدائی اسٹاک جمع حرکات نہیں پہنچتیں، مثلاً ایسی تبدیلی جو لیجر نے نہیں دیکھی یا حذف شدہ پروڈکٹ۔ یہ دکھایا جاتا ہے تاکہ ہر قطار برابر ہو۔"
+
+#: view/adminhtml/templates/admin/reports/period.php:265
+msgid "The part of this product's closing stock that opening plus movements does not explain."
+msgstr "اس پروڈکٹ کے اختتامی اسٹاک کا وہ حصہ جس کی ابتدائی اسٹاک جمع حرکات وضاحت نہیں کرتیں۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:43
+msgid "Whose changes caused the loss. An undo counts for the person whose change it reverses."
+msgstr "کس کی تبدیلیوں سے نقصان ہوا۔ undo اسی شخص کا شمار ہوتا ہے جس کی تبدیلی واپس ہوئی۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:90
+msgid "Missing stock valued at its unit cost: every unit taken away with a reason marked as shrinkage, count corrections included, less anything undone."
+msgstr "گمشدہ اسٹاک یونٹ لاگت پر: شرنکیج والی وجہ سے نکالا گیا ہر یونٹ، گنتی کی تصحیحات سمیت، واپس کیے گئے کو نکال کر۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:96
+msgid "The same missing stock valued at its selling price."
+msgstr "وہی گمشدہ اسٹاک فروخت کی قیمت پر۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:107
+msgid "Loss at cost in the period of the same length just before, to compare."
+msgstr "موازنے کے لیے، ٹھیک پہلے کی اسی لمبائی کی مدت میں لاگت پر نقصان۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:141
+msgid "Loss at retail as a share of that month's net sales."
+msgstr "اس مہینے کی خالص فروخت کے حصے کے طور پر ریٹیل نقصان۔"
+
+#: view/adminhtml/templates/admin/reports/valuation.php:38
+msgid "The stock of each product at the end of this day, worked out from the ledger. Today shows stock now."
+msgstr "اس دن کے اختتام پر ہر پروڈکٹ کا اسٹاک، لیجر سے نکالا گیا۔ آج کی تاریخ پر ابھی کا اسٹاک دکھتا ہے۔"
+
+#: view/adminhtml/templates/admin/reports/valuation.php:94
+msgid "Products with no unit cost. They are valued at their selling price so the total is not too low."
+msgstr "بغیر یونٹ لاگت والی پروڈکٹس۔ انہیں فروخت کی قیمت پر گنا جاتا ہے تاکہ کل بہت کم نہ ہو۔"
+
+#: view/adminhtml/templates/admin/reports/valuation.php:190
+msgid "The unit cost saved on the product's last ledger line up to that day."
+msgstr "اس دن تک پروڈکٹ کی آخری لیجر لائن پر محفوظ یونٹ لاگت۔"
+
+#: view/adminhtml/templates/admin/reports/valuation.php:191
+msgid "The selling price saved on the product's last ledger line up to that day."
+msgstr "اس دن تک پروڈکٹ کی آخری لیجر لائن پر محفوظ فروخت کی قیمت۔"
+
+#: view/adminhtml/templates/admin/reports/variance.php:50
+msgid "Counts applied between these dates."
+msgstr "ان تاریخوں کے درمیان لاگو ہونے والی گنتیاں۔"
+
+#: view/adminhtml/templates/admin/reports/variance.php:127
+msgid "Share of counted lines where the count matched the expected stock."
+msgstr "گنی گئی لائنوں کا وہ حصہ جہاں گنتی متوقع اسٹاک سے ملی۔"
+
+#: view/adminhtml/templates/admin/reports/variance.php:133
+msgid "One minus the value of all differences (found and missing) as a share of the expected stock value."
+msgstr "ایک منفی تمام فرق (زائد اور کم) کی قیمت، متوقع اسٹاک کی قیمت کے حصے کے طور پر۔"
+
+#: view/adminhtml/templates/admin/reports/variance.php:139
+msgid "Units found extra minus units missing, valued at cost. Negative means stock was missing."
+msgstr "زائد ملے یونٹ منفی کم یونٹ، لاگت پر۔ منفی کا مطلب اسٹاک کم تھا۔"
+
+#: view/adminhtml/templates/admin/reports/variance.php:213
+msgid "Share of counted lines with no difference."
+msgstr "بغیر فرق والی گنی گئی لائنوں کا حصہ۔"
+
+#: view/adminhtml/templates/admin/tools/page.php:45
+msgid "How many months of past orders to read. More months take longer; it runs in the background."
+msgstr "کتنے مہینوں کے پرانے آرڈر پڑھنے ہیں۔ زیادہ مہینے زیادہ وقت لیتے ہیں؛ یہ پس منظر میں چلتا ہے۔"
+
+#: view/adminhtml/templates/admin/tools/page.php:69
+msgid "When the report is sent next, and when it was last sent."
+msgstr "رپورٹ اگلی بار کب جائے گی، اور پچھلی بار کب گئی تھی۔"
+
+#: view/adminhtml/templates/admin/tools/page.php:140
+msgid "One per line or separated by commas. The report file is attached to the email."
+msgstr "ہر لائن میں ایک یا کوما سے الگ۔ رپورٹ فائل ای میل کے ساتھ لگی ہوتی ہے۔"
+
+#: view/adminhtml/templates/admin/tools/page.php:156
+msgid "Files you exported in the last 7 days. Older files are deleted on their own."
+msgstr "پچھلے 7 دنوں میں آپ کی ایکسپورٹ کی گئی فائلیں۔ پرانی فائلیں خود حذف ہو جاتی ہیں۔"
+
+#: view/adminhtml/templates/product/location-fields.php:25
+msgid "Stock that is not at any other location. Sales, refunds and changes made outside Stock Audit go here."
+msgstr "وہ اسٹاک جو کسی اور جگہ پر نہیں۔ فروخت، ریفنڈ اور Stock Audit سے باہر کی تبدیلیاں یہاں آتی ہیں۔"
+
+#: view/adminhtml/templates/admin/reports/shrinkage.php:102
+msgid "Loss at retail as a share of net sales (sales less cancellations and refunds) in the same dates."
+msgstr "انہی تاریخوں میں خالص فروخت (فروخت منفی منسوخیاں اور ریفنڈ) کے حصے کے طور پر ریٹیل نقصان۔"

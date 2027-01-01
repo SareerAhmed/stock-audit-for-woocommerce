@@ -42,7 +42,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 			<?php endif; ?>
 			<form class="ext-sia-form-row" data-rest="POST /ext-sia/v1/tools/rebuild-history">
 				<p class="ext-sia-field">
-					<label for="ext-sia-rebuild-months"><?php esc_html_e( 'Months back', 'stock-audit-for-woocommerce' ); ?></label>
+					<label for="ext-sia-rebuild-months"><?php esc_html_e( 'Months back', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'How many months of past orders to read. More months take longer; it runs in the background.', 'stock-audit-for-woocommerce' ) ); ?></label>
 					<input type="number" id="ext-sia-rebuild-months" name="months" min="1" max="120" class="small-text" data-type="int" value="<?php echo (int) ( $ext_sia_progress['months'] ?? 12 ); ?>">
 				</p>
 				<p class="ext-sia-field ext-sia-field--buttons">
@@ -66,7 +66,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 						<tr>
 							<th scope="col"><?php esc_html_e( 'Report', 'stock-audit-for-woocommerce' ); ?></th>
 							<th scope="col"><?php esc_html_e( 'To', 'stock-audit-for-woocommerce' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Next / last', 'stock-audit-for-woocommerce' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Next / last', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'When the report is sent next, and when it was last sent.', 'stock-audit-for-woocommerce' ) ); ?></th>
 							<td></td>
 						</tr>
 					</thead>
@@ -137,7 +137,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 					<?php endforeach; ?>
 				</div>
 				<p class="ext-sia-field">
-					<label for="ext-sia-schedule-emails"><?php esc_html_e( 'Email addresses', 'stock-audit-for-woocommerce' ); ?></label>
+					<label for="ext-sia-schedule-emails"><?php esc_html_e( 'Email addresses', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'One per line or separated by commas. The report file is attached to the email.', 'stock-audit-for-woocommerce' ) ); ?></label>
 					<textarea id="ext-sia-schedule-emails" name="recipients[emails]" rows="2" class="large-text" aria-describedby="ext-sia-schedule-emails-help"></textarea>
 					<span class="description" id="ext-sia-schedule-emails-help"><?php esc_html_e( 'One per line or separated by commas.', 'stock-audit-for-woocommerce' ); ?></span>
 				</p>
@@ -153,7 +153,7 @@ $ext_sia_running  = ToolsPage::running( $ext_sia_progress );
 	<?php endif; ?>
 
 	<section class="ext-sia-panel-box" id="ext-sia-exports">
-		<h2><?php esc_html_e( 'Your exports', 'stock-audit-for-woocommerce' ); ?></h2>
+		<h2><?php esc_html_e( 'Your exports', 'stock-audit-for-woocommerce' ); ?><?php \EXT_SIA\Controllers\Admin\AdminUi::tip( __( 'Files you exported in the last 7 days. Older files are deleted on their own.', 'stock-audit-for-woocommerce' ) ); ?></h2>
 		<p class="ext-sia-muted"><?php esc_html_e( 'Files from the Export menus on the ledger and report pages, kept for 7 days.', 'stock-audit-for-woocommerce' ); ?></p>
 		<?php if ( ! $data['exports'] ) : ?>
 			<p><?php esc_html_e( 'No exports yet.', 'stock-audit-for-woocommerce' ); ?></p>
